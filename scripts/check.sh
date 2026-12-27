@@ -16,6 +16,10 @@ cargo run -q --locked -p ulang --example lab > "$work/lab.js"
 cmp "$work/lab.js" docs/lab-data.js
 cmp experiments/01-handoff/index.html docs/handoff.html
 cmp llms.txt docs/llms.txt
+cargo run -q --locked --example agent_index -- text > "$work/collected"
+cargo run -q --locked --example agent_index -- catalog > "$work/catalog-public"
+cmp "$work/collected" docs/llms-full.txt
+cmp "$work/catalog-public" docs/agent-manifest.json
 export ULANG="$CARGO_TARGET_DIR/debug/ulang"
 (cd experiments/01-handoff && sh replay-u.sh)
 cargo run -q --locked --example handoff > "$work/reference"

@@ -38,6 +38,10 @@ Expect `"task":"accepted"` and `"rejected_attempt":"invalid authority"` together
 | Rerun the full suite | `sh scripts/check.sh --study` with rustfmt and Clippy |
 | Challenge the theory | [English essay](docs/en/research/README.md) · [卷一](docs/zh/research/irp.md) · [卷二](docs/zh/research/relationships.md) |
 
+## For an agent or independent reader
+
+Read the [hosted catalog](https://songshibo9151.github.io/shushu-harness/agent-manifest.json) and [collected text](https://songshibo9151.github.io/shushu-harness/llms-full.txt) without a GitHub account. The catalog gives a UTF-8 byte range and checksum for each included file. [Client example](docs/reading.md) · [Pinned source release](https://github.com/songshibo9151/shushu-harness/releases/tag/v0.1.0)
+
 ## What the cube means
 
 1. **Action.** Record a goal, a boundary and an observable stopping condition. Resume the same commitment after a context reset.

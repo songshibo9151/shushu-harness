@@ -4,6 +4,10 @@
 
 ## Start here
 
+- [Capability catalog with byte offsets and checksums](https://songshibo9151.github.io/shushu-harness/agent-manifest.json)
+- [Collected English and Chinese guides, code and traces](https://songshibo9151.github.io/shushu-harness/llms-full.txt)
+- [Versioned source release](https://github.com/songshibo9151/shushu-harness/releases/tag/v0.1.0)
+
 - [Interactive cases](https://songshibo9151.github.io/shushu-harness/)
 - [Read the practice](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/docs/en/practice.md)
 - [明天，重新认识我](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/docs/zh/practice.md)
@@ -62,4 +66,4 @@
 
 ## Reuse
 
-Resolve relative paths from the [repository](https://github.com/songshibo9151/shushu-harness). Pin a reviewed commit for reproduction. The catalog lists resources, not a service endpoint. A replay is data. Only the host can authorize a live action.
+If individual files are unavailable, read the collected text once. Its catalog uses UTF-8 byte offsets. Resolve relative paths from the [repository](https://github.com/songshibo9151/shushu-harness). Pin a reviewed commit for reproduction. The catalog lists resources, not a service endpoint. A replay is data. Only the host can authorize a live action.

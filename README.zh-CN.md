@@ -38,6 +38,10 @@ cargo run --locked --quiet -- demo
 | 如何复跑全部实验 | `sh scripts/check.sh --study`，需 rustfmt 和 Clippy |
 | 方法从哪里来 | [一体反身知行演化论](docs/zh/research/irp.md) · [关系、见证与共同生成](docs/zh/research/relationships.md) |
 
+## 给其他智能体
+
+无需登录 GitHub 就能读取[能力目录](https://songshibo9151.github.io/shushu-harness/agent-manifest.json)与[合并文档](https://songshibo9151.github.io/shushu-harness/llms-full.txt)。目录提供每份源文件在合并文档中的 UTF-8 字节位置、长度和校验值。[读取示例](docs/reading.md) · [固定版本源码](https://github.com/songshibo9151/shushu-harness/releases/tag/v0.1.0)
+
 ## 为什么叫立方
 
 **行动**　做之前写清答应了谁，要做到什么，哪些代价不能接受。中断后还要能找到这份约定。

@@ -4,3 +4,6 @@
 *.jsonl text eol=lf
 *.csv text eol=lf
 *.png binary
+docs/llms-full.txt linguist-generated=true
+docs/agent-manifest.json linguist-generated=true
+docs/lab-data.js linguist-generated=true
