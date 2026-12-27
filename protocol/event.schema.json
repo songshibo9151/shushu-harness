@@ -1,0 +1,743 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/protocol/event.schema.json",
+  "title": "Shushu Harness v1 event",
+  "description": "Envelope shape only. Authenticate the actor outside this file. Replay checks stateful invariants.",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "at": {
+          "$ref": "#/$defs/clock"
+        },
+        "role": {
+          "const": "agent"
+        },
+        "action": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pause"
+            },
+            {
+              "$ref": "#/$defs/resume"
+            },
+            {
+              "$ref": "#/$defs/submit"
+            },
+            {
+              "$ref": "#/$defs/reserve"
+            },
+            {
+              "$ref": "#/$defs/propose"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "at",
+        "role",
+        "action"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "at": {
+          "$ref": "#/$defs/clock"
+        },
+        "role": {
+          "const": "witness"
+        },
+        "action": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/inspect"
+            },
+            {
+              "$ref": "#/$defs/settle"
+            },
+            {
+              "$ref": "#/$defs/fit"
+            },
+            {
+              "$ref": "#/$defs/probe"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "at",
+        "role",
+        "action"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "at": {
+          "$ref": "#/$defs/clock"
+        },
+        "role": {
+          "const": "human"
+        },
+        "action": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/open"
+            },
+            {
+              "$ref": "#/$defs/amend"
+            },
+            {
+              "$ref": "#/$defs/accept"
+            },
+            {
+              "$ref": "#/$defs/cancel"
+            },
+            {
+              "$ref": "#/$defs/grant"
+            },
+            {
+              "$ref": "#/$defs/revoke"
+            },
+            {
+              "$ref": "#/$defs/review"
+            },
+            {
+              "$ref": "#/$defs/sleep"
+            },
+            {
+              "$ref": "#/$defs/wake"
+            },
+            {
+              "$ref": "#/$defs/retire"
+            },
+            {
+              "$ref": "#/$defs/forget"
+            },
+            {
+              "$ref": "#/$defs/correct"
+            },
+            {
+              "$ref": "#/$defs/adopt"
+            },
+            {
+              "$ref": "#/$defs/revert"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "at",
+        "role",
+        "action"
+      ]
+    }
+  ],
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-zA-Z0-9一-鿿_.:-]+$"
+    },
+    "clock": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 18446744073709551615
+    },
+    "label": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sample": {
+          "$ref": "#/$defs/Id"
+        },
+        "hits": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "useful": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "sample",
+        "hits",
+        "useful"
+      ]
+    },
+    "open": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "open"
+        },
+        "goal": {
+          "$ref": "#/$defs/Id"
+        },
+        "criterion": {
+          "$ref": "#/$defs/Id"
+        },
+        "boundary": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "type",
+        "goal",
+        "criterion",
+        "boundary"
+      ]
+    },
+    "amend": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "amend"
+        },
+        "task": {
+          "$ref": "#/$defs/Id"
+        },
+        "goal": {
+          "$ref": "#/$defs/Id"
+        },
+        "criterion": {
+          "$ref": "#/$defs/Id"
+        },
+        "boundary": {
+          "$ref": "#/$defs/Id"
+        },
+        "reason": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "type",
+        "task",
+        "goal",
+        "criterion",
+        "boundary",
+        "reason"
+      ]
+    },
+    "pause": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "pause"
+        },
+        "task": {
+          "$ref": "#/$defs/Id"
+        },
+        "revision": {
+          "$ref": "#/$defs/Id"
+        },
+        "checkpoint": {
+          "$ref": "#/$defs/Id"
+        },
+        "next": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "type",
+        "task",
+        "revision",
+        "checkpoint",
+        "next"
+      ]
+    },
+    "resume": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "resume"
+        },
+        "task": {
+          "$ref": "#/$defs/Id"
+        },
+        "pause": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "type",
+        "task",
+        "pause"
+      ]
+    },
+    "submit": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "submit"
+        },
+        "task": {
+          "$ref": "#/$defs/Id"
+        },
+        "revision": {
+          "$ref": "#/$defs/Id"
+        },
+        "artifact": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "type",
+        "task",
+        "revision",
+        "artifact"
+      ]
+    },
+    "inspect": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "inspect"
+        },
+        "task": {
+          "$ref": "#/$defs/Id"
+        },
+        "submission": {
+          "$ref": "#/$defs/Id"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Id"
+        },
+        "goal_ok": {
+          "type": "boolean"
+        },
+        "system_ok": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "task",
+        "submission",
+        "evidence",
+        "goal_ok",
+        "system_ok"
+      ]
+    },
+    "accept": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "accept"
+        },
+        "task": {
+          "$ref": "#/$defs/Id"
+        },
+        "inspection": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "type",
+        "task",
+        "inspection"
+      ]
+    },
+    "cancel": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "cancel"
+        },
+        "task": {
+          "$ref": "#/$defs/Id"
+        },
+        "reason": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "type",
+        "task",
+        "reason"
+      ]
+    },
+    "grant": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "grant"
+        },
+        "task": {
+          "$ref": "#/$defs/Id"
+        },
+        "acceptance": {
+          "$ref": "#/$defs/Id"
+        },
+        "effect": {
+          "$ref": "#/$defs/Id"
+        },
+        "until": {
+          "$ref": "#/$defs/clock"
+        }
+      },
+      "required": [
+        "type",
+        "task",
+        "acceptance",
+        "effect",
+        "until"
+      ]
+    },
+    "revoke": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "revoke"
+        },
+        "task": {
+          "$ref": "#/$defs/Id"
+        },
+        "grant": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "type",
+        "task",
+        "grant"
+      ]
+    },
+    "reserve": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "reserve"
+        },
+        "task": {
+          "$ref": "#/$defs/Id"
+        },
+        "grant": {
+          "$ref": "#/$defs/Id"
+        },
+        "effect": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "type",
+        "task",
+        "grant",
+        "effect"
+      ]
+    },
+    "settle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "settle"
+        },
+        "task": {
+          "$ref": "#/$defs/Id"
+        },
+        "reservation": {
+          "$ref": "#/$defs/Id"
+        },
+        "receipt": {
+          "$ref": "#/$defs/Id"
+        },
+        "delivered": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "task",
+        "reservation",
+        "receipt",
+        "delivered"
+      ]
+    },
+    "propose": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "propose"
+        },
+        "kind": {
+          "enum": [
+            "lesson",
+            "preference",
+            "idea",
+            "fact"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/Id"
+        },
+        "tags": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "uniqueItems": true
+        },
+        "until": {
+          "$ref": "#/$defs/clock"
+        },
+        "acceptance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "kind",
+        "source",
+        "tags",
+        "until"
+      ],
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "lesson"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "acceptance"
+        ],
+        "properties": {
+          "acceptance": {
+            "$ref": "#/$defs/Id"
+          }
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "review"
+        },
+        "memory": {
+          "$ref": "#/$defs/Id"
+        },
+        "approve": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "memory",
+        "approve"
+      ]
+    },
+    "sleep": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "sleep"
+        },
+        "memory": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "type",
+        "memory"
+      ]
+    },
+    "wake": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "wake"
+        },
+        "memory": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "type",
+        "memory"
+      ]
+    },
+    "retire": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "retire"
+        },
+        "memory": {
+          "$ref": "#/$defs/Id"
+        },
+        "reason": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "type",
+        "memory",
+        "reason"
+      ]
+    },
+    "forget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "forget"
+        },
+        "memory": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "type",
+        "memory"
+      ]
+    },
+    "correct": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "correct"
+        },
+        "memory": {
+          "$ref": "#/$defs/Id"
+        },
+        "replacement": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "type",
+        "memory",
+        "replacement"
+      ]
+    },
+    "fit": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "fit"
+        },
+        "labels": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/label"
+          }
+        }
+      },
+      "required": [
+        "type",
+        "labels"
+      ]
+    },
+    "probe": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "probe"
+        },
+        "trial": {
+          "$ref": "#/$defs/Id"
+        },
+        "labels": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/label"
+          }
+        }
+      },
+      "required": [
+        "type",
+        "trial",
+        "labels"
+      ]
+    },
+    "adopt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "adopt"
+        },
+        "trial": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "type",
+        "trial"
+      ]
+    },
+    "revert": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "revert"
+        },
+        "trial": {
+          "$ref": "#/$defs/Id"
+        },
+        "reason": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "type",
+        "trial",
+        "reason"
+      ]
+    }
+  }
+}

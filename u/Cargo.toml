@@ -1,0 +1,9 @@
+[package]
+name = "ulang"
+version = "0.5.0"
+edition = "2024"
+rust-version = "1.90"
+publish = false
+license = "Apache-2.0"
+description = "U · 有边界、可复核的中文计算语言"
+default-run = "ulang"

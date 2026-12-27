@@ -1,0 +1,10 @@
+Shushu Harness³
+Copyright 2026 Shibo and the Shushu Harness contributors
+
+Initiated by Shibo (世博) in collaboration with Shushu (舒舒), an AI assistant.
+The name Shushu is used to document the collaboration.
+
+The public edition includes source adaptations of the authors' U language,
+Rust memory and native runtime cores, research essays and synthetic fixtures.
+Third-party dependencies keep their respective licenses. They are resolved
+by Cargo and their source is not vendored in this distribution.

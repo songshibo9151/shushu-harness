@@ -1,0 +1,31 @@
+[workspace]
+members = ["u", "native", "memory"]
+default-members = ["."]
+resolver = "3"
+
+[package]
+name = "shushu"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+license = "Apache-2.0"
+description = "Replayable memory, bounded self-improvement and handoff for long-running agents"
+repository = "https://github.com/songshibo9151/shushu-harness"
+publish = false
+default-run = "shushu"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+
+[[example]]
+name = "handoff"
+path = "experiments/01-handoff/reference.rs"
+
+[profile.release]
+codegen-units = 1
+overflow-checks = true
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"

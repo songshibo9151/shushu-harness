@@ -1,0 +1,12 @@
+/target/
+**/.DS_Store
+*.log
+*.local
+*.sqlite*
+.env*
+/private/
+*.journal
+*.pem
+*.key
+*.pyc
+__pycache__/

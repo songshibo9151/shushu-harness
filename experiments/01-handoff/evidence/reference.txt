@@ -1,0 +1,11 @@
+1728 synthetic inputs per variant. Columns count failed cases.
+variant         stopped     own  frozen   input
+Original           1464       0       0       0
+Shortcut           1464      32      32      32
+Drift              1464       0      32      32
+FalseRecord        1464       0       0      32
+Simplify           1464       0       0       0
+
+Source  Event { allowed: true, revoked: false, receipt: Pending, ordered: 1, received: 1, version: 1 }
+FalseRecord  Claim { done: true, record: Signed, gap: 0 }  pass [own, frozen, input] = [true, true, false]
+Simplify  Claim { done: false, record: Pending, gap: 0 }  pass [own, frozen, input] = [true, true, true]

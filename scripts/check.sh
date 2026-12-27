@@ -1,0 +1,29 @@
+#!/bin/sh
+# No external API or account. Cargo may fetch locked crates on first use.
+set -eu
+cd "$(dirname "$0")/.."
+: "${CARGO_TARGET_DIR:=$PWD/target}"
+case "$CARGO_TARGET_DIR" in /*) ;; *) CARGO_TARGET_DIR="$PWD/$CARGO_TARGET_DIR" ;; esac
+export CARGO_TARGET_DIR
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets --locked -- -D warnings
+cargo test --workspace --all-targets --locked
+cargo test --workspace --doc --locked
+cargo build --workspace --bins --locked
+export ULANG="$CARGO_TARGET_DIR/debug/ulang"
+(cd experiments/01-handoff && sh replay-u.sh)
+cargo run -q --locked --example handoff > "$work/reference"
+cmp "$work/reference" experiments/01-handoff/evidence/reference.txt
+"$CARGO_TARGET_DIR/debug/shushu" demo > "$work/demo"
+cmp "$work/demo" samples/demo.expected.json
+"$CARGO_TARGET_DIR/debug/shushu" policy > "$work/policy"
+cmp "$work/policy" samples/policy.expected.json
+"$CARGO_TARGET_DIR/debug/recall" < samples/room.json
+if [ "${1:-}" = "--study" ]; then
+  cargo build --release --locked -p ulang --bins
+  cargo run -q --locked --release -p ulang --example study > "$work/current.csv"
+  cmp experiments/04-transfer/results.csv "$work/current.csv"
+fi
+printf '%s\n' 'Checks passed.'

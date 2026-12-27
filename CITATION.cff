@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Cite the version and experiment you reproduced. Include the commit and any changed assumptions."
+title: "Shushu Harness³"
+type: software
+authors:
+  - name: "Shibo (世博) and the Shushu Harness contributors"
+repository-code: "https://github.com/songshibo9151/shushu-harness"
+license: Apache-2.0
+version: "0.1.0"
+keywords:
+  - agent memory
+  - human-AI co-evolution
+  - self-improving agents
+  - long-horizon agents
+  - U language
+  - Integral Reflexive Praxis

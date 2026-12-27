@@ -1,0 +1,6 @@
+{"id":"fit1","at":1,"role":"witness","action":{"type":"fit","labels":[{"sample":"a","hits":1,"useful":false},{"sample":"b","hits":3,"useful":true},{"sample":"c","hits":0,"useful":false},{"sample":"d","hits":2,"useful":true}]}}
+{"id":"probe1","at":2,"role":"witness","action":{"type":"probe","trial":"fit1","labels":[{"sample":"e","hits":3,"useful":true},{"sample":"f","hits":1,"useful":false},{"sample":"g","hits":1,"useful":false},{"sample":"h","hits":2,"useful":true}]}}
+{"id":"adopt1","at":3,"role":"human","action":{"type":"adopt","trial":"fit1"}}
+{"id":"fit2","at":4,"role":"witness","action":{"type":"fit","labels":[{"sample":"i","hits":2,"useful":false},{"sample":"j","hits":3,"useful":true},{"sample":"k","hits":1,"useful":false},{"sample":"l","hits":4,"useful":true}]}}
+{"id":"probe2","at":5,"role":"witness","action":{"type":"probe","trial":"fit2","labels":[{"sample":"m","hits":2,"useful":true},{"sample":"n","hits":2,"useful":false},{"sample":"o","hits":0,"useful":false},{"sample":"p","hits":3,"useful":true}]}}
+{"id":"revert1","at":6,"role":"human","action":{"type":"revert","trial":"fit1","reason":"new-domain"}}

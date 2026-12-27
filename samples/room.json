@@ -1,0 +1,11 @@
+{
+  "scope": {"room": "orchard"},
+  "queries": ["orchard harvest", "果园验收"],
+  "rows": [
+    {"candidate_id":"public-note","status":"approved","privacy":"public","room_id":"","kind":"method","title":"Orchard harvest","summary":"果园验收需要签收记录","confidence":"high","tags":["evidence"],"valid_from_us":0,"expires_us":4102444800000000,"review_us":4102444800000000},
+    {"candidate_id":"room-note","status":"approved","privacy":"group_shared","room_id":"orchard","kind":"event","title":"Orchard harvest receipt","summary":"果园验收有了新回执","confidence":"high","tags":["harvest"],"valid_from_us":0,"expires_us":4102444800000000,"review_us":4102444800000000},
+    {"candidate_id":"other-room","status":"approved","privacy":"group_shared","room_id":"harbor","kind":"event","title":"Orchard harvest","summary":"果园验收","confidence":"high","tags":[],"valid_from_us":0,"expires_us":4102444800000000,"review_us":4102444800000000},
+    {"candidate_id":"private-note","status":"approved","privacy":"owner_private","room_id":"","kind":"event","title":"Orchard harvest","summary":"果园验收","confidence":"high","tags":[],"valid_from_us":0,"expires_us":4102444800000000,"review_us":4102444800000000},
+    {"candidate_id":"expired","status":"approved","privacy":"public","room_id":"","kind":"event","title":"Orchard harvest","summary":"果园验收","confidence":"high","tags":[],"valid_from_us":0,"expires_us":1,"review_us":1}
+  ]
+}

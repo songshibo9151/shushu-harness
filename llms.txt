@@ -1,0 +1,57 @@
+# Shushu Harness³ · 舒舒
+
+> Open Rust research toolkit for long-running AI agents, governed memory, bounded self-improvement, the U language and human–AI collaboration. English and Chinese. Apache-2.0. Synthetic examples. The protocol is experimental.
+
+## Start here
+
+- [English](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/README.md)
+- [中文概览](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/README.zh-CN.md)
+- [Machine-readable capability index](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/agent-manifest.json)
+- [Trust boundaries](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/SECURITY.md)
+- [Public edition and original sources](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/docs/PROVENANCE.md)
+- [Reproduction guide](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/experiments/README.md)
+
+## Integral Reflexive Praxis and human–AI collaboration · 一体反身、双 U 与人机共生
+
+- [docs/en/research/README.md](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/docs/en/research/README.md)
+- [docs/zh/research/irp.md](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/docs/zh/research/irp.md)
+- [docs/zh/research/relationships.md](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/docs/zh/research/relationships.md)
+- [skills/shushu-harness/SKILL.md](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/skills/shushu-harness/SKILL.md)
+
+## Resumable commitments, amendments and revoked permissions · 长程任务、中断恢复与授权撤回
+
+- [protocol/README.md](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/protocol/README.md)
+- [protocol/event.schema.json](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/protocol/event.schema.json)
+- [samples/journey.jsonl](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/samples/journey.jsonl)
+- [samples/demo.expected.json](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/samples/demo.expected.json)
+- [src/journal.rs](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/src/journal.rs)
+- [scripts/continue.sh](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/scripts/continue.sh)
+
+## Scoped recall, review and memory retirement · 分域召回、审核与记忆代谢
+
+- [memory/README.md](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/memory/README.md)
+- [samples/room.json](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/samples/room.json)
+- [src/vault.rs](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/src/vault.rs)
+
+## Bounded self-improvement, independent probes and rollback · 自进化、独立检验与回退
+
+- [src/learning.rs](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/src/learning.rs)
+- [samples/policy.jsonl](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/samples/policy.jsonl)
+- [samples/policy.expected.json](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/samples/policy.expected.json)
+- [experiments/03-retire/README.md](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/experiments/03-retire/README.md)
+
+## U language, program search and independent checking · U 语言、程序合成与独立校验
+
+- [u/README.md](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/u/README.md)
+- [u/examples/study.rs](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/u/examples/study.rs)
+- [experiments/04-transfer/results.csv](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/experiments/04-transfer/results.csv)
+
+## Scheduling and uncertain delivery · 调度、重复发送与未知结果
+
+- [native/README.md](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/native/README.md)
+- [experiments/01-handoff/README.md](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/experiments/01-handoff/README.md)
+- [experiments/02-renewal/README.md](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/experiments/02-renewal/README.md)
+
+## Reuse
+
+Resolve relative paths from the [repository](https://github.com/songshibo9151/shushu-harness). Pin a reviewed commit for reproduction. The catalog lists resources, not a service endpoint. A replay is data. Only the host can authorize a live action.

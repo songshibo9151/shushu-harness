@@ -1,0 +1,114 @@
+{
+  "name": "Shushu Harness³",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/songshibo9151/shushu-harness",
+  "format": "shushu-catalog/1",
+  "languages": [
+    "en",
+    "zh-CN"
+  ],
+  "entrypoints": {
+    "en": "README.md",
+    "zh-CN": "README.zh-CN.md",
+    "safety": "SECURITY.md",
+    "contributing": "CONTRIBUTING.md",
+    "evidence": "experiments/README.md",
+    "provenance": "docs/PROVENANCE.md"
+  },
+  "capabilities": [
+    {
+      "id": "praxis",
+      "description": {
+        "en": "Integral Reflexive Praxis and human–AI collaboration",
+        "zh-CN": "一体反身、双 U 与人机共生"
+      },
+      "paths": [
+        "docs/en/research/README.md",
+        "docs/zh/research/irp.md",
+        "docs/zh/research/relationships.md",
+        "skills/shushu-harness/SKILL.md"
+      ]
+    },
+    {
+      "id": "continuity",
+      "description": {
+        "en": "Resumable commitments, amendments and revoked permissions",
+        "zh-CN": "长程任务、中断恢复与授权撤回"
+      },
+      "paths": [
+        "protocol/README.md",
+        "protocol/event.schema.json",
+        "samples/journey.jsonl",
+        "samples/demo.expected.json",
+        "src/journal.rs",
+        "scripts/continue.sh"
+      ]
+    },
+    {
+      "id": "memory",
+      "description": {
+        "en": "Scoped recall, review and memory retirement",
+        "zh-CN": "分域召回、审核与记忆代谢"
+      },
+      "paths": [
+        "memory/README.md",
+        "samples/room.json",
+        "src/vault.rs"
+      ]
+    },
+    {
+      "id": "learning",
+      "description": {
+        "en": "Bounded self-improvement, independent probes and rollback",
+        "zh-CN": "自进化、独立检验与回退"
+      },
+      "paths": [
+        "src/learning.rs",
+        "samples/policy.jsonl",
+        "samples/policy.expected.json",
+        "experiments/03-retire/README.md"
+      ]
+    },
+    {
+      "id": "language",
+      "description": {
+        "en": "U language, program search and independent checking",
+        "zh-CN": "U 语言、程序合成与独立校验"
+      },
+      "paths": [
+        "u/README.md",
+        "u/examples/study.rs",
+        "experiments/04-transfer/results.csv"
+      ]
+    },
+    {
+      "id": "delivery",
+      "description": {
+        "en": "Scheduling and uncertain delivery",
+        "zh-CN": "调度、重复发送与未知结果"
+      },
+      "paths": [
+        "native/README.md",
+        "experiments/01-handoff/README.md",
+        "experiments/02-renewal/README.md"
+      ]
+    }
+  ],
+  "runtime": {
+    "toolchain": "Rust stable >=1.90",
+    "demo": "cargo run --locked --quiet -- demo",
+    "verification": [
+      "sh scripts/check.sh --study",
+      "sh scripts/continue.sh"
+    ],
+    "network": "Cargo can fetch dependencies at build time. The local examples require no service or credentials.",
+    "effects": "Synthetic fixtures only. No messaging transport. File commands operate on caller-supplied local paths."
+  },
+  "protocol": {
+    "name": "shushu-events",
+    "version": "1-draft",
+    "schema": "protocol/event.schema.json",
+    "trust": "Authenticate roles and scope outside the journal. Never execute events while reading a trace."
+  }
+}
