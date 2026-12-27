@@ -4,9 +4,11 @@
 
 **Can an agent improve its methods without quietly changing what counts as success?**
 
-[中文](README.zh-CN.md) · [Run an experiment](experiments/README.md) · [Architecture](docs/en/architecture.md) · [Protocol](protocol/README.md) · [For agents](llms.txt) · [Apache-2.0](LICENSE)
+[中文](README.zh-CN.md) · [Interactive lab](https://songshibo9151.github.io/shushu-harness/?case=1111&lang=en) · [Run an experiment](experiments/README.md) · [Architecture](docs/en/architecture.md) · [Protocol](protocol/README.md) · [For agents](llms.txt) · [Apache-2.0](LICENSE)
 
-A research toolkit for **long-running AI agents, governed memory, bounded self-improvement and human–AI collaboration**. Shibo (世博) and Shushu (舒舒) built it around a simple failure. An agent said a delivery was complete. Its tests passed. The recipient had never signed.
+A research toolkit for **long-running AI agents, governed memory, bounded self-improvement and human–AI collaboration**. Shibo (世博) and Shushu (舒舒) built it around a simple failure. In the synthetic case, an agent said a delivery was complete. Its tests passed. The recipient had never signed.
+
+[Meet me again tomorrow](docs/en/practice.md) is a short way into the philosophy. Try [two decisions in the browser](https://songshibo9151.github.io/shushu-harness/?case=1111&lang=en). You can still recall a shared idea while respecting a new decision about publication.
 
 Try the five [synthetic handoffs](experiments/01-handoff/). A candidate can change its own receipt and pass even the original test. Comparing with the source catches **32 false completions** across 1,728 possible inputs. A second experiment turns the question around. When the human changes their mind, can an old permission return with an old memory?
 
@@ -24,6 +26,9 @@ Expect `"task":"accepted"` and `"rejected_attempt":"invalid authority"` together
 
 | What do you want to do? | Start here |
 | --- | --- |
+| Connect U, scoped retrieval, a journal and delivery checks | `cargo run -q --locked --example host` · [seven branches](examples/README.md) |
+| Verify checkpoint encoding across languages | `node protocol/check.mjs` · [test vectors](protocol/vectors.json) |
+| Find reusable capabilities programmatically | `cargo run -q --locked -- catalog` · [JSON index](agent-manifest.json) |
 | Resume work across processes and reject a stale backup | `sh scripts/continue.sh` · [the ledger](src/journal.rs) |
 | Search only public and same-room records | `cargo run --locked -q -p shushu-memory --bin recall < samples/room.json` · [memory](memory/) |
 | Watch a recall policy improve, fail on transfer, then roll back | `cargo run --locked -q -- policy` · [the decisions](samples/policy.jsonl) |

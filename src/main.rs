@@ -12,6 +12,7 @@ use std::{
 };
 
 const HELP: &str = "Shushu Harness³ · reference CLI
+  shushu catalog
   shushu demo
   shushu replay JOURNAL [TRUSTED_HEAD]
   shushu append JOURNAL EXPECTED_HEAD human|agent|witness   < EVENT.json
@@ -50,6 +51,8 @@ fn read_event() -> Result<Event> {
 fn run(args: &[String]) -> Result<Value> {
     let fields: Vec<_> = args.iter().map(String::as_str).collect();
     match fields.as_slice() {
+        ["catalog"] => serde_json::from_str(include_str!("../agent-manifest.json"))
+            .map_err(|_| "invalid catalog"),
         ["demo"] => demo(),
         ["policy"] => {
             Ok(Journal::replay(include_bytes!("../samples/policy.jsonl").as_slice())?.view())

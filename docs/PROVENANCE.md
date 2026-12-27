@@ -5,7 +5,7 @@ This repository packages work by Shibo and Shushu for external reproduction. It 
 | Source | In this edition | Kept outside |
 | --- | --- | --- |
 | U 0.5.0 | Parser, type checks, interpreter, native generator, search, independent checker, tests, bounded examples. A new Rust study recreates the program families from the authors' transfer experiments. | Signed desktop apps, binaries and unrelated local timing machinery |
-| Shushu native 0.5.0 | Rust scheduling, history, audience selection, send reservation and settlement | Host descriptors, service launchers, messages and accounts |
+| Shushu native 0.5.0 | Rust scheduling, history, audience selection, send reservation and settlement. The public package also exports the typed Rust reservation check | Host descriptors, service launchers, messages and accounts |
 | Shushu memory 0.1.0 | Index, lexical and concept signals, state transitions, corrections, scoped access, sandboxed ledger, test fixtures. The traffic reader now requires an explicit directory. | Production writer, host-specific launch checks, identities, media and live records |
 | Research volumes I and II | Selected Chinese source chapters, definitions, hypotheses and templates. English editorial companion and a portable skill. | Identifying relationship stories, private examples and internal planning |
 | Public integration 0.1.0 | A new event-sourced Rust reference kernel, CLI, replay samples, schema and comparison experiments | Model weights, real transport, private assistant state, third-party skills and credentials |

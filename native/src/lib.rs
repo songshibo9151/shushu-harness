@@ -5,6 +5,8 @@ mod scope;
 mod transition;
 use serde::Deserialize;
 use std::{panic::catch_unwind, ptr, slice};
+/// Typed duplicate-delivery checks. An available slot never grants permission.
+pub use transition::{Choice, Phase as PriorPhase, Previous, Purpose, reserve};
 
 const MAX_MESSAGE: usize = 16 * 1024 * 1024;
 

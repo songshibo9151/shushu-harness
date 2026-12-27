@@ -35,7 +35,7 @@ flowchart TD
 | Execution | The ledger records a reservation and later evidence. A separate native core models queue selection and uncertain delivery. The examples have no live transport. | [native](../../native/) |
 | U | A Chinese rule language separates intent, guards, work, evidence and checks. Its own search rules can change in response to failures. | [U](../../u/) |
 
-These are composable surfaces. The root CLI does not silently open the memory crate's private store or instruct the native library to deliver anything.
+[One host example](../../examples/README.md) composes these surfaces across seven branches. The root CLI does not silently open the memory crate's private store or instruct the native library to deliver anything.
 
 ## A host integration in five decisions
 

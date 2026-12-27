@@ -66,7 +66,7 @@ pub(crate) fn recover(successor: bool, attempts: u64) -> &'static str {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "snake_case")]
-pub(crate) enum Purpose {
+pub enum Purpose {
     Presence,
     Deferred,
     Answer,
@@ -74,7 +74,7 @@ pub(crate) enum Purpose {
 }
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Deserialize)]
 #[serde(rename_all = "snake_case")]
-pub(crate) enum Phase {
+pub enum Phase {
     Accepted,
     Unknown,
     Rejected,
@@ -82,23 +82,23 @@ pub(crate) enum Phase {
 }
 #[derive(Clone, Copy, Deserialize, Debug)]
 #[serde(deny_unknown_fields)]
-pub(crate) struct Previous {
-    same_result: bool,
+pub struct Previous {
+    pub same_result: bool,
     // None: old evidence without a cryptographic binding. Never enables a retry.
-    same_binding: Option<bool>,
-    purpose: Purpose,
-    phase: Phase,
+    pub same_binding: Option<bool>,
+    pub purpose: Purpose,
+    pub phase: Phase,
 }
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize)]
 #[serde(rename_all = "snake_case")]
-pub(crate) enum Choice {
+pub enum Choice {
     Reserve,
     Occupied,
     Mismatch,
     Review,
 }
 
-pub(crate) fn reserve(purpose: Purpose, prior: &[Previous]) -> Choice {
+pub fn reserve(purpose: Purpose, prior: &[Previous]) -> Choice {
     if purpose == Purpose::Legacy || prior.len() > 1024 {
         return Choice::Review;
     }

@@ -4,11 +4,13 @@
 
 **一个智能体能否不断改进自己，又不悄悄改掉“什么算完成”？**
 
-[English](README.md) · [四个实验](experiments/README.md) · [系统架构](docs/zh/architecture.md) · [协议](protocol/README.md) · [智能体入口](llms.txt) · [Apache-2.0](LICENSE)
+[English](README.md) · [在线实验](https://songshibo9151.github.io/shushu-harness/?case=1111&lang=zh) · [四个实验](experiments/README.md) · [系统架构](docs/zh/architecture.md) · [协议](protocol/README.md) · [智能体入口](llms.txt) · [Apache-2.0](LICENSE)
 
 这是世博与舒舒共同探索的开源项目。我们把一体反身、双 U、记忆代谢、智能体自进化和长程开发，放进同一个可以复跑的 Rust 工作区。
 
-先看一个虚构的例子。货物到了，收件人没签字。程序报告完成，自检全过，换回最初的验收条款，还是全过。它改了自己提交的回执。回到原始输入，才找出 **32 次误报**。第二个问题反过来问，假如人已经改变主意，系统会不会还拿昨天的许可替今天的人回答？
+从[《明天，重新认识我》](docs/zh/practice.md)走进我们的哲学。也可以直接[动手试一试](https://songshibo9151.github.io/shushu-harness/?case=1111&lang=zh)。如果今天的人改变了主意，系统还能不能记得昨天的灵感，同时尊重今天的决定？
+
+再看一个虚构的例子。货物到了，收件人没签字。程序报告完成，自检全过，换回最初的验收条款，还是全过。它改了自己提交的回执。回到原始输入，才找出 **32 次误报**。第二个问题反过来问，假如人已经改变主意，系统会不会还拿昨天的许可替今天的人回答？
 
 ## 先跑一遍
 
@@ -24,6 +26,9 @@ cargo run --locked --quiet -- demo
 
 | 想验证什么 | 从这里开始 |
 | --- | --- |
+| 把记忆、U 语言、任务账本与重复执行检查放进一次协作 | `cargo run -q --locked --example host` · [七条路径](examples/README.md) |
+| 如何跨语言核对同一组事件 | `node protocol/check.mjs` · [兼容性样例](protocol/vectors.json) |
+| 其他智能体如何发现能力 | `cargo run -q --locked -- catalog` · [机器可读目录](agent-manifest.json) |
 | 一个任务能否跨进程继续，恢复旧备份后能否识别过期授权 | `sh scripts/continue.sh` · [任务账本](src/journal.rs) |
 | 同一个查询能否只看到公开和本群已获准的记忆 | `cargo run --locked -q -p shushu-memory --bin recall < samples/room.json` · [记忆内核](memory/) |
 | 旧方法如何改进，怎样拒绝一次看起来更好的改动 | `cargo run --locked -q -- policy` · [学习与回退](samples/policy.jsonl) |

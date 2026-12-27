@@ -52,3 +52,13 @@ The initial head is the literal UTF-8 string `root`. The next head is the lowerc
 Limits per journal are 50,000 events, 32 MiB total and 64 KiB per event excluding the final LF. A single append replays the preceding log, so total work across many appends can grow quadratically. This implementation targets bounded local sessions. It has no automatic retention, compaction, distributed lock or encryption. Never overwrite the only evidence to clear a size limit.
 
 中文简述：同一项目和受众共享一条事件流，每次写入需要外部持有的最新凭据。提交人、核验人和接受人分别承担责任。记忆参考权与实际行动许可分开。旧备份与最新凭据不一致时应停下核对。详见[中文架构](../docs/zh/architecture.md)。
+
+## Test an independent reader
+
+Run `node protocol/check.mjs` with Node.js 20+ for a dependency-free encoding check. Run `cargo test --locked -p shushu --test vectors` to exercise the reference state machine.
+
+* [The vectors](vectors.json) name three UTF-8 traces. Each starts at `root`. Compare your head after each line with the corresponding entry in `heads`. There are 41 checkpoints covering all 23 actions. The [amendment stream](../samples/amendments.jsonl) includes Chinese IDs and a proposal without the optional acceptance field.
+* Each refusal is a separate branch. Apply exactly `prefix` lines, then attempt the supplied event via the supplied authenticated test role. Check the error and confirm that neither checkpoint nor state changed. Discard this branch before continuing. The 19 refusals include withdrawal, stale evidence, reusing labels and trying to adopt a failed trial.
+* The [JavaScript reader](check.mjs) checks canonical encoding, including reordered input keys. It processes trusted fixtures and uses only exact JavaScript integers. It does not implement authorization, full JSON Schema validation or task execution. Use a lossless integer parser for the full unsigned 64-bit wire range. The [Rust tests](../tests/vectors.rs) check state transitions and the refusal branches.
+
+独立实现可以逐行核对 41 个检查点。负例中的 `prefix` 是先成功读取的行数，每个负例都从指定位置独立开始。拒绝后，内容和检查点必须同时保持原样。示范中的 JavaScript 只检查编码，状态转移由 Rust 测试验证。

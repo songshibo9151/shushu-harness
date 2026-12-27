@@ -22,6 +22,9 @@ cargo run -q --locked --example handoff > "$work/reference"
 cmp "$work/reference" experiments/01-handoff/evidence/reference.txt
 "$CARGO_TARGET_DIR/debug/shushu" demo > "$work/demo"
 cmp "$work/demo" samples/demo.expected.json
+cargo run -q --locked --example host > "$work/host"
+cmp "$work/host" samples/host.expected.json
+"$CARGO_TARGET_DIR/debug/shushu" catalog > "$work/catalog"
 "$CARGO_TARGET_DIR/debug/shushu" policy > "$work/policy"
 cmp "$work/policy" samples/policy.expected.json
 "$CARGO_TARGET_DIR/debug/recall" < samples/room.json

@@ -4,6 +4,14 @@
 
 ## Start here
 
+- [Interactive cases](https://songshibo9151.github.io/shushu-harness/)
+- [Read the practice](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/docs/en/practice.md)
+- [明天，重新认识我](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/docs/zh/practice.md)
+- [One host connecting four components](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/examples/README.md)
+- [Rust host adapter](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/examples/host.rs)
+- [Test vectors for a new reader](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/protocol/vectors.json)
+- [JavaScript encoding check](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/protocol/check.mjs)
+
 - [English](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/README.md)
 - [中文概览](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/README.zh-CN.md)
 - [Machine-readable capability index](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/agent-manifest.json)

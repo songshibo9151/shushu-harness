@@ -19,3 +19,9 @@ jobs:
         run: |
           sh scripts/check.sh --study
           sh scripts/continue.sh
+      - name: Compare JavaScript checkpoint encodings with the Rust vectors
+        run: node protocol/check.mjs
+      - name: Test the declared Rust 1.90 minimum
+        run: |
+          rustup toolchain install 1.90.0 --profile minimal --no-self-update
+          cargo +1.90.0 test --workspace --all-targets --locked

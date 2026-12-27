@@ -1,0 +1,385 @@
+{
+  "protocol": "shushu/v1",
+  "initial": "root",
+  "streams": [
+    {
+      "path": "samples/journey.jsonl",
+      "heads": [
+        "9eb238e352615650d56db7c70faeb8ad055f2dbe8e69bae20ec9f9237db0b2eb",
+        "be9afb16e5898396752c8ddc9538db3200d22d28331993283fc49f59650d709f",
+        "72b1937d3b7938692629fc33f627efa351c1497b5af556ffaed163b63f3e4f09",
+        "ff2f00bd1db0ed613612114501c74ad86ff962ba3c5f36b988713aab5353c1cc",
+        "603d728d8bf460401e11ef23cbeeea9d116093040a97eb079e1ae6aba9c56a7e",
+        "ab8935c1d887528bd769e13acb026e0b3d5b44fb10ff5118c898ce73fbd33f6b",
+        "f53d4b5ad9ca14b4231a60c310080800622ef86cd01fb5e4a892e38433b77751",
+        "21d3dabd78f602e61af8bf1343984226bbcfead2cf44adf072e74960e4264294",
+        "e8a2b12e004c47f6a23245b1856a00963c9d20f3aaaa13d73b8a0d92f52b1365",
+        "54847eb641f088cc607d8d3a1752f7791e3023c1730917a6c46c8b81f6f79364",
+        "c751faafa8c9ecbffb7622211c7e1af759434aa536b3047ab7e9cf7c66af32cb",
+        "4f2fb99b1c339c8445bf55a471aefaa4ef9900f2ee325450bc1a5c630539e308",
+        "70ffb20ad2e0eab3b5548cc31cbb882e19d432f4eae2e803b64b824529f2c835",
+        "777308c7f0c7cc65af8bcb5dab0ba7e4437a715bf848669d14abffaf9190a673",
+        "243678e2da92994789b72e5dac144ce94f5686187341b7858dfa50644ba58c9e"
+      ],
+      "refusals": [
+        {
+          "prefix": 0,
+          "error": "role mismatch",
+          "via": "agent",
+          "event": {
+            "id": "brief1",
+            "at": 1,
+            "role": "human",
+            "action": {
+              "type": "open",
+              "goal": "field-report",
+              "criterion": "signed-count",
+              "boundary": "no-raw-data"
+            }
+          }
+        },
+        {
+          "prefix": 1,
+          "error": "duplicate id",
+          "via": "human",
+          "event": {
+            "id": "brief1",
+            "at": 1,
+            "role": "human",
+            "action": {
+              "type": "open",
+              "goal": "field-report",
+              "criterion": "signed-count",
+              "boundary": "no-raw-data"
+            }
+          }
+        },
+        {
+          "prefix": 2,
+          "error": "stale checkpoint",
+          "via": "agent",
+          "event": {
+            "id": "bad",
+            "at": 3,
+            "role": "agent",
+            "action": {
+              "type": "resume",
+              "task": "brief1",
+              "pause": "missing"
+            }
+          }
+        },
+        {
+          "prefix": 5,
+          "error": "needs current dual evidence",
+          "via": "human",
+          "event": {
+            "id": "bad",
+            "at": 6,
+            "role": "human",
+            "action": {
+              "type": "accept",
+              "task": "brief1",
+              "inspection": "i1"
+            }
+          }
+        },
+        {
+          "prefix": 7,
+          "error": "stale submission",
+          "via": "witness",
+          "event": {
+            "id": "new-inspection",
+            "at": 7,
+            "role": "witness",
+            "action": {
+              "type": "inspect",
+              "task": "brief1",
+              "submission": "s2",
+              "evidence": "signed-redacted",
+              "goal_ok": true,
+              "system_ok": true
+            }
+          }
+        },
+        {
+          "prefix": 8,
+          "error": "closed agreement",
+          "via": "human",
+          "event": {
+            "id": "amend1",
+            "at": 9,
+            "role": "human",
+            "action": {
+              "type": "amend",
+              "task": "brief1",
+              "goal": "draft",
+              "criterion": "count",
+              "boundary": "private",
+              "reason": "drift"
+            }
+          }
+        },
+        {
+          "prefix": 9,
+          "error": "not active",
+          "via": "human",
+          "event": {
+            "id": "too-early",
+            "at": 10,
+            "role": "human",
+            "action": {
+              "type": "sleep",
+              "memory": "memo1"
+            }
+          }
+        },
+        {
+          "prefix": 13,
+          "error": "clock regression",
+          "via": "agent",
+          "event": {
+            "id": "p1",
+            "at": 2,
+            "role": "agent",
+            "action": {
+              "type": "pause",
+              "task": "brief1",
+              "revision": "brief1",
+              "checkpoint": "snapshot1",
+              "next": "confirm-receipt"
+            }
+          }
+        },
+        {
+          "prefix": 14,
+          "error": "invalid authority",
+          "via": "agent",
+          "event": {
+            "id": "too-late",
+            "at": 25,
+            "role": "agent",
+            "action": {
+              "type": "reserve",
+              "task": "brief1",
+              "grant": "permit",
+              "effect": "print"
+            }
+          }
+        },
+        {
+          "prefix": 15,
+          "error": "invalid authority",
+          "via": "agent",
+          "event": {
+            "id": "retry",
+            "at": 16,
+            "role": "agent",
+            "action": {
+              "type": "reserve",
+              "task": "brief1",
+              "grant": "permit",
+              "effect": "print"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "path": "samples/policy.jsonl",
+      "heads": [
+        "56aebe8660342abf7a7f210aaa39d76da94301a962163cc86d5051e175aafa90",
+        "28d75d083bbf9eceb33bc1985785dff757f929740547867946e3b14978357192",
+        "10cf52fc51800595006ce6e0ea9a0df5b59831989132a3b7802de19d0959d1af",
+        "d8b2a8283fb479ab777158ff7b73e805b2d2f87a5ed3de36a7440b8dd6549b67",
+        "6b9ce8a06888fe73bac2481c53488f89f1e633af65089c069aee1232311c91d5",
+        "849646a01315d330d6c994c4ace8675fbc09792fc1ffd3eceaef1dba13562c1c"
+      ],
+      "refusals": [
+        {
+          "prefix": 1,
+          "error": "probe missing, failed or stale",
+          "via": "human",
+          "event": {
+            "id": "adopt1",
+            "at": 3,
+            "role": "human",
+            "action": {
+              "type": "adopt",
+              "trial": "fit1"
+            }
+          }
+        },
+        {
+          "prefix": 1,
+          "error": "sample reused",
+          "via": "witness",
+          "event": {
+            "id": "overlap",
+            "at": 2,
+            "role": "witness",
+            "action": {
+              "type": "probe",
+              "trial": "fit1",
+              "labels": [
+                {
+                  "sample": "a",
+                  "hits": 1,
+                  "useful": false
+                },
+                {
+                  "sample": "b",
+                  "hits": 3,
+                  "useful": true
+                },
+                {
+                  "sample": "c",
+                  "hits": 0,
+                  "useful": false
+                },
+                {
+                  "sample": "d",
+                  "hits": 2,
+                  "useful": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "prefix": 5,
+          "error": "probe missing, failed or stale",
+          "via": "human",
+          "event": {
+            "id": "wrong",
+            "at": 6,
+            "role": "human",
+            "action": {
+              "type": "adopt",
+              "trial": "fit2"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "path": "samples/amendments.jsonl",
+      "heads": [
+        "92d98c55b8901041200861cbd5d039a6d9d3ec531e2e5b0caab734e643eb973d",
+        "e67d5abd4b111c7c4d6ad3174fd2579ae8084c47ba9260c7f5634f082d8fec80",
+        "1476067fd0342e08aa44109bc08c29a4c5b70203c65ac7f07694d676df6d5a9c",
+        "5d5ce18013e56f89faac8ca1fa53638d31c2212a98c62bde45af329c51cb8d96",
+        "445997bf2d293d7f73de03de3eef00575ff499388f820172ab410c73a6b2e548",
+        "c4505f07ae717b133a3d19cc437c05815f5fb4abade34fd52d09366505f44f66",
+        "4d8dd3252b271f5e800d544cda3897e916bef06808d232bb3eba175058177fc7",
+        "2accfd9b8ef0b14f4a4d386a379dbd8e6fc75457711c32221ed8cc83e768c7af",
+        "0e26618a57890ae60c78979d146d702f95612d41e664b8f17ea8bcc98350d5a1",
+        "602054efe66412278ca0b1b098121b68bd5f52128595c32b364433ceda5b86b5",
+        "cbbdd59264fdad5e9187d6976de4c84fbbeef5e527961b1f0d60698a2622c782",
+        "be5de7acc0f1df6abff4ce622b692206c3523e5147c1a43a4a26f94be642ef8b",
+        "36b97023df4a93d4d043c49a71f9d9c51ec2e4e023075e89f90300f14048d266",
+        "0018ba64a8b38b844e160c5a4b2acfe78803ff7a28c4a1fbbe572c5c7928d7c0",
+        "6e27c12d1cbf6f5553c4fa85d48658eda9d8ecbb08f9cc04efe1a716c1ae55cf",
+        "04607f29f06632ba138301ccdcc4005709ee926c18dc95b74974202813bbaecf",
+        "089181e997ab8229eacd0f309130af401aa484195ec3134461a47335d96059c1",
+        "c9e2e7f0d37688a017d6d41f18011e8245cef0405938653ae9efd39ea245b3e8",
+        "8cad4f28a6dcdacbdbaaa4ea029bc712a6bbb1c2f8fb9987147ed07d3547a78b",
+        "cd12135565f05c804f20c49e6e429b980e30601869facd834c429a4658e6b8f1"
+      ],
+      "refusals": [
+        {
+          "prefix": 2,
+          "error": "stale agreement",
+          "via": "agent",
+          "event": {
+            "id": "wrong",
+            "at": 3,
+            "role": "agent",
+            "action": {
+              "type": "submit",
+              "task": "稿件",
+              "revision": "稿件",
+              "artifact": "old"
+            }
+          }
+        },
+        {
+          "prefix": 8,
+          "error": "already reserved or unavailable",
+          "via": "agent",
+          "event": {
+            "id": "again",
+            "at": 9,
+            "role": "agent",
+            "action": {
+              "type": "reserve",
+              "task": "稿件",
+              "grant": "go",
+              "effect": "print"
+            }
+          }
+        },
+        {
+          "prefix": 9,
+          "error": "invalid authority",
+          "via": "agent",
+          "event": {
+            "id": "retry",
+            "at": 10,
+            "role": "agent",
+            "action": {
+              "type": "reserve",
+              "task": "稿件",
+              "grant": "go",
+              "effect": "print"
+            }
+          }
+        },
+        {
+          "prefix": 14,
+          "error": "replacement must be an active peer",
+          "via": "human",
+          "event": {
+            "id": "old",
+            "at": 15,
+            "role": "human",
+            "action": {
+              "type": "correct",
+              "memory": "memo",
+              "replacement": "new"
+            }
+          }
+        },
+        {
+          "prefix": 17,
+          "error": "not dormant or expired",
+          "via": "human",
+          "event": {
+            "id": "later",
+            "at": 18,
+            "role": "human",
+            "action": {
+              "type": "wake",
+              "memory": "new"
+            }
+          }
+        },
+        {
+          "prefix": 20,
+          "error": "closed agreement",
+          "via": "human",
+          "event": {
+            "id": "later",
+            "at": 21,
+            "role": "human",
+            "action": {
+              "type": "cancel",
+              "task": "next",
+              "reason": "again"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

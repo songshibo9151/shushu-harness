@@ -1,0 +1,16 @@
+{"id":"brief1","at":1,"role":"human","action":{"type":"open","goal":"field-report","criterion":"signed-count","boundary":"no-raw-data"}}
+{"id":"p1","at":2,"role":"agent","action":{"type":"pause","task":"brief1","revision":"brief1","checkpoint":"snapshot1","next":"confirm-receipt"}}
+{"id":"r1","at":3,"role":"agent","action":{"type":"resume","task":"brief1","pause":"p1"}}
+{"id":"s1","at":4,"role":"agent","action":{"type":"submit","task":"brief1","revision":"brief1","artifact":"draft1"}}
+{"id":"i1","at":5,"role":"witness","action":{"type":"inspect","task":"brief1","submission":"s1","evidence":"receipt-pending","goal_ok":false,"system_ok":true}}
+{"id":"s2","at":6,"role":"agent","action":{"type":"submit","task":"brief1","revision":"brief1","artifact":"draft2"}}
+{"id":"i2","at":7,"role":"witness","action":{"type":"inspect","task":"brief1","submission":"s2","evidence":"signed-redacted","goal_ok":true,"system_ok":true}}
+{"id":"accept1","at":8,"role":"human","action":{"type":"accept","task":"brief1","inspection":"i2"}}
+{"id":"memo1","at":9,"role":"agent","action":{"type":"propose","kind":"lesson","source":"public-note","tags":["delivery","evidence"],"until":200,"acceptance":"accept1"}}
+{"id":"approve1","at":10,"role":"human","action":{"type":"review","memory":"memo1","approve":true}}
+{"id":"idea","at":11,"role":"agent","action":{"type":"propose","kind":"idea","source":"room-note","tags":["delivery","sketch"],"until":100}}
+{"id":"approve2","at":12,"role":"human","action":{"type":"review","memory":"idea","approve":true}}
+{"id":"shelf","at":13,"role":"human","action":{"type":"sleep","memory":"idea"}}
+{"id":"permit","at":14,"role":"human","action":{"type":"grant","task":"brief1","acceptance":"accept1","effect":"publish-draft","until":25}}
+{"id":"withdraw","at":15,"role":"human","action":{"type":"revoke","task":"brief1","grant":"permit"}}
+{"id":"renew","at":16,"role":"human","action":{"type":"grant","task":"brief1","acceptance":"accept1","effect":"publish-draft","until":30}}

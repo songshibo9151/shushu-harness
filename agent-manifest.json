@@ -14,7 +14,12 @@
     "safety": "SECURITY.md",
     "contributing": "CONTRIBUTING.md",
     "evidence": "experiments/README.md",
-    "provenance": "docs/PROVENANCE.md"
+    "provenance": "docs/PROVENANCE.md",
+    "practice": "docs/en/practice.md",
+    "practice_zh": "docs/zh/practice.md",
+    "host": "examples/README.md",
+    "vectors": "protocol/vectors.json",
+    "offline_lab": "docs/index.html"
   },
   "capabilities": [
     {
@@ -27,7 +32,9 @@
         "docs/en/research/README.md",
         "docs/zh/research/irp.md",
         "docs/zh/research/relationships.md",
-        "skills/shushu-harness/SKILL.md"
+        "skills/shushu-harness/SKILL.md",
+        "docs/en/practice.md",
+        "docs/zh/practice.md"
       ]
     },
     {
@@ -42,7 +49,10 @@
         "samples/journey.jsonl",
         "samples/demo.expected.json",
         "src/journal.rs",
-        "scripts/continue.sh"
+        "scripts/continue.sh",
+        "protocol/check.mjs",
+        "protocol/vectors.json",
+        "samples/amendments.jsonl"
       ]
     },
     {
@@ -93,6 +103,19 @@
         "experiments/01-handoff/README.md",
         "experiments/02-renewal/README.md"
       ]
+    },
+    {
+      "id": "host",
+      "description": {
+        "en": "Joint exercise with four Rust components",
+        "zh-CN": "四个 Rust 部件联合演练"
+      },
+      "paths": [
+        "examples/host.rs",
+        "examples/README.md",
+        "samples/host.jsonl",
+        "samples/host.expected.json"
+      ]
     }
   ],
   "runtime": {
@@ -100,15 +123,20 @@
     "demo": "cargo run --locked --quiet -- demo",
     "verification": [
       "sh scripts/check.sh --study",
-      "sh scripts/continue.sh"
+      "sh scripts/continue.sh",
+      "node protocol/check.mjs"
     ],
     "network": "Cargo can fetch dependencies at build time. The local examples require no service or credentials.",
-    "effects": "Synthetic fixtures only. No messaging transport. File commands operate on caller-supplied local paths."
+    "effects": "Synthetic fixtures only. No messaging transport. File commands operate on caller-supplied local paths.",
+    "optional_reader": "Node.js 20+ for the independent encoding check only",
+    "host": "cargo run --locked --quiet --example host",
+    "catalog": "cargo run --locked --quiet -- catalog"
   },
   "protocol": {
     "name": "shushu-events",
     "version": "1-draft",
     "schema": "protocol/event.schema.json",
     "trust": "Authenticate roles and scope outside the journal. Never execute events while reading a trace."
-  }
+  },
+  "website": "https://songshibo9151.github.io/shushu-harness/"
 }

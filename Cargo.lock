@@ -210,6 +210,9 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
+ "shushu-harness",
+ "shushu-memory",
+ "ulang",
 ]
 
 [[package]]
