@@ -12,6 +12,10 @@ cargo clippy --workspace --all-targets --locked -- -D warnings
 cargo test --workspace --all-targets --locked
 cargo test --workspace --doc --locked
 cargo build --workspace --bins --locked
+cargo run -q --locked -p ulang --example lab > "$work/lab.js"
+cmp "$work/lab.js" docs/lab-data.js
+cmp experiments/01-handoff/index.html docs/handoff.html
+cmp llms.txt docs/llms.txt
 export ULANG="$CARGO_TARGET_DIR/debug/ulang"
 (cd experiments/01-handoff && sh replay-u.sh)
 cargo run -q --locked --example handoff > "$work/reference"

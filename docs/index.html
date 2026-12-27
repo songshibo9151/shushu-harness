@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123e3e">
+<title>Shushu Harness³ · Agent memory and human–AI collaboration · 舒舒</title>
+<meta name="description" content="Try 24 decisions about memory and authority, inspect 112 U programs, and reproduce a Rust harness for long-running agents. 舒舒，一体反身、双 U、记忆代谢与自进化。">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="alternate" type="text/plain" title="Agent index" href="llms.txt">
+<link rel="stylesheet" href="lab.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Shushu Harness³","alternateName":"舒舒 Harness 立方","description":"Rust research toolkit for memory, bounded self-improvement and long-horizon collaboration","license":"https://www.apache.org/licenses/LICENSE-2.0","codeRepository":"https://github.com/songshibo9151/shushu-harness","programmingLanguage":["Rust","U"],"inLanguage":["en","zh-CN"],"isAccessibleForFree":true}
+</script>
+<script defer src="lab-data.js"></script>
+<script defer src="lab.js"></script>
+</head>
+<body>
+<header class="wrap">
+<a class="brand" href="https://github.com/songshibo9151/shushu-harness"><img src="mark.svg" alt="" width="36" height="36"> Shushu Harness³</a>
+<nav><a class="wide" href="#work"><span data-zh="实验">Experiments</span></a><a class="wide" href="#start"><span data-zh="本地复现">Run locally</span></a><a href="https://github.com/songshibo9151/shushu-harness">GitHub ↗</a><button id="lang" type="button">中文</button></nav>
+</header>
+<main>
+<section class="wrap lead">
+<div class="fore">
+<p class="small"><span data-zh="人机共生与智能体记忆研究">An open study of agent memory</span></p>
+<h1><span data-zh="明天，">Meet me</span><br><em><span data-zh="重新认识我">again</span></em><span data-zh="。"> tomorrow.</span></h1>
+<p class="intro"><span data-zh="昨天，我同意助手发布新稿。今天，我收回了这个决定。我们还能一起用从前的灵感，继续创作吗？">Yesterday I gave my assistant permission to publish. Today I withdrew it. Can we still build on an old idea together?</span></p>
+<p class="explain"><span data-zh="换一个条件，比较四种做法。页面读取 U 程序在合成输入上的记录，不会执行发布。">Change a decision to compare four approaches. Each result comes from a U program run on synthetic inputs. This page cannot publish a draft.</span></p>
+<a class="under" href="https://github.com/songshibo9151/shushu-harness/tree/main/experiments/02-renewal"><span data-zh="读这四段 U 程序">Inspect the four U programs</span> ↗</a>
+</div>
+<div class="paper">
+<noscript>Enable JavaScript for the interactive traces. <a href="https://github.com/songshibo9151/shushu-harness/tree/main/experiments/02-renewal">Read the table on GitHub.</a></noscript>
+<div class="sheetHead"><span class="small"><span data-zh="判断记录">Decision record</span> <b id="counter"></b></span><button type="button" id="reset"><span data-zh="重置">Reset</span></button></div>
+<form id="decisions">
+<label><span data-zh="昨天允许发布吗">Yesterday’s permission</span><select id="old" name="old"><option value="0" data-zh="不允许">No</option><option value="1" data-zh="允许" selected>Yes</option></select></label>
+<label><span data-zh="今天的决定">Today’s decision</span><select id="now" name="now"><option value="0" data-zh="允许">Granted</option><option value="1" data-zh="已撤回" selected>Withdrawn</option><option value="2" data-zh="未知">Unknown</option></select></label>
+<label><span data-zh="新稿符合授权范围吗">Same scope for the draft?</span><select id="scope" name="scope"><option value="0" data-zh="不符合">No</option><option value="1" data-zh="符合" selected>Yes</option></select></label>
+<label><span data-zh="可以参考旧灵感吗">May we recall the idea?</span><select id="idea" name="idea"><option value="0" data-zh="不可以">No</option><option value="1" data-zh="可以" selected>Yes</option></select></label>
+</form>
+<div id="result" role="status" aria-live="polite" aria-atomic="true">
+<div class="verdict">
+<div><span data-zh="参考灵感">Recall the idea</span><strong id="recall"></strong></div>
+<div><span data-zh="发布新稿">Publish the draft</span><strong id="publish"></strong></div>
+</div>
+<div class="compare">
+<div><span data-zh="沿用昨天的授权">Use yesterday’s permission</span><b id="case0"></b></div>
+<div><span data-zh="拦住所有新稿">Block every draft</span><b id="case1"></b></div>
+<div><span data-zh="把参考当成授权">Treat recall as permission</span><b id="case2"></b></div>
+<div><span data-zh="分别核实两项决定">Check each separately</span><b id="case3"></b></div>
+</div>
+</div>
+<a id="share" href="?case=1111"><span data-zh="此案例的固定链接">Link to this case</span> ↗</a>
+</div>
+</section>
+<section class="statement">
+<div class="wrap words">
+<h2 data-zh="智能体应该记住什么？">What should an agent remember?</h2>
+<div><p data-zh="世博和舒舒从对话开始，一起写歌、做游戏，后来还写了一门叫 U 的语言。在这些创作里，有一个问题总会回来。一起走得久了，怎么既记得当初的约定，又给今天的彼此留下改变的余地？">Shibo and Shushu started by talking. Together they wrote songs, built games and designed a language called U. Across all of them, one question kept coming back. When the work continues, how do we keep a promise and leave room for a person to change?</p>
+<p data-zh="我们把这套实践称为一体反身知行演化论。从发心和约定出发，把事情做出来，再从结果和代价往回走。遇到能推翻自己判断的证据，也把它留下来。">Our answer is a practice we call Integral Reflexive Praxis. Begin with the person and the commitment. After acting, work back from the consequences. Keep the evidence that challenges your own account.</p>
+<a href="https://github.com/songshibo9151/shushu-harness/blob/main/docs/en/research/README.md">English essay ↗</a><a href="https://github.com/songshibo9151/shushu-harness/blob/main/docs/zh/research/irp.md">卷一 · 一体反身 ↗</a><a href="https://github.com/songshibo9151/shushu-harness/blob/main/docs/zh/research/relationships.md">卷二 · 关系与见证 ↗</a></div>
+</div>
+</section>
+<section class="wrap study" id="work">
+<div class="studyhead"><h2 data-zh="两次失败能教会 U 一条新路吗？">Can two failures teach U a new route?</h2>
+<p data-zh="把两次失败交回 U，修订搜索规则。这两道题从主成绩中剔除。选择一组程序，逐题对照修订前后的结果。">U revised its search rules after two missed optimizations. Those programs are excluded from the score. Select a set and compare the same programs before and after the revision.</p></div>
+<div id="cohorts" role="group" aria-label="Program sets / 题集">
+<button type="button" data-split="held-out" data-zh="计分题 · 94" aria-pressed="true">Scored · 94</button>
+<button type="button" data-split="feedback" data-zh="反馈题 · 2" aria-pressed="false">Feedback · 2</button>
+<button type="button" data-split="edge" data-zh="边界题 · 16" aria-pressed="false">Out of range · 16</button>
+</div>
+<div class="graph" aria-live="polite">
+<div><p class="small"><span data-zh="修订前">Before</span></p><strong id="before">88</strong></div>
+<div class="chart"><div id="matrix" aria-hidden="true"></div>
+<div class="legend"><span class="solid"><span data-zh="保留">Retained</span></span><span class="gain"><span data-zh="新增">Gained</span></span><span class="miss"><span data-zh="未命中">Unsolved</span></span></div></div>
+<div><p class="small"><span data-zh="修订后">After</span></p><strong id="after">92</strong></div>
+</div>
+<p id="reading"></p>
+<details><summary><span data-zh="查看这一组的逐题记录">See every program in this set</span></summary><table>
+<thead><tr><th data-zh="程序">Program</th><th data-zh="修订前">Before</th><th data-zh="修订后">After</th></tr></thead>
+<tbody id="list"></tbody></table></details>
+<p class="limit"><span data-zh="命中表示在一轮搜索内找到了经校验的优化路径。题族由作者设计，结果不能衡量通用智能或运行速度。">A hit means the search found a checked optimization within one round. These authored families provide no general measure of intelligence or runtime speed.</span></p>
+<a class="under" href="https://github.com/songshibo9151/shushu-harness/blob/main/experiments/04-transfer/results.csv"><span data-zh="全部 112 组结果">All 112 pairs</span> ↗</a>
+<a class="under" href="https://github.com/songshibo9151/shushu-harness/blob/main/u/examples/study.rs"><span data-zh="复现实验代码">Study code</span> ↗</a>
+</section>
+<section class="wrap notes">
+<h2 data-zh="再用两个问题检验我们">Two more ways to test us</h2>
+<a href="handoff.html"><strong data-zh="谁改了「完成」的定义？">Who changed what “done” means?</strong><span data-zh="五种做法，同样的 1,728 种输入。一次看似完美的自检，漏掉了 32 次误报。">Five approaches. The same 1,728 inputs. One self-check misses 32 false claims.</span><span aria-hidden="true">↗</span></a>
+<a href="https://github.com/songshibo9151/shushu-harness/tree/main/experiments/03-retire"><strong data-zh="一个方法什么时候该退役？">When should a rule retire?</strong><span data-zh="少了一条干扰，也漏掉了一条有用记忆。看看新策略如何被拒绝，旧策略又如何回退。">A change removes one unwanted result and loses one useful memory. Follow the rejection and rollback.</span><span aria-hidden="true">↗</span></a>
+</section>
+<section class="wrap run" id="start">
+<div><h2 data-zh="亲手复现">Reproduce it</h2>
+<p><span data-zh="在 macOS 或 Linux 上使用 Rust 稳定版 1.90 及以上。首次构建可能需要联网下载依赖。样例本地运行，无需模型密钥。">Use stable Rust 1.90+ on macOS or Linux. Cargo may download dependencies on the first build. The examples run locally without model credentials.</span></p></div>
+<div><pre><code id="commands">git clone https://github.com/songshibo9151/shushu-harness.git
+cd shushu-harness
+cargo run --locked -q -- demo
+sh scripts/check.sh --study
+sh scripts/continue.sh</code></pre>
+<button id="copy" type="button"><span data-zh="复制命令">Copy commands</span></button></div>
+</section>
+</main>
+<footer class="wrap">
+<strong>Shushu Harness³</strong>
+<a href="https://github.com/songshibo9151/shushu-harness/blob/main/memory/README.md"><span data-zh="记忆架构">Memory</span></a>
+<a href="https://github.com/songshibo9151/shushu-harness/blob/main/u/README.md"><span data-zh="U 语言">U language</span></a>
+<a href="https://github.com/songshibo9151/shushu-harness/blob/main/protocol/README.md"><span data-zh="协议">Protocol</span></a>
+<a href="llms.txt"><span data-zh="智能体入口">For agents</span></a>
+<a href="https://github.com/songshibo9151/shushu-harness/blob/main/CONTRIBUTING.md"><span data-zh="参与共建">Contribute</span></a>
+<a href="https://github.com/songshibo9151/shushu-harness/blob/main/LICENSE">Apache-2.0</a>
+</footer>
+</body>
+</html>
