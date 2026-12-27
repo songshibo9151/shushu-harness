@@ -50,6 +50,7 @@ const FILES: &[(&str, &str)] = files![
     "experiments/02-renewal/README.md",
     "CONTRIBUTING.md",
     "docs/index.html",
+    "docs/evidence.html",
     "samples/amendments.jsonl",
     "samples/host.jsonl",
     "samples/host.expected.json",

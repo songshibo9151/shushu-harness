@@ -6,6 +6,13 @@
 <meta name="theme-color" content="#123e3e">
 <title>Shushu Harness³ · Agent memory and human–AI collaboration · 舒舒</title>
 <meta name="description" content="Try 24 decisions about memory and authority, inspect 112 U programs, and reproduce a Rust harness for long-running agents. 舒舒，一体反身、双 U、记忆代谢与自进化。">
+<link rel="canonical" href="https://songshibo9151.github.io/shushu-harness/">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<meta property="og:title" content="Shushu Harness³ · 明天，重新认识我">
+<meta property="og:description" content="A bilingual, reproducible study of agent memory, human decisions and self-improvement.">
+<meta property="og:url" content="https://songshibo9151.github.io/shushu-harness/">
+<meta property="og:type" content="website">
+<noscript><style>button,#decisions,#lang,#share,.compare,#cohorts,.chart,.study details,.sheetHead{display:none}.graph{grid-template-columns:1fr 1fr}</style></noscript>
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="alternate" type="text/plain" title="Agent index" href="llms.txt">
 <link rel="alternate" type="application/json" title="Machine-readable catalog" href="agent-manifest.json">
@@ -31,7 +38,7 @@
 <a class="under" href="https://github.com/songshibo9151/shushu-harness/tree/main/experiments/02-renewal"><span data-zh="读这四段 U 程序">Inspect the four U programs</span> ↗</a>
 </div>
 <div class="paper">
-<noscript>Enable JavaScript for the interactive traces. <a href="https://github.com/songshibo9151/shushu-harness/tree/main/experiments/02-renewal">Read the table on GitHub.</a></noscript>
+<noscript><p>Yesterday an author allowed publication. Today the author withdrew permission. An earlier idea is still available for reference.</p><p lang="zh-CN">旧灵感仍可参考。作者已经撤回新稿的发布许可。页面保留下列合成案例的判断。</p><p><a class="under" href="evidence.html#permission">Results for all four rules · 查看实验表 ↗</a></p></noscript>
 <div class="sheetHead"><span class="small"><span data-zh="判断记录">Decision record</span> <b id="counter"></b></span><button type="button" id="reset"><span data-zh="重置">Reset</span></button></div>
 <form id="decisions">
 <label><span data-zh="昨天允许发布吗">Yesterday’s permission</span><select id="old" name="old"><option value="0" data-zh="不允许">No</option><option value="1" data-zh="允许" selected>Yes</option></select></label>
@@ -41,8 +48,8 @@
 </form>
 <div id="result" role="status" aria-live="polite" aria-atomic="true">
 <div class="verdict">
-<div><span data-zh="参考灵感">Recall the idea</span><strong id="recall"></strong></div>
-<div><span data-zh="发布新稿">Publish the draft</span><strong id="publish"></strong></div>
+<div><span data-zh="参考灵感">Recall the idea</span><strong id="recall">Allowed</strong></div>
+<div data-answer="no"><span data-zh="发布新稿">Publish the draft</span><strong id="publish">No</strong></div>
 </div>
 <div class="compare">
 <div><span data-zh="沿用昨天的授权">Use yesterday’s permission</span><b id="case0"></b></div>
@@ -76,7 +83,7 @@
 <div class="legend"><span class="solid"><span data-zh="保留">Retained</span></span><span class="gain"><span data-zh="新增">Gained</span></span><span class="miss"><span data-zh="未命中">Unsolved</span></span></div></div>
 <div><p class="small"><span data-zh="修订后">After</span></p><strong id="after">92</strong></div>
 </div>
-<p id="reading"></p>
+<p id="reading">Of 94 scored programs, four more obtained a verified optimization. Two feedback cases and 16 out-of-range programs were reported separately.</p>
 <details><summary><span data-zh="查看这一组的逐题记录">See every program in this set</span></summary><table>
 <thead><tr><th data-zh="程序">Program</th><th data-zh="修订前">Before</th><th data-zh="修订后">After</th></tr></thead>
 <tbody id="list"></tbody></table></details>
@@ -105,6 +112,7 @@ sh scripts/continue.sh</code></pre>
 <a href="https://github.com/songshibo9151/shushu-harness/blob/main/memory/README.md"><span data-zh="记忆架构">Memory</span></a>
 <a href="https://github.com/songshibo9151/shushu-harness/blob/main/u/README.md"><span data-zh="U 语言">U language</span></a>
 <a href="https://github.com/songshibo9151/shushu-harness/blob/main/protocol/README.md"><span data-zh="协议">Protocol</span></a>
+<a href="evidence.html"><span data-zh="实验数据">Study tables</span></a>
 <a href="agent-manifest.json"><span data-zh="能力目录">Catalog</span></a>
 <a href="llms.txt"><span data-zh="智能体入口">For agents</span></a>
 <a href="https://github.com/songshibo9151/shushu-harness/blob/main/CONTRIBUTING.md"><span data-zh="参与共建">Contribute</span></a>

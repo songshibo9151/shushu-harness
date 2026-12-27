@@ -8,6 +8,7 @@
 - [Collected English and Chinese guides, code and traces](https://songshibo9151.github.io/shushu-harness/llms-full.txt)
 - [Versioned source release](https://github.com/songshibo9151/shushu-harness/releases/tag/v0.1.0)
 
+- [Study results in plain HTML · 四组实验数据](https://songshibo9151.github.io/shushu-harness/evidence.html)
 - [Interactive cases](https://songshibo9151.github.io/shushu-harness/)
 - [Read the practice](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/docs/en/practice.md)
 - [明天，重新认识我](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/docs/zh/practice.md)

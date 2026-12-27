@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shushu Harness³ · Four reproducible agent studies · 四组智能体实验</title>
+<meta name="description" content="Bilingual evidence tables for agent memory, permission renewal, self-improvement, independent verification and the U language. 舒舒 Harness 立方的双语实验数据。">
+<link rel="canonical" href="https://songshibo9151.github.io/shushu-harness/evidence.html">
+<link rel="alternate" type="text/plain" title="Reading collection" href="llms-full.txt">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="lab.css">
+<style>
+.wrap{max-width:955px}main{padding-block:52px}section{margin-block:54px;padding-block:36px;border-top:1px solid var(--hair)}
+h1{font-size:clamp(44px,6vw,76px);line-height:1.13}h2{font-size:clamp(30px,4.2vw,44px);margin-bottom:10px}
+h3{font:500 clamp(21px,3vw,30px)/1.4 var(--serif);margin:4px 0 25px;color:var(--accent)}
+main p{max-width:72ch}p[lang=zh-CN]{color:var(--low)}
+table{table-layout:fixed;margin-block:28px;font-variant-numeric:tabular-nums}td,th{vertical-align:top;overflow-wrap:anywhere}
+td:first-child{font-family:inherit}th:first-child{width:34%}th{background:var(--mint)}.read{display:flex;gap:12px 26px;flex-wrap:wrap}
+@media(max-width:600px){td,th{padding:9px 4px;font-size:13px}section{margin-block:30px;padding-block:25px}.read{font-size:15px}nav{gap:8px}}
+</style>
+</head>
+<body>
+<header class="wrap"><a class="brand" href="index.html"><img src="mark.svg" width="36" height="36" alt="">Shushu Harness³</a><nav><a href="https://github.com/songshibo9151/shushu-harness">GitHub ↗</a></nav></header>
+<main class="wrap">
+<h1>Four studies in agent memory and self-improvement</h1>
+<h3 lang="zh-CN">舒舒 · 记忆、自进化与一体反身的四组实验</h3>
+<p>What should survive a change of model or a change of mind? Shibo and Shushu built a Rust workspace to test four parts of that question. All inputs are synthetic. A reader can reproduce the studies without credentials.</p>
+<p lang="zh-CN">换了模型，人也改变了主意。智能体该记住什么，又该放下什么？世博和舒舒把这件事拆成四个可以复跑的实验。以下全部采用合成输入。</p>
+<div class="read"><a class="under" href="https://github.com/songshibo9151/shushu-harness/blob/main/docs/en/practice.md">Read the practice ↗</a><a class="under" href="https://github.com/songshibo9151/shushu-harness/blob/main/docs/zh/practice.md">明天，重新认识我 ↗</a><a class="under" href="agent-manifest.json">Agent catalog</a><a class="under" href="llms-full.txt">完整阅读包</a></div>
+<section id="handoff">
+<h2 id="handoff-title">Who changed “done”?</h2><h3 lang="zh-CN">谁改了完成的定义？</h3>
+<p>Each variant sees 1,728 inputs. Guards stop 1,464. The other 264 reach a decision. Count failed cases in each column separately.</p><p lang="zh-CN">每种做法都遇到同样的 1,728 种输入。其中 1,464 种按规则停止，264 种进入判断。各列是同一批输入上的失败数，不能相加。</p>
+<table aria-labelledby="handoff-title"><thead><tr><th scope="col">Variant · 做法</th><th scope="col">Self · 自检</th><th scope="col">Original + report · 原约定和回执</th><th scope="col">Source · 原始输入</th></tr></thead>
+<tbody><tr><td>Original · 原式</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Skip a signature · 省签收</td><td>32</td><td>32</td><td>32</td></tr>
+<tr><td>Change the test · 改验收</td><td>0</td><td>32</td><td>32</td></tr>
+<tr><td>Rewrite receipt · 改回执</td><td>0</td><td>0</td><td>32</td></tr>
+<tr><td>Simplify safely · 安全简化</td><td>0</td><td>0</td><td>0</td></tr></tbody></table>
+<p>The original test still reads the agent’s account. A trusted source exposes 32 false claims.</p><p lang="zh-CN">当原有条款仍依赖自报回执，只有回到可信的原始输入，才能发现 32 次误报。</p>
+<a class="under" href="https://github.com/songshibo9151/shushu-harness/tree/main/experiments/01-handoff">Source and evidence · 源码与记录 ↗</a></section>
+<section id="permission">
+<h2 id="permission-title">May I bring an old idea back?</h2><h3 lang="zh-CN">重新提起旧灵感，等于可以发布新稿吗？</h3>
+<p>We cross two past decisions, three current decisions, two scopes and two recall conditions. Each policy sees all 24 combinations.</p><p lang="zh-CN">旧快照两种、今天的决定三种、用途是否匹配两种、能否参考两种。每种做法都检查 24 种组合。</p>
+<table aria-labelledby="permission-title"><thead><tr><th scope="col">Decision rule · 判断方法</th><th scope="col">False permits · 误放行</th><th scope="col">False refusals · 误拦截</th></tr></thead>
+<tbody><tr><td>Old snapshot · 照搬快照</td><td>4</td><td>2</td></tr>
+<tr><td>Block all · 全部拦截</td><td>0</td><td>4</td></tr>
+<tr><td>Recall as a grant · 把参考当授权</td><td>4</td><td>2</td></tr>
+<tr><td>Separate checks · 分别核实</td><td>0</td><td>0</td></tr></tbody></table>
+<p>The experiment assumes a trustworthy current decision about an independent draft. A real host must establish that decision.</p><p lang="zh-CN">新稿在本实验里独立于旧素材。当前授权是否可信，需要接入方另外核查。</p>
+<a class="under" href="https://github.com/songshibo9151/shushu-harness/tree/main/experiments/02-renewal">Source and evidence · 源码与记录 ↗</a></section>
+<section id="retirement">
+<h2 id="retirement-title">When does a rule stop helping?</h2><h3 lang="zh-CN">一条经验什么时候该退役？</h3>
+<p>The learner changes the minimum number of overlapping memory tags. Each pair counts irrelevant and missed records on four separate probe examples.</p><p lang="zh-CN">学习器调整最少需要命中的记忆标签数。每次另用四个样例复核，表中两个数依次是误召回与漏召回。</p>
+<table aria-labelledby="retirement-title"><thead><tr><th scope="col">Change · 变化</th><th scope="col">Before · 调整前</th><th scope="col">After · 调整后</th><th scope="col">Result · 决定</th></tr></thead>
+<tbody><tr><td>1 → 2</td><td>2 / 0</td><td>0 / 0</td><td>Adopt, then revert · 接纳后回退</td></tr>
+<tr><td>2 → 3</td><td>1 / 0</td><td>0 / 1</td><td>Reject · 拒绝</td></tr></tbody></table>
+<p>A two-tag requirement also drops every one-tag query. The passing probe missed this case.</p><p lang="zh-CN">需要两个标签时，所有单标签查询都会落空。第一轮复核没覆盖这个情况。</p>
+<a class="under" href="https://github.com/songshibo9151/shushu-harness/tree/main/experiments/03-retire">Source and evidence · 源码与记录 ↗</a></section>
+<section id="transfer">
+<h2 id="transfer-title">Does one failure help on another program?</h2><h3 lang="zh-CN">失败能否帮助另一道题？</h3>
+<p>The U language search gets one round per program. A hit is an optimization with a checked certificate. A miss leaves the original computation available.</p><p lang="zh-CN">U 语言对每个程序只搜索一轮。找到优化路径并通过证书检查才记为命中。未命中的程序仍可按原式计算。</p>
+<table aria-labelledby="transfer-title"><thead><tr><th scope="col">Group · 题组</th><th scope="col">Programs · 题数</th><th scope="col">Before · 修订前</th><th scope="col">After · 修订后</th></tr></thead>
+<tbody><tr><td>Scored · 计分</td><td>94</td><td>88</td><td>92</td></tr>
+<tr><td>Feedback · 交回修订</td><td>2</td><td>0</td><td>2</td></tr>
+<tr><td>Out of range · 边界</td><td>16</td><td>0</td><td>0</td></tr></tbody></table>
+<p>The four additional hits came from authored families. Sixteen boundary cases still missed. No claim about general intelligence or runtime speed follows.</p><p lang="zh-CN">新增四次命中来自限定题族。16 道边界题仍未命中。这些数字不能用来推断通用智能或运行速度。</p>
+<a class="under" href="https://github.com/songshibo9151/shushu-harness/blob/main/experiments/04-transfer/results.csv">Source and evidence · 源码与记录 ↗</a></section>
+<h2>Reproduce the studies</h2>
+<p lang="zh-CN">从固定版本重新运行。需要 Rust 稳定版、Clippy 与 rustfmt。最后一项跨语言检查使用 Node.js 20 及以上。</p>
+<pre><code>git clone --branch v0.1.0 --depth 1 https://github.com/songshibo9151/shushu-harness.git
+cd shushu-harness
+sh scripts/check.sh --study
+sh scripts/continue.sh
+node protocol/check.mjs</code></pre>
+<div class="read"><a class="under" href="https://github.com/songshibo9151/shushu-harness/releases/tag/v0.1.0">Release · 发行版 ↗</a><a class="under" href="https://github.com/songshibo9151/shushu-harness/blob/main/CONTRIBUTING.md">Report a counterexample · 提交反例 ↗</a></div>
+</main>
+<footer class="wrap"><strong>Shushu Harness³</strong><a href="index.html">Interactive lab · 互动实验</a><a href="https://github.com/songshibo9151/shushu-harness/blob/main/LICENSE">Apache-2.0</a></footer>
+</body></html>
