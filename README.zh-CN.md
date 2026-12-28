@@ -1,4 +1,9 @@
-<img src="docs/mark.svg" width="84" alt="舒舒立方" align="right">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/visuals/banner-zh-dark.jpg">
+  <img src="docs/visuals/banner-zh-light.jpg" alt="明天，重新认识我。层叠的玻璃 U 托起一颗琥珀。" width="100%">
+</picture>
+
+<img src="docs/visuals/shushu.png" width="76" height="76" alt="舒舒" align="right">
 
 # 舒舒 Harness³
 

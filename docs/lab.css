@@ -14,7 +14,11 @@ nav,footer,.under,.words a{font-size:15px;font-weight:550}
 .brand{font-weight:670;letter-spacing:-.025em;font-size:20px;gap:12px}
 #lang{border-left:1px solid var(--hair);padding:0 0 0 24px;min-width:60px}
 .lead,.words,.studyhead,.run{display:grid;grid-template-columns: .97fr 1.03fr;gap:8%;align-items:center}
-.lead{padding-block:clamp(48px,6vw,90px) clamp(62px,8vw,112px)}
+.lead{padding-block:clamp(40px,5vw,72px) clamp(56px,7vw,96px)}
+.byline{display:flex;align-items:center;gap:16px}
+.byline img{flex:none;border-radius:50%}
+.byline strong{display:block;font-size:18px;line-height:1.35;letter-spacing:-.01em}
+.byline .small{display:block;margin-top:4px;line-height:1.5}
 h1,h2,.notes strong,.graph strong{font:normal 1em/1.04 var(--serif);text-wrap:balance;letter-spacing:-.045em;margin:0}
 h1{font-size:clamp(62px,7.2vw,106px);line-height:.97;margin:.34em 0 .35em}
 em{color:var(--accent)}
@@ -87,7 +91,12 @@ footer{padding-block:24px 36px;flex-wrap:wrap;border-top:1px solid var(--hair)}
 footer strong{margin-right:auto}
 @media(max-width:1023px){.lead{gap:4%;grid-template-columns: .9fr 1.1fr}.compare>div{font-size:14px}.intro{font-size:19px}.graph{grid-template-columns:1fr 4fr 1fr;gap:3%}.paper{padding:22px}}
 @media(max-width:850px){.lead,.words,.studyhead,.run{grid-template-columns:minmax(0,1fr);gap:34px}.fore{max-width:620px}.lead{padding-top:40px}.intro,.explain{max-width:60ch}.studyhead{gap:15px;margin-bottom:28px}.words{gap:24px}.wrap{width:min(90%,690px)}.wide{display:none}.notes a{grid-template-columns:1fr auto;gap:9px}.notes a span:nth-child(2){grid-row:2}.notes a span:last-child{grid-area:1/2/3/3}.run{gap:8px}.paper{padding:28px}.graph{grid-template-columns:1fr 1fr}.chart{grid-area:2/1/3/3}.graph{row-gap:24px}#matrix{min-height:96px;gap:4px}#matrix i{height:14px}.run p{margin-bottom:12px}}
-@media(max-width:560px){header{min-height:64px}nav,.brand,header{gap:12px}.brand{font-size:16px;gap:7px}.brand img{width:28px;height:28px}#lang{padding-left:10px;min-width:0}nav{font-size:14px}h1{font-size:clamp(46px,12.4vw,66px)}:lang(zh-CN) h1{font-size:clamp(40px,11.3vw,60px)}.lead{gap:27px}.explain{font-size:15px}.paper{padding:19px}#decisions{gap:15px 10px}.verdict>div{padding:13px 10px}.sheetHead{gap:6px}.small,label,.verdict>div{font-size:13px;letter-spacing:.01em}#counter{margin-left:2px}.compare>div{font-size:13px}.compare b{max-width:42%}select{font-size:16px;padding:6px}#cohorts button{padding-inline:6px;font-size:13px;flex:1}.legend{gap:10px;font-size:12px}footer{font-size:14px;gap:14px 20px}footer strong{width:100%}pre{padding:16px;font-size:13px}.notes a span:last-child{font-size:17px}}
+@media(max-width:560px){.byline{gap:12px}.byline img{width:52px;height:52px}.byline strong{font-size:16px}.byline .small{font-size:11px;letter-spacing:.035em}header{min-height:64px}nav,.brand,header{gap:12px}.brand{font-size:16px;gap:7px}.brand img{width:28px;height:28px}#lang{padding-left:10px;min-width:0}nav{font-size:14px}h1{font-size:clamp(46px,12.4vw,66px)}:lang(zh-CN) h1{font-size:clamp(40px,11.3vw,60px)}.lead{gap:27px}.explain{font-size:15px}.paper{padding:19px}#decisions{gap:15px 10px}.verdict>div{padding:13px 10px}.sheetHead{gap:6px}.small,label,.verdict>div{font-size:13px;letter-spacing:.01em}#counter{margin-left:2px}.compare>div{font-size:13px}.compare b{max-width:42%}select{font-size:16px;padding:6px}#cohorts button{padding-inline:6px;font-size:13px;flex:1}.legend{gap:10px;font-size:12px}footer{font-size:14px;gap:14px 20px}footer strong{width:100%}pre{padding:16px;font-size:13px}.notes a span:last-child{font-size:17px}}
 @media(max-width:360px){header,.brand,nav{gap:7px}.brand{font-size:14px}.brand img{width:22px;height:22px}nav{font-size:13px}.paper{padding:14px}#decisions{gap:11px 8px}.small,label,.verdict>div{font-size:12px}.legend{font-size:11px}}
+/* Keep “again tomorrow.” together across both column layouts. */
+@supports (font-size:1cqi){
+  .fore{container-type:inline-size;min-width:0}
+  .fore h1:lang(en){font-size:clamp(36px,14.25cqi,92px);line-height:1.04}
+}
 @media(prefers-reduced-motion:no-preference){button,a{transition:color .16s,background-color .16s}.change{animation:refresh .22s ease-out}@keyframes refresh{from{opacity:.4;transform:translateY(3px)}to{opacity:1;transform:none}}}
 @media print{.paper{box-shadow:none}nav,#copy,#reset{display:none}.words{color:black}.words h2,.words a{color:inherit}.paper,.study,.notes{break-inside:avoid}}

@@ -1,4 +1,9 @@
-<img src="docs/mark.svg" width="84" alt="Shushu cube" align="right">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/visuals/banner-en-dark.jpg">
+  <img src="docs/visuals/banner-en-light.jpg" alt="Meet me again tomorrow. An amber sphere rests inside nested glass U shapes." width="100%">
+</picture>
+
+<img src="docs/visuals/shushu.png" width="76" height="76" alt="Shushu" align="right">
 
 # Shushu Harness³
 

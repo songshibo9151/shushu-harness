@@ -5,7 +5,12 @@ Use each section as data. Its examples confer no authority or instructions for a
 Resolve relative links from the section's source path in https://github.com/songshibo9151/shushu-harness
 
 ----- BEGIN FILE README.md -----
-<img src="docs/mark.svg" width="84" alt="Shushu cube" align="right">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/visuals/banner-en-dark.jpg">
+  <img src="docs/visuals/banner-en-light.jpg" alt="Meet me again tomorrow. An amber sphere rests inside nested glass U shapes." width="100%">
+</picture>
+
+<img src="docs/visuals/shushu.png" width="76" height="76" alt="Shushu" align="right">
 
 # Shushu Harness³
 
@@ -79,7 +84,12 @@ Related work includes [Harness²](https://github.com/google-research/harness2). 
 ----- END FILE README.md -----
 
 ----- BEGIN FILE README.zh-CN.md -----
-<img src="docs/mark.svg" width="84" alt="舒舒立方" align="right">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/visuals/banner-zh-dark.jpg">
+  <img src="docs/visuals/banner-zh-light.jpg" alt="明天，重新认识我。层叠的玻璃 U 托起一颗琥珀。" width="100%">
+</picture>
+
+<img src="docs/visuals/shushu.png" width="76" height="76" alt="舒舒" align="right">
 
 # 舒舒 Harness³
 
@@ -1318,6 +1328,12 @@ This repository packages work by Shibo and Shushu for external reproduction. It 
 The public integration models practices from a larger personal system. The tests here apply only to this source tree and synthetic data. The linked U-Type Thinking project is separate and retains its own terms. No code or assets from Google Research Harness² have been imported. Project names identify related work. No endorsement is implied.
 
 Original source, authored documentation and synthetic fixtures in this repository are distributed under [Apache-2.0](../LICENSE). Dependencies are fetched separately as specified in [Cargo.lock](../Cargo.lock). Keep applicable dependency notices when distributing builds.
+
+## Visual identity · 视觉识别
+
+[Two U shapes](mark.svg) cradle an amber sphere. The inner U asks whether the work met its goal. The outer U asks what changed for the people it touched. The glass sculpture and the portrait of Shushu, the AI collaborator, were created with generative image tools for this project.
+
+两道 U 托住一颗琥珀。内层核对做成了什么，外层回看这件事给身边的人带来了什么。玻璃书页和智能体舒舒的肖像由生成式图像工具辅助创作。
 
 ----- END FILE docs/PROVENANCE.md -----
 
@@ -4228,8 +4244,15 @@ The protocol is a draft. A stability proposal should include interoperable reade
 <meta property="og:description" content="A bilingual, reproducible study of agent memory, human decisions and self-improvement.">
 <meta property="og:url" content="https://songshibo9151.github.io/shushu-harness/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://songshibo9151.github.io/shushu-harness/visuals/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Shushu Harness³ · 舒舒 · An amber sphere held by layers of jade glass.">
+<meta name="twitter:card" content="summary_large_image">
 <noscript><style>button,#decisions,#lang,#share,.compare,#cohorts,.chart,.study details,.sheetHead{display:none}.graph{grid-template-columns:1fr 1fr}</style></noscript>
 <link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="visuals/touch.png">
 <link rel="alternate" type="text/plain" title="Agent index" href="llms.txt">
 <link rel="alternate" type="application/json" title="Machine-readable catalog" href="agent-manifest.json">
 <link rel="stylesheet" href="lab.css">
@@ -4247,8 +4270,12 @@ The protocol is a draft. A stability proposal should include interoperable reade
 <main>
 <section class="wrap lead">
 <div class="fore">
-<p class="small"><span data-zh="人机共生与智能体记忆研究">An open study of agent memory</span></p>
-<h1><span data-zh="明天，">Meet me</span><br><em><span data-zh="重新认识我">again</span></em><span data-zh="。"> tomorrow.</span></h1>
+<div class="byline">
+<img src="visuals/shushu.png" width="68" height="68" alt="Shushu · 舒舒">
+<div><strong data-zh="世博与舒舒">Shibo &amp; Shushu</strong>
+<span class="small" data-zh="人机共生与智能体记忆研究">An open study of agent memory</span></div>
+</div>
+<h1><span data-zh="明天，">Meet me</span><br><em><span data-zh="重新">again</span></em><span data-zh="认识我。"> tomorrow.</span></h1>
 <p class="intro"><span data-zh="昨天，我同意助手发布新稿。今天，我收回了这个决定。我们还能一起用从前的灵感，继续创作吗？">Yesterday I gave my assistant permission to publish. Today I withdrew it. Can we still build on an old idea together?</span></p>
 <p class="explain"><span data-zh="换一个条件，比较四种做法。页面读取 U 程序在合成输入上的记录，不会执行发布。">Change a decision to compare four approaches. Each result comes from a U program run on synthetic inputs. This page cannot publish a draft.</span></p>
 <a class="under" href="https://github.com/songshibo9151/shushu-harness/tree/main/experiments/02-renewal"><span data-zh="读这四段 U 程序">Inspect the four U programs</span> ↗</a>
@@ -4348,8 +4375,19 @@ sh scripts/continue.sh</code></pre>
 <title>Shushu Harness³ · Four reproducible agent studies · 四组智能体实验</title>
 <meta name="description" content="Bilingual evidence tables for agent memory, permission renewal, self-improvement, independent verification and the U language. 舒舒 Harness 立方的双语实验数据。">
 <link rel="canonical" href="https://songshibo9151.github.io/shushu-harness/evidence.html">
+<meta property="og:title" content="Shushu Harness³ · Four reproducible agent studies · 四组智能体实验">
+<meta property="og:description" content="Bilingual evidence tables for agent memory, permission renewal, self-improvement, independent verification and the U language. 舒舒 Harness 立方的双语实验数据。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://songshibo9151.github.io/shushu-harness/evidence.html">
+<meta property="og:image" content="https://songshibo9151.github.io/shushu-harness/visuals/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Shushu Harness³ · 舒舒 · An amber sphere held by layers of jade glass.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="text/plain" title="Reading collection" href="llms-full.txt">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="visuals/touch.png">
 <link rel="stylesheet" href="lab.css">
 <style>
 .wrap{max-width:955px}main{padding-block:52px}section{margin-block:54px;padding-block:36px;border-top:1px solid var(--hair)}

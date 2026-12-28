@@ -13,3 +13,9 @@ This repository packages work by Shibo and Shushu for external reproduction. It 
 The public integration models practices from a larger personal system. The tests here apply only to this source tree and synthetic data. The linked U-Type Thinking project is separate and retains its own terms. No code or assets from Google Research Harness² have been imported. Project names identify related work. No endorsement is implied.
 
 Original source, authored documentation and synthetic fixtures in this repository are distributed under [Apache-2.0](../LICENSE). Dependencies are fetched separately as specified in [Cargo.lock](../Cargo.lock). Keep applicable dependency notices when distributing builds.
+
+## Visual identity · 视觉识别
+
+[Two U shapes](mark.svg) cradle an amber sphere. The inner U asks whether the work met its goal. The outer U asks what changed for the people it touched. The glass sculpture and the portrait of Shushu, the AI collaborator, were created with generative image tools for this project.
+
+两道 U 托住一颗琥珀。内层核对做成了什么，外层回看这件事给身边的人带来了什么。玻璃书页和智能体舒舒的肖像由生成式图像工具辅助创作。
