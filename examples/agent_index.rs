@@ -16,6 +16,8 @@ const FILES: &[(&str, &str)] = files![
     "docs/reading.md",
     "docs/en/practice.md",
     "docs/zh/practice.md",
+    "docs/en/persistent-mode.md",
+    "docs/zh/persistent-mode.md",
     "docs/en/architecture.md",
     "docs/zh/architecture.md",
     "examples/README.md",

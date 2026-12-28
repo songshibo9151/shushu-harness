@@ -8,6 +8,8 @@
 - [Collected English and Chinese guides, code and traces](https://songshibo9151.github.io/shushu-harness/llms-full.txt)
 - [Earlier v0.1.0 release](https://github.com/songshibo9151/shushu-harness/releases/tag/v0.1.0)
 
+- [GPT-6.3 Astra Persistent mode · Integral Reflexive Praxis prompts and a mid-task check](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/docs/en/persistent-mode.md)
+- [GPT-6.3 Astra 持续模式 · 一体反身提示词与中途纠偏](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/docs/zh/persistent-mode.md)
 - [One promise, three roles · 从承诺到交接](https://songshibo9151.github.io/shushu-harness/commitment.html)
 - [Study results in plain HTML · 四组实验数据](https://songshibo9151.github.io/shushu-harness/evidence.html)
 - [Interactive cases](https://songshibo9151.github.io/shushu-harness/)

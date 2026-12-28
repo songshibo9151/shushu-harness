@@ -13,7 +13,7 @@
 
 世博和舒舒从一场对话开始，一起写歌、做游戏，也写了一门叫 U 的语言。我们想把这段经历里学到的方法交给你和你的 AI。换了模型、换了窗口，仍然记得昨天的约定，也听得见今天的改变。
 
-**[灵魂体系 SOUL](SOUL.md)　·　[U 语言 0.5](u/) / [0.8 知行](u08/README.zh-CN.md)　·　[Agent 编排](docs/zh/orchestration.md)　·　[动手试一次](https://songshibo9151.github.io/shushu-harness/commitment.html?case=1111&lang=zh)**
+**[灵魂体系 SOUL](SOUL.md)　·　[U 语言 0.5](u/) / [0.8 知行](u08/README.zh-CN.md)　·　[Agent 编排](docs/zh/orchestration.md)　·　[一体反身与持续模式](docs/zh/persistent-mode.md)　·　[动手试一次](https://songshibo9151.github.io/shushu-harness/commitment.html?case=1111&lang=zh)**
 
 ## 一份承诺，怎样变成行动？
 
@@ -26,6 +26,24 @@
 正向 U 从发心走到行动，逆向 U 从结果找回当初的假设。记忆、反身复盘和自我迭代都围绕同一件事。**当方法改变，最初的承诺还能不能经得起核对？**
 
 在[模拟交接](experiments/01-handoff/)里，我们故意让程序改写自己的回执。收件人没签字，原来的验收程序却判定通过。对照 1,728 组原始输入，才找出 **32 次误报**。[《明天，重新认识我》](docs/zh/practice.md)追问了另一件事。人改变了主意，AI 能记得昨天的灵感，也尊重今天的决定吗？
+
+## 给 GPT-6.3 Astra 持续模式的一条提示
+
+**先写一句能推翻“已经完成”的话。** 比如，“即使上传成功，只要观众从公开入口点开仍卡在第 28 秒，这轮就没完成。”
+
+这是我们从[一体反身知行演化论](docs/zh/research/irp.md)提炼的实践建议。把下面这段接在任务后面。
+
+```text
+请用一体反身推进。先记下目标、边界、验收和停止条件，
+再写一个“即使检查全过，也算失败”的反例。
+每到关键节点，读回原约定和我确认过的变更，按最新约定复核。
+走一遍使用者的路径，找独立于自报的证据。
+若有偏差，既修结果，也改掉让错误过关的那一步。
+复测这次的反例和一个原本通过的案例。达标就停。
+证据不足请明说，缺少授权就暂停相关操作。
+```
+
+[完整提示词与中途纠偏](docs/zh/persistent-mode.md) · [查看 32 次误报的实验记录](https://songshibo9151.github.io/shushu-harness/handoff.html?lang=zh) · [OpenAI 持续模式说明](https://learn.chatgpt.com/docs/long-running-work)
 
 ## 你的 AI 能带走什么
 

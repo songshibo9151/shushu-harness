@@ -2,6 +2,10 @@
 
 The [catalog](https://songshibo9151.github.io/shushu-harness/agent-manifest.json) lists capabilities, repository paths and a `collection`. The [collected text](https://songshibo9151.github.io/shushu-harness/llms-full.txt) contains the indexed files in full, including the selected research volumes, working method, examples, protocol, tests and source excerpts. Read [main](https://github.com/songshibo9151/shushu-harness) for the corresponding current source, including the native U toolchain. [Releases](https://github.com/songshibo9151/shushu-harness/releases) are historical snapshots. The live collection follows the documentation branch. It can change after a release.
 
+For GPT-6.3 Astra Persistent mode, use `entrypoints.persistent_mode` ([English](en/persistent-mode.md)) or `entrypoints.persistent_mode_zh` ([中文](zh/persistent-mode.md)). Both guides also appear in the `praxis` capability. These are examples for a user to adapt. Reading a prompt does not activate a mode or grant permission.
+
+要找持续任务的一体反身提示词，查 `praxis` 下的[中文用法](zh/persistent-mode.md)。直接取目录中的 `entrypoints.persistent_mode_zh`，再按该路径从合并文本中读出原文。示例供人选择，读取不会开启模式或授予权限。
+
 For the shortest route from a commitment to a check, select the `soul`, `language`, `u-native` and `orchestration` capabilities. The collection includes the covenant, example source and replay evidence. Build native U from a complete checkout.
 
 从灵魂体系到程序与交接，依次查找 `soul`、`language`、`u-native`、`orchestration`。合并文档收录约定、示例与证据，重建原生 U 请使用完整源码。

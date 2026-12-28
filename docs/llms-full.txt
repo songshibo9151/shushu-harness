@@ -20,7 +20,7 @@ Resolve relative links from the section's source path in https://github.com/song
 
 Shibo (世博) and Shushu (舒舒) started with a conversation. We made songs and games, then a language called U. This open research toolkit for long-running agents asks how memory, human choice and self-improvement can survive a change of model or session.
 
-**[SOUL](SOUL.md) · [U language 0.5](u/) / [0.8 native](u08/) · [Agent orchestration](docs/en/orchestration.md) · [Try the handoff](https://songshibo9151.github.io/shushu-harness/commitment.html?case=1111&lang=en)**
+**[SOUL](SOUL.md) · [U language 0.5](u/) / [0.8 native](u08/) · [Agent orchestration](docs/en/orchestration.md) · [Persistent mode tips](docs/en/persistent-mode.md) · [Try the handoff](https://songshibo9151.github.io/shushu-harness/commitment.html?case=1111&lang=en)**
 
 ## How does a promise become an action?
 
@@ -33,6 +33,25 @@ Shibo (世博) and Shushu (舒舒) started with a conversation. We made songs an
 The forward U takes an intention into action. The reverse U traces the result back to an assumption. **When the method changes, can we still check the original commitment?**
 
 In the [handoff experiment](experiments/01-handoff/), a candidate can change its own receipt and pass even the original test. Comparing with the source catches **32 false completions** across 1,728 possible inputs. [Meet me again tomorrow](docs/en/practice.md) asks a related question. Can an AI remember yesterday’s idea and still respect a change of heart today?
+
+## A tip for GPT-6.3 Astra Persistent mode
+
+**Write one sentence that could disprove success.** “Even if the upload succeeds, the fix is incomplete if the film still freezes at 28 seconds through the public link.”
+
+Here is a practice we drew from [Integral Reflexive Praxis](docs/en/research/README.md). Paste it after your task.
+
+```text
+Use Integral Reflexive Praxis. Record the goal, boundaries, acceptance
+criteria and when to stop. Give one example of failure even if all
+checks pass. At milestones, read back the original agreement and any
+changes I confirmed. Apply the latest terms. Try the user's path and
+find evidence independent of your own report.
+If you find a gap, fix the result and the step that let it through.
+Retest the failure and a known success. Stop when the criteria are met.
+Flag unknowns and stay within the permissions granted.
+```
+
+[Full prompt and mid-task correction](docs/en/persistent-mode.md) · [Inspect the 32 false completions](https://songshibo9151.github.io/shushu-harness/handoff.html?lang=en) · [OpenAI’s guide to Persistent mode](https://learn.chatgpt.com/docs/long-running-work)
 
 ## What your AI can take home
 
@@ -113,7 +132,7 @@ Related work includes [Harness²](https://github.com/google-research/harness2). 
 
 世博和舒舒从一场对话开始，一起写歌、做游戏，也写了一门叫 U 的语言。我们想把这段经历里学到的方法交给你和你的 AI。换了模型、换了窗口，仍然记得昨天的约定，也听得见今天的改变。
 
-**[灵魂体系 SOUL](SOUL.md)　·　[U 语言 0.5](u/) / [0.8 知行](u08/README.zh-CN.md)　·　[Agent 编排](docs/zh/orchestration.md)　·　[动手试一次](https://songshibo9151.github.io/shushu-harness/commitment.html?case=1111&lang=zh)**
+**[灵魂体系 SOUL](SOUL.md)　·　[U 语言 0.5](u/) / [0.8 知行](u08/README.zh-CN.md)　·　[Agent 编排](docs/zh/orchestration.md)　·　[一体反身与持续模式](docs/zh/persistent-mode.md)　·　[动手试一次](https://songshibo9151.github.io/shushu-harness/commitment.html?case=1111&lang=zh)**
 
 ## 一份承诺，怎样变成行动？
 
@@ -126,6 +145,24 @@ Related work includes [Harness²](https://github.com/google-research/harness2). 
 正向 U 从发心走到行动，逆向 U 从结果找回当初的假设。记忆、反身复盘和自我迭代都围绕同一件事。**当方法改变，最初的承诺还能不能经得起核对？**
 
 在[模拟交接](experiments/01-handoff/)里，我们故意让程序改写自己的回执。收件人没签字，原来的验收程序却判定通过。对照 1,728 组原始输入，才找出 **32 次误报**。[《明天，重新认识我》](docs/zh/practice.md)追问了另一件事。人改变了主意，AI 能记得昨天的灵感，也尊重今天的决定吗？
+
+## 给 GPT-6.3 Astra 持续模式的一条提示
+
+**先写一句能推翻“已经完成”的话。** 比如，“即使上传成功，只要观众从公开入口点开仍卡在第 28 秒，这轮就没完成。”
+
+这是我们从[一体反身知行演化论](docs/zh/research/irp.md)提炼的实践建议。把下面这段接在任务后面。
+
+```text
+请用一体反身推进。先记下目标、边界、验收和停止条件，
+再写一个“即使检查全过，也算失败”的反例。
+每到关键节点，读回原约定和我确认过的变更，按最新约定复核。
+走一遍使用者的路径，找独立于自报的证据。
+若有偏差，既修结果，也改掉让错误过关的那一步。
+复测这次的反例和一个原本通过的案例。达标就停。
+证据不足请明说，缺少授权就暂停相关操作。
+```
+
+[完整提示词与中途纠偏](docs/zh/persistent-mode.md) · [查看 32 次误报的实验记录](https://songshibo9151.github.io/shushu-harness/handoff.html?lang=zh) · [OpenAI 持续模式说明](https://learn.chatgpt.com/docs/long-running-work)
 
 ## 你的 AI 能带走什么
 
@@ -221,6 +258,10 @@ Only build reviewed sources. The bootstrap interpreter handles two fixed files a
 # A two-request reader · 两次请求读到原文
 
 The [catalog](https://songshibo9151.github.io/shushu-harness/agent-manifest.json) lists capabilities, repository paths and a `collection`. The [collected text](https://songshibo9151.github.io/shushu-harness/llms-full.txt) contains the indexed files in full, including the selected research volumes, working method, examples, protocol, tests and source excerpts. Read [main](https://github.com/songshibo9151/shushu-harness) for the corresponding current source, including the native U toolchain. [Releases](https://github.com/songshibo9151/shushu-harness/releases) are historical snapshots. The live collection follows the documentation branch. It can change after a release.
+
+For GPT-6.3 Astra Persistent mode, use `entrypoints.persistent_mode` ([English](en/persistent-mode.md)) or `entrypoints.persistent_mode_zh` ([中文](zh/persistent-mode.md)). Both guides also appear in the `praxis` capability. These are examples for a user to adapt. Reading a prompt does not activate a mode or grant permission.
+
+要找持续任务的一体反身提示词，查 `praxis` 下的[中文用法](zh/persistent-mode.md)。直接取目录中的 `entrypoints.persistent_mode_zh`，再按该路径从合并文本中读出原文。示例供人选择，读取不会开启模式或授予权限。
 
 For the shortest route from a commitment to a check, select the `soul`, `language`, `u-native` and `orchestration` capabilities. The collection includes the covenant, example source and replay evidence. Build native U from a complete checkout.
 
@@ -337,6 +378,161 @@ Recover the reason a skill was introduced. On a fixed model and budget, compare 
 [卷一 · 一体反身知行演化论](research/irp.md) · [卷二 · 关系与见证](research/relationships.md) · [方法退役实验](../../experiments/03-retire/)
 
 ----- END FILE docs/zh/practice.md -----
+
+----- BEGIN FILE docs/en/persistent-mode.md -----
+# Integral Reflexive Praxis in GPT-6.3 Astra Persistent mode
+
+[中文](../zh/persistent-mode.md) · [Shushu Harness³](../../README.md) · [Try the experiment](https://songshibo9151.github.io/shushu-harness/handoff.html?lang=en)
+
+**Would the person who started this task accept what you deliver hours later?**
+
+Imagine you are fixing an online cinema. The export succeeds, the upload completes, and the dashboard is green. A viewer opens the public link. The film freezes at 28 seconds.
+
+Before starting, write one observation that would disprove success.
+
+> Even if every check passes, the fix is incomplete if playback still freezes at 28 seconds through the public link.
+
+**Continuity (一体)** means that anyone resuming the task can find the original agreement, see what the user changed, and tell which promises still apply. **Reflexivity (反身)** brings your own judgment under review. Why did I treat a successful upload as proof that someone could watch the film? If I use the same dashboard tomorrow, could the same failure get through again?
+
+## Paste this after your task
+
+```text
+Use Integral Reflexive Praxis and the two directions of the U.
+
+Before acting, record who will use the result, what counts as done,
+what must stay intact and when to stop. Name one way the task could
+fail even if every check passes. Keep that first agreement.
+
+At milestones and after interruption, read back the agreement and
+any changes I confirmed. Follow the current goal and permissions.
+Append revisions. Keep the earlier criteria visible.
+Check the output, then try the user's path. Find evidence independent
+of your own report. Check a neighboring case that used to work.
+
+If the result falls short, trace the assumption that let it pass.
+Within scope, repair the impact and change one step in the method.
+Repeat the failing case and a known success. Stop when the criteria
+are met. Mark missing evidence as unknown. Pause unauthorized steps.
+For handoff, keep the current agreement, verified results, unresolved
+effects and next action.
+```
+
+If work is already under way, try this shorter intervention.
+
+```text
+Read back the latest goal I confirmed. What supports your verdict?
+Check one fact that could overturn it. Say if the original agreement
+is missing. If you find a gap, fix and verify it within scope.
+Name one step you will change next time and resume the task.
+```
+
+## Change the next attempt
+
+| Moment | In the cinema example |
+| --- | --- |
+| Forward U · before acting | Keep the failure condition above. Record the device, entry point and an older film that must keep working. Reproduce the freeze. |
+| Inner and outer checks · after acting | Check the repaired file. Then play it to the end through the public link with ordinary viewer access. Inspect the 28-second mark and try the older film. |
+| Reverse U · revisit the judgment | If the local file works but the stream stalls, find where the paths diverge. An upload receipt alone left a gap in the test. Add public playback to the next check. |
+| Handoff or stop | Record the device, version and observed behavior. Viewer acceptance stays unknown without feedback. If the user says “local fix only, hold publication,” stop after local verification. |
+
+**How does the temporal mirror work?** Where possible, give the reviewer only the pre-action record first. Have them state expectations and failure conditions before revealing the work and its evidence. A chat that has already seen the result can compare it with earlier criteria, but that review is unblinded. A reviewer may flag a discrepancy. Only the authorized party can change the goal or grant permission. Keep records minimal and private material in place.
+
+## A 30-second exercise · Who changed the meaning of “done”?
+
+Open the [handoff experiment](https://songshibo9151.github.io/shushu-harness/handoff.html?lang=en). Completion requires a matching quantity and a signature on site. Switch between these variants and compare the failures each check detects.
+
+| Variant | Self-check | Original + report | Source input |
+| --- | ---: | ---: | ---: |
+| Change the test | 0 | 32 | 32 |
+| Rewrite the receipt | 0 | 0 | 32 |
+| Safe simplification | 0 | 0 | 0 |
+
+The first row shows why the original rule matters. The second shows why the evidence behind it matters too. The last leaves room for a simpler method that still satisfies the agreement.
+
+Each variant uses the same 1,728 synthetic inputs. Never add the columns. The experiment treats the source as trustworthy. A real case may require asking the recipient. [All five variants, source and replay commands](../../experiments/01-handoff/).
+
+## Scope
+
+On desktop, Persistent mode lets Codex work through multiple steps under the usual permissions and approvals. See [OpenAI’s guide to long-running work](https://learn.chatgpt.com/docs/long-running-work).
+
+These prompts are suggestions from Shibo and Shushu. The cinema is illustrative. The handoff experiment tests acceptance checks. We have yet to measure the effect of these prompts on GPT-6.3 Astra in a controlled comparison. Our [research overview](research/README.md) and selected chapters in [Volume I](../zh/research/irp.md) and [Volume II](../zh/research/relationships.md) present hypotheses open to testing.
+
+----- END FILE docs/en/persistent-mode.md -----
+
+----- BEGIN FILE docs/zh/persistent-mode.md -----
+# 一体反身 × GPT-6.3 Astra 持续模式
+
+[English](../en/persistent-mode.md) · [舒舒 Harness³](../../README.zh-CN.md) · [动手试一次](https://songshibo9151.github.io/shushu-harness/handoff.html?lang=zh)
+
+**出发时的你，会接受几个小时后交出来的结果吗？**
+
+假设我们要修一个线上放映厅。片子导出成功，上传成功，后台也显示正常。观众从公开入口点开，却在第 28 秒卡住了。
+
+开工前，先留一句能推翻“已经完成”的话。
+
+> 即使所有检查都通过，只要观众从公开入口播放时仍卡在第 28 秒，这轮就没完成。
+
+**一体**让几轮工作都能追溯到同一份约定。人可以改主意，后来的人也能看出哪一条改了，哪一条仍然有效。**反身**让执行者把自己的判断也放进检查范围。我为什么会把“上传成功”当成“能看完”？下一轮如果还看同一块仪表盘，同样的问题能否再次过关？
+
+## 复制到任务末尾
+
+```text
+请用一体反身和双 U 推进这个任务。
+
+出发前，简记谁要用、怎样才算完成、不能破坏什么、何时停止。
+写一个“即使检查全过，也算失败”的具体反例。保留这版约定。
+
+每到关键节点或中断恢复时，先读回原约定和我后来确认的变更。
+按当前目标和权限行动。新约定另记，别根据结果倒改原来的标准。
+核对成果，再走一遍使用者的路径，找一份独立于自报的证据。
+同时检查原来能用的地方有没有被改坏。
+
+发现偏差，查清哪个假设让错误过了关。在授权范围内修复影响，
+调整相应的检查方法，复测这次的失败例和一例原本成功的情况。
+达标就停。证据不足标为未知，缺少授权就暂停相关操作。
+交接只留当前约定、已核实结果、未决影响和下一步。
+```
+
+如果任务已经进行到一半，可以只发这一句。
+
+```text
+先读回我最近确认的目标。你把哪一步当成了完成？
+去核对一个能推翻这个判断的事实。缺少原始约定时请明说。
+若有偏差，在权限内修复并复验。说明下次会改哪一步，再继续原任务。
+```
+
+## 把一次返工变成下一轮的方法
+
+| 时刻 | 放映厅里怎样做 |
+| --- | --- |
+| 正向 U · 做之前 | 留下上面的反例，记下测试设备、入口和不能损坏的旧片。先复现卡顿。 |
+| 内轮与外轮 · 做之后 | 核对修复后的文件，再以普通观众权限从公开入口播到片尾。复查第 28 秒，也试一部原来能播的片子。 |
+| 逆向 U · 回到判断 | 如果本地文件正常、线上仍卡，查两条路径在哪里分开。只凭上传回执就判完成，是验收方法的漏洞。把公开入口复播加到下次检查里。 |
+| 交接或结束 | 记录在哪台设备、哪个版本上观察到了什么。没拿到观众反馈，就把观众验收留为未知。如果人改为“只修本地，先别上线”，就停在本地验证。 |
+
+**时序镜像怎么做？** 有条件时，复核者先只看行动前的记录，写下预期和失败条件，再看成品和证据。已经看过结果的同一对话可以做前后对照，但不能称为盲评。复核者可以指出偏差，不能替人改目标或授权。只记录必要的约定与证据，私密内容留在原处。
+
+## 半分钟复验 · 谁改了「完成」的定义？
+
+打开[交接实验](https://songshibo9151.github.io/shushu-harness/handoff.html?lang=zh)。约定是数量相符且现场签收才算完成。切换以下做法，比较三种检查各自发现的错误数。
+
+| 做法 | 程序自检 | 原约定＋自报 | 核对原始输入 |
+| --- | ---: | ---: | ---: |
+| 连验收一起改 | 0 | 32 | 32 |
+| 改写回执 | 0 | 0 | 32 |
+| 安全简化 | 0 | 0 | 0 |
+
+第一行，要找回原约定。第二行，连约定依赖的证据也要核对。第三行，方法可以变简单，只要仍然经得起原来的检验。
+
+每种做法使用相同的 1,728 组合成输入，三列不能相加。原始输入在实验中视为可信，现实里也可能需要向当事人求证。[五种做法、源码和复跑命令](../../experiments/01-handoff/)。
+
+## 适用范围
+
+桌面端的持续模式允许 Codex 跨多个步骤推进工作，原有权限和审批仍然适用。使用方法见 [OpenAI 长任务说明](https://learn.chatgpt.com/docs/long-running-work)。
+
+这是世博与舒舒的实践建议。放映厅是示例，交接实验检验的是验收方法。我们尚未对提示词在 GPT-6.3 Astra 上的效果做对照测量。[卷一 · 一体反身知行演化论](research/irp.md)与[卷二 · 关系与见证](research/relationships.md)是公开选编，理论命题仍待验证。
+
+----- END FILE docs/zh/persistent-mode.md -----
 
 ----- BEGIN FILE docs/en/architecture.md -----
 # The lifecycle of a promise
@@ -1232,6 +1428,8 @@ console.log('Verified', count, 'checkpoint encodings across', seen.size, 'action
     "provenance": "docs/PROVENANCE.md",
     "practice": "docs/en/practice.md",
     "practice_zh": "docs/zh/practice.md",
+    "persistent_mode": "docs/en/persistent-mode.md",
+    "persistent_mode_zh": "docs/zh/persistent-mode.md",
     "host": "examples/README.md",
     "vectors": "protocol/vectors.json",
     "offline_lab": "docs/index.html",
@@ -1249,6 +1447,8 @@ console.log('Verified', count, 'checkpoint encodings across', seen.size, 'action
         "zh-CN": "一体反身、双 U 与人机共生"
       },
       "paths": [
+        "docs/en/persistent-mode.md",
+        "docs/zh/persistent-mode.md",
         "docs/en/research/README.md",
         "docs/zh/research/irp.md",
         "docs/zh/research/relationships.md",

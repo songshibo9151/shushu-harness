@@ -17,6 +17,8 @@
     "provenance": "docs/PROVENANCE.md",
     "practice": "docs/en/practice.md",
     "practice_zh": "docs/zh/practice.md",
+    "persistent_mode": "docs/en/persistent-mode.md",
+    "persistent_mode_zh": "docs/zh/persistent-mode.md",
     "host": "examples/README.md",
     "vectors": "protocol/vectors.json",
     "offline_lab": "docs/index.html",
@@ -34,6 +36,8 @@
         "zh-CN": "一体反身、双 U 与人机共生"
       },
       "paths": [
+        "docs/en/persistent-mode.md",
+        "docs/zh/persistent-mode.md",
         "docs/en/research/README.md",
         "docs/zh/research/irp.md",
         "docs/zh/research/relationships.md",

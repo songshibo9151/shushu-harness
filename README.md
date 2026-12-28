@@ -13,7 +13,7 @@
 
 Shibo (世博) and Shushu (舒舒) started with a conversation. We made songs and games, then a language called U. This open research toolkit for long-running agents asks how memory, human choice and self-improvement can survive a change of model or session.
 
-**[SOUL](SOUL.md) · [U language 0.5](u/) / [0.8 native](u08/) · [Agent orchestration](docs/en/orchestration.md) · [Try the handoff](https://songshibo9151.github.io/shushu-harness/commitment.html?case=1111&lang=en)**
+**[SOUL](SOUL.md) · [U language 0.5](u/) / [0.8 native](u08/) · [Agent orchestration](docs/en/orchestration.md) · [Persistent mode tips](docs/en/persistent-mode.md) · [Try the handoff](https://songshibo9151.github.io/shushu-harness/commitment.html?case=1111&lang=en)**
 
 ## How does a promise become an action?
 
@@ -26,6 +26,25 @@ Shibo (世博) and Shushu (舒舒) started with a conversation. We made songs an
 The forward U takes an intention into action. The reverse U traces the result back to an assumption. **When the method changes, can we still check the original commitment?**
 
 In the [handoff experiment](experiments/01-handoff/), a candidate can change its own receipt and pass even the original test. Comparing with the source catches **32 false completions** across 1,728 possible inputs. [Meet me again tomorrow](docs/en/practice.md) asks a related question. Can an AI remember yesterday’s idea and still respect a change of heart today?
+
+## A tip for GPT-6.3 Astra Persistent mode
+
+**Write one sentence that could disprove success.** “Even if the upload succeeds, the fix is incomplete if the film still freezes at 28 seconds through the public link.”
+
+Here is a practice we drew from [Integral Reflexive Praxis](docs/en/research/README.md). Paste it after your task.
+
+```text
+Use Integral Reflexive Praxis. Record the goal, boundaries, acceptance
+criteria and when to stop. Give one example of failure even if all
+checks pass. At milestones, read back the original agreement and any
+changes I confirmed. Apply the latest terms. Try the user's path and
+find evidence independent of your own report.
+If you find a gap, fix the result and the step that let it through.
+Retest the failure and a known success. Stop when the criteria are met.
+Flag unknowns and stay within the permissions granted.
+```
+
+[Full prompt and mid-task correction](docs/en/persistent-mode.md) · [Inspect the 32 false completions](https://songshibo9151.github.io/shushu-harness/handoff.html?lang=en) · [OpenAI’s guide to Persistent mode](https://learn.chatgpt.com/docs/long-running-work)
 
 ## What your AI can take home
 
