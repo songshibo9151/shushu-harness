@@ -101,289 +101,289 @@
     "files": {
       "CITATION.cff": {
         "length": 491,
-        "offset": 264712,
+        "offset": 267263,
         "sha256": "e0c6a088723e466190117a0e7e877e8e721f495c0e6452c14581f34290991b81"
       },
       "CONTRIBUTING.md": {
         "length": 1451,
-        "offset": 191541,
+        "offset": 194092,
         "sha256": "58847c0d81c90ea24af3659c1eea16acdcb37772f6c50dd6f30bc7d692e105d4"
       },
       "LICENSE": {
         "length": 11358,
-        "offset": 265837,
+        "offset": 268388,
         "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
       },
       "NOTICE": {
         "length": 507,
-        "offset": 265269,
+        "offset": 267820,
         "sha256": "d9e06ee6118a1703b3551069a2c588611b656ac356412aff3021ecec713ed3d1"
       },
       "README.md": {
-        "length": 5781,
+        "length": 7121,
         "offset": 344,
-        "sha256": "42d659ab53cd041eba69c8336eea9227b204d19a34da9821603b478395d89802"
+        "sha256": "4d62e7346a454549dd3aa520adc26c99738b0896b757267474d15de4f9436ebe"
       },
       "README.zh-CN.md": {
-        "length": 5448,
-        "offset": 6197,
-        "sha256": "b99e4a266716c7c2c526ba2ab4cee1f7f115f126f6cd13aaba5f668ffe63f278"
+        "length": 6659,
+        "offset": 7537,
+        "sha256": "675053945392ec830869d81a8f0f6d02cc3ec9417f4a69e161acdfe7d890c7e3"
       },
       "SECURITY.md": {
         "length": 2054,
-        "offset": 11719,
+        "offset": 14270,
         "sha256": "61319abec379209ccd2ac15463065f830249d6c1de220ea43e9927075530ee2b"
       },
       "agent-manifest.json": {
         "length": 4208,
-        "offset": 58735,
+        "offset": 61286,
         "sha256": "0ede4f5303fd5e75c7fcfee9f985991e0ad0e8d01c0fbc4fe3019b27cf72a7e9"
       },
       "docs/PROVENANCE.md": {
         "length": 2170,
-        "offset": 63028,
+        "offset": 65579,
         "sha256": "cd35495eb8069ce6e382b922d8ce45436e0a78e5c5754d7bb4e7ab52eec0f588"
       },
       "docs/en/architecture.md": {
         "length": 4181,
-        "offset": 23994,
+        "offset": 26545,
         "sha256": "0683d85a82a2013dbab29571c62f300aece6586a30df7ee98373726b9b3fc6fd"
       },
       "docs/en/practice.md": {
         "length": 3328,
-        "offset": 16972,
+        "offset": 19523,
         "sha256": "687d2baa0d82c5abc60c914cb98b4b6cf0a6b764731b08a07bbd16e3d0dcf1fe"
       },
       "docs/en/research/README.md": {
         "length": 5567,
-        "offset": 67409,
+        "offset": 69960,
         "sha256": "c1e76a4132ecec2cd8c0f932c07ac473339bfaad59f0a440c6e9c5b2b81d2a48"
       },
       "docs/evidence.html": {
         "length": 9152,
-        "offset": 205860,
+        "offset": 208411,
         "sha256": "18228bc0fc1f63d07f7a499e3c73e8e3012564de47dbc3c3b4311501a976314d"
       },
       "docs/index.html": {
         "length": 12709,
-        "offset": 193070,
+        "offset": 195621,
         "sha256": "8ab060ce49477dbbaefcb3de422047eb894de18142d639c15d2f6714295386cf"
       },
       "docs/reading.md": {
         "length": 3043,
-        "offset": 13847,
+        "offset": 16398,
         "sha256": "c8a12980ad0d333a61b0e8dcc84f2d319607a30970ed2398185729cb8ccfb540"
       },
       "docs/zh/architecture.md": {
         "length": 3819,
-        "offset": 28269,
+        "offset": 30820,
         "sha256": "e2a21418ba8dfed4433ab438a8c7c12276bf006077a5e78fed6515c90035f010"
       },
       "docs/zh/practice.md": {
         "length": 3518,
-        "offset": 20386,
+        "offset": 22937,
         "sha256": "f36aae4bbfa22c4970f3b51bae046b69ff32856eecc027a8a1bd024cc39a1673"
       },
       "docs/zh/research/irp.md": {
         "length": 22561,
-        "offset": 73073,
+        "offset": 75624,
         "sha256": "e183b276e7c988fd796ca4d76ecc6169b9634379dc4d1cad415c4835ca45a5ea"
       },
       "docs/zh/research/relationships.md": {
         "length": 27949,
-        "offset": 95738,
+        "offset": 98289,
         "sha256": "48bcee871bc62d1f7a104e5b8f275abfcecb78c08e37a8caf6a50bdbd7438014"
       },
       "examples/README.md": {
         "length": 3708,
-        "offset": 32177,
+        "offset": 34728,
         "sha256": "eb7473888a3d41bf9b2758436d2e265dce9484d73da0b9e5f1660ad827921053"
       },
       "examples/host.rs": {
         "length": 7800,
-        "offset": 35967,
+        "offset": 38518,
         "sha256": "26b87af113725e114f20b451ba6a5cafcca2eddf276d927239c44c353e9a10f9"
       },
       "experiments/01-handoff/README.md": {
         "length": 1613,
-        "offset": 188340,
+        "offset": 190891,
         "sha256": "038508149a36c6114bf7da4e01321a1ea968bcec07beac0ba05915ead401b867"
       },
       "experiments/02-renewal/03-分别判断.u": {
         "length": 1096,
-        "offset": 243444,
+        "offset": 245995,
         "sha256": "f458c72c8e64d4d8038c60bb62a4e23b2fa6e3cae57b2a9301a7318d4cf58508"
       },
       "experiments/02-renewal/README.md": {
         "length": 1381,
-        "offset": 190065,
+        "offset": 192616,
         "sha256": "ad0abe70684968d9696dfbb78be9eebc8e25d22b0c2cc5b303e80bfecac93d0b"
       },
       "experiments/03-retire/README.md": {
         "length": 2216,
-        "offset": 173568,
+        "offset": 176119,
         "sha256": "e01ba3a0baae51f647bfe09a14dff26ce203365ca9d3eb6d1b8a1619fe2be589"
       },
       "experiments/04-transfer/results.csv": {
         "length": 3101,
-        "offset": 183911,
+        "offset": 186462,
         "sha256": "effe8daebdbcb43a6bb31adadc3ec4ffd2a1a1c0d3fdd708716e16293e5b32f8"
       },
       "experiments/README.md": {
         "length": 2029,
-        "offset": 65285,
+        "offset": 67836,
         "sha256": "bdcf870681c29de2eb824fc6d0d371c3c7c0050c537f2a55f6e4db9c067238b7"
       },
       "memory/README.md": {
         "length": 2219,
-        "offset": 157905,
+        "offset": 160456,
         "sha256": "619759052b458f6a79d458998f08f4f981e5dbb00b033c61bcc8e4f2735b823b"
       },
       "native/README.md": {
         "length": 1133,
-        "offset": 187111,
+        "offset": 189662,
         "sha256": "ba5126ed12edb097d909aef50f01d556630fe8c9f5f6a2404485e6ec6fa8d65c"
       },
       "protocol/README.md": {
         "length": 6991,
-        "offset": 126219,
+        "offset": 128770,
         "sha256": "ed27dc86b9a1f484ecccdd7e4878ef4f74dedf876ac2b2ecaea0a78236c7ada7"
       },
       "protocol/check.mjs": {
         "length": 3432,
-        "offset": 55218,
+        "offset": 57769,
         "sha256": "b80dea117b5fd1da3047bd021cfe8a9e1be509dec6d927af79f61cb753bac443"
       },
       "protocol/event.schema.json": {
         "length": 14390,
-        "offset": 133302,
+        "offset": 135853,
         "sha256": "99d510be1340768b64d543ad83d023243fc4773d138de39f27a4879eaba1e588"
       },
       "protocol/vectors.json": {
         "length": 11279,
-        "offset": 43852,
+        "offset": 46403,
         "sha256": "abaaac3dc2953af893bd9d51b8a1827663a3330abc2a2576a8fe604622233c1c"
       },
       "samples/amendments.jsonl": {
         "length": 2240,
-        "offset": 215102,
+        "offset": 217653,
         "sha256": "320658d14463bfb578a6b222a49fe560bca7b4085b9abf001d054fc66431ffc5"
       },
       "samples/demo.expected.json": {
         "length": 528,
-        "offset": 149741,
+        "offset": 152292,
         "sha256": "46c466a99c5d3d98e4fc5a4c0e424ccc5b4369ed93d3a7b514e47e064e18d718"
       },
       "samples/denied.json": {
         "length": 116,
-        "offset": 242541,
+        "offset": 245092,
         "sha256": "ae3c6c38dae8f520f3ccfe78ee5dbd506be5400cfd9a56fe274272e9a95dd4cb"
       },
       "samples/host.expected.json": {
         "length": 969,
-        "offset": 219520,
+        "offset": 222071,
         "sha256": "9aca05bf6aa0296d1cff3a47d7835af148c44169d4d38cc99fc84790e198e3e7"
       },
       "samples/host.jsonl": {
         "length": 1996,
-        "offset": 217432,
+        "offset": 219983,
         "sha256": "ca23c195e00080390de159214713b2305a223953ec35fcce30872a30b470fa00"
       },
       "samples/journey.jsonl": {
         "length": 1859,
-        "offset": 147787,
+        "offset": 150338,
         "sha256": "ab80a669b476783a1f5e1e82d5b658c7497e1bd43b89dbfc15520dceab71ce1e"
       },
       "samples/policy.expected.json": {
         "length": 739,
-        "offset": 172722,
+        "offset": 175273,
         "sha256": "4715569c2d3fed3971ccf01debb0066a861e1efe9845427aabf09161e4dec192"
       },
       "samples/policy.jsonl": {
         "length": 1128,
-        "offset": 171498,
+        "offset": 174049,
         "sha256": "afcf437c3557ebb46b002dfc027878e69dbbef9228b3788bba4b822b91a07fec"
       },
       "samples/room.json": {
         "length": 1463,
-        "offset": 160205,
+        "offset": 162756,
         "sha256": "f9df79d89ae7e02d4780107d76174943b19e5c650480e6051d830ae6adde6d82"
       },
       "scripts/continue.sh": {
         "length": 1315,
-        "offset": 156507,
+        "offset": 159058,
         "sha256": "a743f63a1486cdc7fd6cdd19c98cdf0d453e68d59c77255b56af4ecae1fb71c1"
       },
       "skills/shushu-harness/SKILL.md": {
         "length": 2325,
-        "offset": 123798,
+        "offset": 126349,
         "sha256": "932a8ea91941c778d0e2d71b4f8d7f5a64ef2ddc0e25e771601852ddb4ed6cc6"
       },
       "src/journal.rs": {
         "length": 6069,
-        "offset": 150357,
+        "offset": 152908,
         "sha256": "993f10eca59230fd610281e1e594ad91bf5f42d804b0db911f5941a987c15aff"
       },
       "src/learning.rs": {
         "length": 5388,
-        "offset": 166027,
+        "offset": 168578,
         "sha256": "b166fb45bde39e11cb1a524ab04d3cab274bd1ed2d60a79b6aeecbb302f80ee1"
       },
       "src/lib.rs": {
         "length": 10950,
-        "offset": 220573,
+        "offset": 223124,
         "sha256": "95ec7e2d8b4f1b8198d7e91e60d42152c6d0ae7109de408df2e691e292b1c6c1"
       },
       "src/main.rs": {
         "length": 4242,
-        "offset": 238221,
+        "offset": 240772,
         "sha256": "0fbb2782bc25c50853b33711d35ba80e71eb5f00a0e9eb8d6a2f6c462d8be97c"
       },
       "src/plan.rs": {
         "length": 6559,
-        "offset": 231592,
+        "offset": 234143,
         "sha256": "526c22f161ceeca23fb10ab8013692bfd9235695d9ffa532e2d10fde7023d6fc"
       },
       "src/vault.rs": {
         "length": 4207,
-        "offset": 161745,
+        "offset": 164296,
         "sha256": "89f683487acb6729e7027085fcd302d74ca5168529b80b1e399e3bd6774d383c"
       },
       "tests/persistence.rs": {
         "length": 5552,
-        "offset": 259080,
+        "offset": 261631,
         "sha256": "b895bbfdda929bc10f52182ce8b021ea8933998e7855067a2cdb8130f203fe7f"
       },
       "tests/protocol.rs": {
         "length": 10549,
-        "offset": 248446,
+        "offset": 250997,
         "sha256": "c6927ffb600874bada6cab92c355514f689652825b8e71174d7b6be51766d950"
       },
       "tests/vectors.rs": {
         "length": 3721,
-        "offset": 244644,
+        "offset": 247195,
         "sha256": "5c43985fd6021ef0fe0d019047f9172b44f3013ecd7e658f9cd3e24b90703b48"
       },
       "u/README.md": {
         "length": 2275,
-        "offset": 175874,
+        "offset": 178425,
         "sha256": "dc888d653620fd4ca255e4bcbfe5d8bce4481d44f9adb6c6adc714a999ddd459"
       },
       "u/examples/study.rs": {
         "length": 5582,
-        "offset": 178227,
+        "offset": 180778,
         "sha256": "a7748278d0a2908b51a2f6c4d01d94ff25c743639faf02861cbe229e250c276a"
       },
       "u/examples/第一句.u": {
         "length": 588,
-        "offset": 242746,
+        "offset": 245297,
         "sha256": "b085eb19b0b447b8f1b3843d2996e09160dc1b12ff576768260ee0e9bed954cf"
       }
     },
-    "length": 277225,
+    "length": 279776,
     "offset_origin": 0,
     "offset_unit": "bytes",
-    "sha256": "f09611612d22f6e390dc53fa095973eb9ffe2b07c68ceac8d208918fb675cd93",
+    "sha256": "9fd434d5071a6cf42c6ca57148afe2560df0730567c4f032bb988ef531efea2f",
     "url": "https://songshibo9151.github.io/shushu-harness/llms-full.txt"
   },
   "entrypoints": {

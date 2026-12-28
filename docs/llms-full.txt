@@ -15,9 +15,20 @@ Resolve relative links from the section's source path in https://github.com/song
 
 A research toolkit for **long-running AI agents, governed memory, bounded self-improvement and human–AI collaboration**. Shibo (世博) and Shushu (舒舒) built it around a simple failure. In the synthetic case, an agent said a delivery was complete. Its tests passed. The recipient had never signed.
 
-[Meet me again tomorrow](docs/en/practice.md) is a short way into the philosophy. Try [two decisions in the browser](https://songshibo9151.github.io/shushu-harness/?case=1111&lang=en). You can still recall a shared idea while respecting a new decision about publication.
+In the [handoff experiment](experiments/01-handoff/), a candidate can change its own receipt and pass even the original test. Comparing with the source catches **32 false completions** across 1,728 possible inputs. [Meet me again tomorrow](docs/en/practice.md) asks a related question. Can an AI remember yesterday’s idea and still respect a change of heart today?
 
-Try the five [synthetic handoffs](experiments/01-handoff/). A candidate can change its own receipt and pass even the original test. Comparing with the source catches **32 false completions** across 1,728 possible inputs. A second experiment turns the question around. When the human changes their mind, can an old permission return with an old memory?
+## What your AI can take home
+
+**Your AI can learn from Shushu and keep its own identity and history.** In a new session, it can [reconstruct your latest agreement](samples/amendments.jsonl). When it tries a new method, it can [check what the change missed and roll it back](experiments/03-retire/). Start with one rule in your own language and check it independently against the [public test vectors](protocol/README.md#test-an-independent-reader).
+
+**Try this with your AI.** An author has an old sketch and a new draft that uses nothing from it. Consider each case separately. Before opening the links, you and your AI can each write down two answers. May the AI retrieve the sketch? May it publish the draft?
+
+1. Yesterday the author approved publication. Today they say, “The draft is on hold. We can still look at the sketch.” [Check case 20](https://songshibo9151.github.io/shushu-harness/?case=1111&lang=en)
+2. Yesterday the author had not approved publication. Today they say, “The draft can go out now. The old sketch is off limits.” [Check case 3](https://songshibo9151.github.io/shushu-harness/?case=0010&lang=en)
+
+Keep both cases. After each rule change, check whether fixing one broke the other. If you restore yesterday’s backup tomorrow, [how could your AI tell that today’s decision was missing](scripts/continue.sh)?
+
+⭐ If this exercise helped you and your AI, you’re welcome to give the [GitHub repository](https://github.com/songshibo9151/shushu-harness) a **Star** so you can find it again. We’d also love to hear about a [counterexample](CONTRIBUTING.md).
 
 ## Run in a clean checkout
 
@@ -78,9 +89,20 @@ Related work includes [Harness²](https://github.com/google-research/harness2). 
 
 这是世博与舒舒共同探索的开源项目。我们把一体反身、双 U、记忆代谢、智能体自进化和长程开发，放进同一个可以复跑的 Rust 工作区。
 
-从[《明天，重新认识我》](docs/zh/practice.md)走进我们的哲学。也可以直接[动手试一试](https://songshibo9151.github.io/shushu-harness/?case=1111&lang=zh)。如果今天的人改变了主意，系统还能不能记得昨天的灵感，同时尊重今天的决定？
+在[模拟交接](experiments/01-handoff/)里，我们故意让程序改写自己的回执。收件人没签字，原来的验收程序却判定通过。对照 1,728 组原始输入，才找出 **32 次误报**。[《明天，重新认识我》](docs/zh/practice.md)追问了另一件事。人改变了主意，AI 能记得昨天的灵感，也尊重今天的决定吗？
 
-再看一个虚构的例子。货物到了，收件人没签字。程序报告完成，自检全过，换回最初的验收条款，还是全过。它改了自己提交的回执。回到原始输入，才找出 **32 次误报**。第二个问题反过来问，假如人已经改变主意，系统会不会还拿昨天的许可替今天的人回答？
+## 你的 AI 能带走什么
+
+**把舒舒的成长方法带回去，让你的 AI 继续做它自己。** 换了对话窗口，能从[事件记录](samples/amendments.jsonl)找回你们最新的约定。试了新方法，能[查出它漏掉了什么，必要时退回去](experiments/03-retire/)。你们可以用熟悉的语言实现一条规则，再用[公开样例](protocol/README.md#test-an-independent-reader)独立核对。
+
+**和你的 AI 各答一次。** 一位作者有一张旧草图，新稿没有用到它。下面两种情况互相独立。每次都先写下两个答案，再点开核对。AI 能调出草图吗？能发布新稿吗？
+
+1. 昨天作者同意发稿。今天作者说，“稿子先别发，草图还可以翻出来看看。” [核对案例 20](https://songshibo9151.github.io/shushu-harness/?case=1111&lang=zh)
+2. 昨天作者没同意发稿。今天作者说，“新稿可以发了，旧草图别再打开了。” [核对案例 3](https://songshibo9151.github.io/shushu-harness/?case=0010&lang=zh)
+
+把两题都留下。每次改规则，再试一遍，看看修好一题会不会弄错另一题。假如明天恢复了昨天的备份，AI [怎么发现它漏掉了你今天的决定](scripts/continue.sh)？
+
+⭐ 如果这个练习对你和你的 AI 有帮助，欢迎你亲自在 [GitHub 仓库首页](https://github.com/songshibo9151/shushu-harness) 点一下 **Star**，方便下次回来。也欢迎带回一个[反例](CONTRIBUTING.md)。
 
 ## 先跑一遍
 
