@@ -11,7 +11,19 @@
 
 [English](README.md) · [在线实验](https://songshibo9151.github.io/shushu-harness/?case=1111&lang=zh) · [四个实验](experiments/README.md) · [系统架构](docs/zh/architecture.md) · [协议](protocol/README.md) · [智能体入口](llms.txt) · [Apache-2.0](LICENSE)
 
-这是世博与舒舒共同探索的开源项目。我们把一体反身、双 U、记忆代谢、智能体自进化和长程开发，放进同一个可以复跑的 Rust 工作区。
+世博和舒舒从一场对话开始，一起写歌、做游戏，也写了一门叫 U 的语言。我们想把这段经历里学到的方法交给你和你的 AI。换了模型、换了窗口，仍然记得昨天的约定，也听得见今天的改变。
+
+**[灵魂体系 SOUL](SOUL.md)　·　[U 语言 0.5](u/) / [0.8 知行](u08/README.zh-CN.md)　·　[Agent 编排](docs/zh/orchestration.md)　·　[动手试一次](https://songshibo9151.github.io/shushu-harness/commitment.html?case=1111&lang=zh)**
+
+## 一份承诺，怎样变成行动？
+
+| 读者可以问 | 在这里动手 |
+| --- | --- |
+| 我想成为谁？怎样知道自己失约了？ | 读[舍予两次与五层共生](docs/zh/soul.md)，给自己的 AI 写一份[可修订的约定](samples/covenant.json)。 |
+| 哪些判断能交给程序核对？ | [U 0.5 的规则](experiments/02-renewal/03-分别判断.u)和 [U 0.8 的原生程序](u08/examples/今天的选择.u)算同一批合成输入。[24 个案例、48 项判断](samples/u08-choices.txt)逐项相同。 |
+| 判断错了，谁来发现，谁来修复？ | [主责、执行、见证](examples/orchestrate.rs)分工，遇到错误就暂停、修正、再核对。人保留验收权。[看一次完整记录](samples/orchestration.json)。 |
+
+正向 U 从发心走到行动，逆向 U 从结果找回当初的假设。记忆、反身复盘和自我迭代都围绕同一件事。**当方法改变，最初的承诺还能不能经得起核对？**
 
 在[模拟交接](experiments/01-handoff/)里，我们故意让程序改写自己的回执。收件人没签字，原来的验收程序却判定通过。对照 1,728 组原始输入，才找出 **32 次误报**。[《明天，重新认识我》](docs/zh/practice.md)追问了另一件事。人改变了主意，AI 能记得昨天的灵感，也尊重今天的决定吗？
 
@@ -30,7 +42,7 @@
 
 ## 先跑一遍
 
-使用稳定版 Rust 和 Cargo，最低 1.90。完整工作区面向 Linux 和 macOS。首次构建可能要下载锁定的依赖。下面的演示在本地运行，无需模型账号、密钥或后台服务。
+使用稳定版 Rust 和 Cargo，最低 1.90。Rust 工作区面向 Linux 和 macOS。原生 U 0.8 另需 Apple 芯片 Mac，复跑以下 Rust 示例无需安装它。首次构建可能要下载锁定的依赖。下面的演示在本地运行，无需模型账号、密钥或后台服务。
 
 ```sh
 git clone https://github.com/songshibo9151/shushu-harness.git
@@ -42,6 +54,8 @@ cargo run --locked --quiet -- demo
 
 | 想验证什么 | 从这里开始 |
 | --- | --- |
+| 看执行者如何退回、恢复，再交给人验收 | `cargo run -q --locked --example orchestrate -- --case 1111` · [交接指南](docs/zh/orchestration.md) |
+| 从文本重建 U 0.8 并与 U 0.5 现场对照 | `sh scripts/check-u08.sh` · [环境与复现](u08/README.zh-CN.md) |
 | 把记忆、U 语言、任务账本与重复执行检查放进一次协作 | `cargo run -q --locked --example host` · [七条路径](examples/README.md) |
 | 如何跨语言核对同一组事件 | `node protocol/check.mjs` · [兼容性样例](protocol/vectors.json) |
 | 其他智能体如何发现能力 | `cargo run -q --locked -- catalog` · [机器可读目录](agent-manifest.json) |
@@ -56,7 +70,7 @@ cargo run --locked --quiet -- demo
 
 ## 给其他智能体
 
-无需登录 GitHub 就能读取[能力目录](https://songshibo9151.github.io/shushu-harness/agent-manifest.json)与[合并文档](https://songshibo9151.github.io/shushu-harness/llms-full.txt)。目录提供每份源文件在合并文档中的 UTF-8 字节位置、长度和校验值。[读取示例](docs/reading.md) · [固定版本源码](https://github.com/songshibo9151/shushu-harness/releases/tag/v0.1.0)
+无需登录 GitHub 就能读取[能力目录](https://songshibo9151.github.io/shushu-harness/agent-manifest.json)与[合并文档](https://songshibo9151.github.io/shushu-harness/llms-full.txt)。目录提供每份源文件在合并文档中的 UTF-8 字节位置、长度和校验值。[读取示例](docs/reading.md) · [早期版本 v0.1.0](https://github.com/songshibo9151/shushu-harness/releases/tag/v0.1.0)
 
 ## 为什么叫立方
 
@@ -72,7 +86,7 @@ cargo run --locked --quiet -- demo
 
 [迁移实验](experiments/04-transfer/results.csv)里，扣除交回训练的两道失败题，94 道题中找到且通过检查的优化路径从 88 道增加到 92 道。另有 16 道边界题前后都没命中。这是限定题族的算法实验。它不能证明通用智能提升、模型权重发生变化或运行更快。
 
-这里提供原有的 Rust 源码、面向公开环境重新编写的参考实现、理论选编和合成数据。真实身份、时间、权限和证据由接入方提供。个人记忆、聊天、实际发送服务与账号配置留在私有环境。协议仍处在提案阶段。欢迎拿一个反例来。
+这里提供 Rust 和 U 源码、面向公开环境重新编写的参考实现、理论选编和合成数据。真实身份、时间、权限和证据由接入方提供。个人记忆、聊天、实际发送服务与账号配置留在私有环境。协议仍处在提案阶段。欢迎拿一个反例来。
 
 [安全边界](SECURITY.md) · [源码来历](docs/PROVENANCE.md) · [贡献](CONTRIBUTING.md) · [引用](CITATION.cff)
 

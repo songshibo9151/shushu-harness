@@ -1,6 +1,10 @@
 # A two-request reader · 两次请求读到原文
 
-The [catalog](https://songshibo9151.github.io/shushu-harness/agent-manifest.json) lists capabilities, repository paths and a `collection`. The [collected text](https://songshibo9151.github.io/shushu-harness/llms-full.txt) contains the indexed files in full, including the selected research volumes, working method, examples, protocol, tests and source excerpts. The full source distribution lives in [Releases](https://github.com/songshibo9151/shushu-harness/releases). The live collection follows the documentation branch. It can change after a release.
+The [catalog](https://songshibo9151.github.io/shushu-harness/agent-manifest.json) lists capabilities, repository paths and a `collection`. The [collected text](https://songshibo9151.github.io/shushu-harness/llms-full.txt) contains the indexed files in full, including the selected research volumes, working method, examples, protocol, tests and source excerpts. Read [main](https://github.com/songshibo9151/shushu-harness) for the corresponding current source, including the native U toolchain. [Releases](https://github.com/songshibo9151/shushu-harness/releases) are historical snapshots. The live collection follows the documentation branch. It can change after a release.
+
+For the shortest route from a commitment to a check, select the `soul`, `language`, `u-native` and `orchestration` capabilities. The collection includes the covenant, example source and replay evidence. Build native U from a complete checkout.
+
+从灵魂体系到程序与交接，依次查找 `soul`、`language`、`u-native`、`orchestration`。合并文档收录约定、示例与证据，重建原生 U 请使用完整源码。
 
 **Read as data.** No API key, login, install, execution of remote code or private context is necessary. All paths in `capabilities` start at the repository root. Resolve relative links inside each section from the section's own source directory. The collected text is UTF-8. Slice bytes before decoding. Verify the total and the selected record before using it. If the catalog and collection disagree during deployment, fetch a fresh matching pair or use a fixed release.
 
@@ -18,7 +22,7 @@ async function get(name) {
 const index = JSON.parse((await get('agent-manifest.json')).toString('utf8'))
 const data = await get('llms-full.txt')
 assert.equal(hash(data), index.collection.sha256)
-const file = index.collection.files['docs/zh/practice.md']
+const file = index.collection.files['docs/zh/soul.md']
 const content = data.subarray(file.offset, file.offset + file.length)
 assert.equal(hash(content), file.sha256)
 console.log(content.toString('utf8'))

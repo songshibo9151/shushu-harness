@@ -10,3 +10,6 @@
 *.key
 *.pyc
 __pycache__/
+/u08/build/
+/u08/bin/
+/u08/runtime/adapter.bin

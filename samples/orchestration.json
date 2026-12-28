@@ -1,0 +1,156 @@
+{
+  "case": "1111",
+  "covenant": "today",
+  "external_actions": 0,
+  "first": {
+    "publish": true,
+    "recall": true
+  },
+  "lesson": "candidate",
+  "owner": "coordinator",
+  "phase": "accepted",
+  "producer": "editor",
+  "raw_flag": false,
+  "result": {
+    "publish": false,
+    "recall": true
+  },
+  "synthetic": true,
+  "trace": [
+    {
+      "event": {
+        "action": {
+          "boundary": "no-raw-material",
+          "criterion": "listen-again",
+          "goal": "two-decisions",
+          "type": "open"
+        },
+        "at": 1,
+        "id": "today",
+        "role": "human"
+      },
+      "phase": "working"
+    },
+    {
+      "event": {
+        "action": {
+          "artifact": "snapshot-claim",
+          "revision": "today",
+          "task": "today",
+          "type": "submit"
+        },
+        "at": 2,
+        "id": "s1",
+        "role": "agent"
+      },
+      "phase": "submitted"
+    },
+    {
+      "event": {
+        "action": {
+          "evidence": "check-s1",
+          "goal_ok": false,
+          "submission": "s1",
+          "system_ok": true,
+          "task": "today",
+          "type": "inspect"
+        },
+        "at": 3,
+        "id": "i1",
+        "role": "witness"
+      },
+      "phase": "rework"
+    },
+    {
+      "event": {
+        "action": {
+          "checkpoint": "review1",
+          "next": "recompute-without-material",
+          "revision": "today",
+          "task": "today",
+          "type": "pause"
+        },
+        "at": 4,
+        "id": "pause",
+        "role": "agent"
+      },
+      "phase": "paused"
+    },
+    {
+      "event": {
+        "action": {
+          "pause": "pause",
+          "task": "today",
+          "type": "resume"
+        },
+        "at": 5,
+        "id": "resume",
+        "role": "agent"
+      },
+      "phase": "working"
+    },
+    {
+      "event": {
+        "action": {
+          "artifact": "two-decisions-only",
+          "revision": "today",
+          "task": "today",
+          "type": "submit"
+        },
+        "at": 6,
+        "id": "s2",
+        "role": "agent"
+      },
+      "phase": "submitted"
+    },
+    {
+      "event": {
+        "action": {
+          "evidence": "check-s2",
+          "goal_ok": true,
+          "submission": "s2",
+          "system_ok": true,
+          "task": "today",
+          "type": "inspect"
+        },
+        "at": 7,
+        "id": "i2",
+        "role": "witness"
+      },
+      "phase": "verified"
+    },
+    {
+      "event": {
+        "action": {
+          "inspection": "i2",
+          "task": "today",
+          "type": "accept"
+        },
+        "at": 8,
+        "id": "accept",
+        "role": "human"
+      },
+      "phase": "accepted"
+    },
+    {
+      "event": {
+        "action": {
+          "acceptance": "accept",
+          "kind": "lesson",
+          "source": "separate-current-permissions",
+          "tags": [
+            "decision"
+          ],
+          "type": "propose",
+          "until": 32
+        },
+        "at": 9,
+        "id": "lesson",
+        "role": "agent"
+      },
+      "phase": "accepted"
+    }
+  ],
+  "version": "1.0.0",
+  "witness": "review"
+}

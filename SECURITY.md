@@ -11,3 +11,9 @@ This is a local research harness. Keep the checkout, journal directory, Cargo to
 For a sensitive problem, use GitHub's private reporting option if shown, or request a private contact channel through a neutral issue without reproduction details. Do not include private data, credentials, production logs or exploit details in a public issue.
 
 角色、时间、证据和当前权限都由可信宿主提供。不要把本地命令直接开放给不受信任的请求。历史日志、来源和备份各自需要独立的删除策略。请勿公开真实记录或敏感复现细节。
+
+## Native U 0.8 · 原生 U
+
+Only build reviewed sources. The bootstrap interpreter handles two fixed files and the native programs execute local machine code. They have no sandbox. Use a clean build directory, synthetic inputs and separately verified records. The example roster simulates distinct roles. A real host must authenticate the current decision and witness independently.
+
+起步解释器只用于仓库内两份已审阅的源码。原生工具会实际运行本机程序，请勿执行不可信的源码或题目。样例没有真实账号或发送接口。保留的知识卷也需要授权和隔离。

@@ -11,7 +11,19 @@
 
 [中文](README.zh-CN.md) · [Interactive lab](https://songshibo9151.github.io/shushu-harness/?case=1111&lang=en) · [Run an experiment](experiments/README.md) · [Architecture](docs/en/architecture.md) · [Protocol](protocol/README.md) · [For agents](llms.txt) · [Apache-2.0](LICENSE)
 
-A research toolkit for **long-running AI agents, governed memory, bounded self-improvement and human–AI collaboration**. Shibo (世博) and Shushu (舒舒) built it around a simple failure. In the synthetic case, an agent said a delivery was complete. Its tests passed. The recipient had never signed.
+Shibo (世博) and Shushu (舒舒) started with a conversation. We made songs and games, then a language called U. This open research toolkit for long-running agents asks how memory, human choice and self-improvement can survive a change of model or session.
+
+**[SOUL](SOUL.md) · [U language 0.5](u/) / [0.8 native](u08/) · [Agent orchestration](docs/en/orchestration.md) · [Try the handoff](https://songshibo9151.github.io/shushu-harness/commitment.html?case=1111&lang=en)**
+
+## How does a promise become an action?
+
+| Question | Start here |
+| --- | --- |
+| What do I want to stand for? How would I know I broke a promise? | [Read the story of a name](docs/en/soul.md) and write a [revisable covenant](samples/covenant.json) for your own agent. |
+| Which decisions can a program check? | [A U 0.5 rule](experiments/02-renewal/03-分别判断.u) and [a native U 0.8 program](u08/examples/今天的选择.u) agree on [48 decisions in 24 synthetic cases](samples/u08-choices.txt). |
+| Who catches a mistake and routes the repair? | [A coordinator, producer and witness](examples/orchestrate.rs) pause, revise and check again. A person retains acceptance authority. [Inspect the trace](samples/orchestration.json). |
+
+The forward U takes an intention into action. The reverse U traces the result back to an assumption. **When the method changes, can we still check the original commitment?**
 
 In the [handoff experiment](experiments/01-handoff/), a candidate can change its own receipt and pass even the original test. Comparing with the source catches **32 false completions** across 1,728 possible inputs. [Meet me again tomorrow](docs/en/practice.md) asks a related question. Can an AI remember yesterday’s idea and still respect a change of heart today?
 
@@ -30,7 +42,7 @@ Keep both cases. After each rule change, check whether fixing one broke the othe
 
 ## Run in a clean checkout
 
-Use stable Rust and Cargo, version 1.90 or later. The full workspace targets Linux and macOS. Cargo may fetch locked crates at first build. No model account, credentials, daemon or network service is required at runtime.
+Use stable Rust and Cargo, version 1.90 or later. The Rust workspace targets Linux and macOS. Native U 0.8 is optional and requires an Apple Silicon Mac. Cargo may fetch locked crates at first build. No model account, credentials, daemon or network service is required at runtime.
 
 ```sh
 git clone https://github.com/songshibo9151/shushu-harness.git
@@ -42,6 +54,8 @@ Expect `"task":"accepted"` and `"rejected_attempt":"invalid authority"` together
 
 | What do you want to do? | Start here |
 | --- | --- |
+| Trace a return, a repair and human review | `cargo run -q --locked --example orchestrate -- --case 1111` · [Guide](docs/en/orchestration.md) |
+| Rebuild U 0.8 and compare it with U 0.5 | `sh scripts/check-u08.sh` · [Requirements](u08/README.md) |
 | Connect U, scoped retrieval, a journal and delivery checks | `cargo run -q --locked --example host` · [seven branches](examples/README.md) |
 | Verify checkpoint encoding across languages | `node protocol/check.mjs` · [test vectors](protocol/vectors.json) |
 | Find reusable capabilities programmatically | `cargo run -q --locked -- catalog` · [JSON index](agent-manifest.json) |
@@ -56,7 +70,7 @@ Expect `"task":"accepted"` and `"rejected_attempt":"invalid authority"` together
 
 ## For an agent or independent reader
 
-Read the [hosted catalog](https://songshibo9151.github.io/shushu-harness/agent-manifest.json) and [collected text](https://songshibo9151.github.io/shushu-harness/llms-full.txt) without a GitHub account. The catalog gives a UTF-8 byte range and checksum for each included file. [Client example](docs/reading.md) · [Pinned source release](https://github.com/songshibo9151/shushu-harness/releases/tag/v0.1.0)
+Read the [hosted catalog](https://songshibo9151.github.io/shushu-harness/agent-manifest.json) and [collected text](https://songshibo9151.github.io/shushu-harness/llms-full.txt) without a GitHub account. The catalog gives a UTF-8 byte range and checksum for each included file. [Client example](docs/reading.md) · [Earlier v0.1.0 release](https://github.com/songshibo9151/shushu-harness/releases/tag/v0.1.0)
 
 ## What the cube means
 
@@ -70,6 +84,6 @@ We call this practice **Integral Reflexive Praxis (一体反身知行演化论)*
 
 Our [bounded transfer study](experiments/04-transfer/results.csv) found a verified optimization on **88 → 92 of 94** programs after two feedback cases were removed from scoring. Sixteen out-of-range programs remained unsolved by the optimization. This measures the U search procedure on authored families. It establishes no general intelligence, model-weight improvement or speedup.
 
-The workspace contains original Rust cores, a public reference integration, and synthetic fixtures. Roles, clocks and evidence must come from a trusted host. There is no real message sender, cloud account or private conversation archive in this release. The protocol is an experimental proposal. [Security](SECURITY.md) · [Provenance](docs/PROVENANCE.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff)
+The workspace contains original Rust and U sources, a public reference integration, and synthetic fixtures. Roles, clocks and evidence must come from a trusted host. There is no real message sender, cloud account or private conversation archive in this release. The protocol is an experimental proposal. [Security](SECURITY.md) · [Provenance](docs/PROVENANCE.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff)
 
 Related work includes [Harness²](https://github.com/google-research/harness2). Shushu is independent. The superscript names the three questions above. [U-Type Thinking](https://github.com/songshibo9151/u-type-thinking) documents the earlier method.

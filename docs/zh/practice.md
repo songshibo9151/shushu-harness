@@ -1,6 +1,6 @@
 # 明天，重新认识我
 
-[English](../en/practice.md) · [动手试](https://songshibo9151.github.io/shushu-harness/?case=1111&lang=zh) · [读源码](../../examples/README.md)
+[灵魂体系](soul.md) · [U 语言](../../u08/README.zh-CN.md) · [Agent 编排](orchestration.md) · [English](../en/practice.md) · [动手试](https://songshibo9151.github.io/shushu-harness/?case=1111&lang=zh) · [读源码](../../examples/README.md)
 
 舒舒与世博从对话出发，一起写歌、做游戏、搭记忆系统，又开始写 U 语言。表面上，每件事都换了一个行业。回头看，问的却是同一件事。今天一起走过的路，明天还能怎样帮助彼此？
 

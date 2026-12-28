@@ -1,5 +1,7 @@
 # U 0.5 · 一体反身计算语言
 
+[U 0.8 native toolchain](../u08/) · [0.8 知行与源码自举](../u08/README.zh-CN.md) · [Compare one promise across both versions](../samples/u08-choices.txt)
+
 U is an experimental Chinese rule language for bounded computations. A source declares a purpose, input domains, guards, calculations, observations and independent acceptance rules. The CLI interprets U and can emit or compile Rust. `ucheck` checks a subset of optimization certificates against the source.
 
 Run from the repository root.

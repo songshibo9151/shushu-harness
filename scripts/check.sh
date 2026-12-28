@@ -28,6 +28,20 @@ cmp "$work/reference" experiments/01-handoff/evidence/reference.txt
 cmp "$work/demo" samples/demo.expected.json
 cargo run -q --locked --example host > "$work/host"
 cmp "$work/host" samples/host.expected.json
+cargo run -q --locked --example orchestrate -- --reference > "$work/choices"
+cmp "$work/choices" samples/u08-choices.txt
+cargo run -q --locked --example orchestrate -- --web > "$work/relay"
+cmp "$work/relay" docs/relay-data.js
+cargo run -q --locked --example orchestrate -- --case 1111 --accept > "$work/trace"
+cmp "$work/trace" samples/orchestration.json
+if cargo run --locked -q --example orchestrate -- --no-witness > "$work/no-witness" 2> "$work/message"; then
+  echo 'Expected the host to stop without a distinct witness' >&2
+  exit 1
+else
+  [ "$?" = 3 ]
+fi
+test ! -s "$work/no-witness"
+grep -qx 'no distinct producer and witness' "$work/message"
 "$CARGO_TARGET_DIR/debug/shushu" catalog > "$work/catalog"
 "$CARGO_TARGET_DIR/debug/shushu" policy > "$work/policy"
 cmp "$work/policy" samples/policy.expected.json

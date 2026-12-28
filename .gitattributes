@@ -7,3 +7,5 @@
 docs/llms-full.txt linguist-generated=true
 docs/agent-manifest.json linguist-generated=true
 docs/lab-data.js linguist-generated=true
+
+docs/relay-data.js linguist-generated=true

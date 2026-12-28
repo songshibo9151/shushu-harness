@@ -1,0 +1,94 @@
+#!/bin/zsh
+# 只执行本机可信的题目声明和 U 源码。原文不写入产物。
+set -euo pipefail
+umask 077
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+root="${0:A:h}"
+engine="$root/induction"
+u="$root/u"
+function teach_usage() {
+  cat <<'HELP'
+U 0.8    让 U 从规则与记录中推导演算法
+  ./创法 学习 问题.问 新记录.bin -o 新目录
+  ./创法 增学 问题.问 旧目录 新记录.bin -o 新目录
+  ./创法 核证 问题.问 已有目录
+每一份独立训练记录至多 16 MiB，不跨两份记录拼接窗口。空样本可用空文件。
+决策树最小化卷内加权分类读取。机器指令合成限 1..4 条、单阈值与布尔输出。
+仅处理可信源码。题目限常量、纯律和单一判断术，禁用时钟、外部输入与循环。
+核证重建题表，不执行目录中的程序。
+HELP
+}
+op="${1:---help}"
+case "$op" in
+  --help|-h|帮助) teach_usage; exit 0 ;;
+  学习) (( $# == 5 )) && [[ "$4" == -o && -n "$5" ]] || { teach_usage; exit 64; }; sample="${3:a}"; dest="${5:a}" ;;
+  增学) (( $# == 6 )) && [[ "$5" == -o && -n "$6" ]] || { teach_usage; exit 64; }; prior="${3:a}"; sample="${4:a}"; dest="${6:a}" ;;
+  核证) (( $# == 3 )) || { teach_usage; exit 64; }; folder="${3:a}" ;;
+  *) teach_usage; exit 64 ;;
+esac
+question="${2:a}"
+parent="${TMPDIR:-/tmp}"
+if [[ "$op" != 核证 ]]; then
+  [[ -f "$sample" && -r "$sample" ]] || { print -u2 "需要可读的记录文件";exit 66; }
+  [[ ! -e "$dest" && ! -L "$dest" && -d "${dest:h}" ]] || { print -u2 "请选择已有父目录下的新目录"; exit 73; }
+  parent="${dest:h}"
+fi
+[[ -f "$question" && -r "$question" ]] || { print -u2 "需要可读的 .问 声明文件"; exit 66; }
+base="$(mktemp -d "$parent/u08-synthesis-XXXXXXXX")"
+trap 'rm -rf -- "$base"' EXIT
+t="$base/out"
+mkdir "$t"
+cp -X -- "$question" "$t/题目.问"
+"$u" 运行 "$engine/审题.u" <"$t/题目.问"
+{ cat "$t/题目.问";print;cat "$engine/交题.u"; } >"$base/q.u"
+{ cat "$t/题目.问";print;cat "$engine/直行.u"; } >"$t/逐步.u"
+"$u" 运行 "$base/q.u" </dev/null >"$t/题.uq"
+function teach_invoke() { "$u" 运行 "$engine/$1.u"; }
+function teach_verify() {
+  cat "$t/题.uq" "$1" | teach_invoke 验法
+}
+if [[ "$op" == 核证 ]]; then
+  cmp "$t/题目.问" "$folder/题目.问"
+  cmp "$t/题.uq" "$folder/题.uq"
+  cmp "$t/逐步.u" "$folder/逐步.u"
+  cp -X -- "$folder/知识.ug" "$t/知识.ug"
+else
+  if [[ "$op" == 增学 ]];then
+    cp -X -- "$prior/知识.ug" "$base/old"
+    teach_verify "$base/old" >/dev/null
+    { cat "$t/题.uq"; printf '\001'; cat "$base/old" "$sample"; } | teach_invoke 推演 >"$t/知识.ug"
+  else
+    { cat "$t/题.uq"; printf '\000'; cat "$sample"; } | teach_invoke 推演 >"$t/知识.ug"
+  fi
+fi
+teach_verify "$t/知识.ug" >"$t/核证.txt"
+teach_invoke 写法 <"$t/知识.ug" >"$t/问答.u"
+"$u" 检查 "$t/问答.u" >/dev/null
+if teach_invoke 织算 <"$t/知识.ug" >"$t/并行.ua" 2>"$t/公式.txt"; then
+  cat "$t/题.uq" "$t/并行.ua" | teach_invoke 验令 >>"$t/核证.txt"
+  cat "$root/runtime/adapter.bin" "$t/并行.ua" | "$root/bin/ul" >"$t/并行"
+  chmod 755 "$t/并行"
+  codesign --sign - --identifier local.shushu.u08.synthesis "$t/并行"
+  codesign --verify --strict "$t/并行"
+  if [[ "$op" == 核证 ]]; then
+    cmp "$t/并行.ua" "$folder/并行.ua"
+    codesign --verify --strict "$folder/并行"
+    cmp "$t/并行" "$folder/并行"
+  fi
+else
+  rc=$?
+  if (( rc != 67 )); then cat "$t/公式.txt" >&2; exit "$rc"; fi
+  rm -- "$t/并行.ua"
+  if [[ "$op" == 核证 && ( -e "$folder/并行" || -e "$folder/并行.ua" ) ]]; then print -u2 "此题不应附加并行程序";exit 65; fi
+fi
+cat "$t/核证.txt" "$t/公式.txt"
+if [[ "$op" == 核证 ]]; then
+  for f in 问答.u 核证.txt 公式.txt;do cmp "$t/$f" "$folder/$f";done
+  print "题表、知识卷与生成结果一致。经验权重按卷内值核算。"
+else
+  mv -n -- "$t" "$dest"
+  test ! -e "$t"
+  print -r -- "已生成    $dest"
+  print -n "知识卷 SHA-256    "
+  shasum -a 256 <"$dest/知识.ug" | cut -d' ' -f1
+fi

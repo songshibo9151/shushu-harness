@@ -1,6 +1,6 @@
 # 一份承诺如何跨越时间
 
-[English](../en/architecture.md) · [事件协议](../../protocol/README.md) · [卷一](research/irp.md) · [卷二](research/relationships.md)
+[灵魂体系](soul.md) · [U 语言](../../u08/README.zh-CN.md) · [Agent 编排](orchestration.md) · [English](../en/architecture.md) · [事件协议](../../protocol/README.md) · [卷一](research/irp.md) · [卷二](research/relationships.md)
 
 世博和舒舒从创作、记忆与长期软件维护中，反复遇见同一个问题。系统记得上次做过什么，能不能也说清当初为何这样做，眼前又有什么变化？
 
@@ -10,6 +10,9 @@
 
 | 概念 | 可以核查的行为 | 入口 |
 | --- | --- | --- |
+| 灵魂体系 | 先写清承诺、失败条件与谁能提出异议。价值叙述本身不授予行动权限 | [公开说明](../../SOUL.md) · [合成契约](../../samples/covenant.json) |
+| 角色与交接 | 主责分派，执行与见证由不同身份承担。发现偏差后带着证据回交，保留人的验收权 | [可运行编排](../../examples/orchestrate.rs) |
+| 同一判断，两代 U | 两份程序分别回答能否发新稿、能否提旧灵感。核对 24 种输入，不假定语法兼容 | [U 0.5](../../u/) · [U 0.8](../../u08/README.zh-CN.md) |
 | 一体 | 沿一条事件历史追溯目标、修改、判断与责任。模型重启后读取同一条记录 | [任务账本](../../src/journal.rs) |
 | 反身 | 以行动前的目标和边界核对新结果。重订约定会使先前的提交与检查点失效 | [任务状态](../../src/plan.rs) |
 | 内轮与外轮 | 目标达成、系统边界两项分别取证，失败则返工。验收人有权拒绝 | [契约测试](../../tests/protocol.rs) |

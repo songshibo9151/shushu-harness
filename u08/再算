@@ -1,0 +1,199 @@
+#!/bin/zsh
+# 一次备题，后来只接收表和数据。借学不执行来源目录中的任何程序。
+set -euo pipefail
+umask 077
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+zmodload -F zsh/stat b:zstat
+root="${0:A:h}"
+f="$root/bin/复用"
+h="$root/bin/共学"
+function replay_usage() {
+  cat <<'HELP'
+U 0.8    同一道题只准备一次
+  ./再算 备题 可信问题.问 -o 新题.uq
+  ./再算 借学 题.uq 题标识 来源.ug或.uh 来源标识 -o 新目录
+  ./再算 核借 题.uq 题标识 来源.ug或.uh 来源标识 已有目录
+  ./再算 重学 题.uq 题标识 -- 第一段.bin [其他段.bin ...] -o 新目录
+备题向标准输出写题表的 SHA-256。请独立保存标识。借学与重学生成可供 ./知行 续算 使用的知识卷。
+重学单遍留存本题的经验.uh。每段至多 16 MiB，最多 1024 段，合计不超过一亿字节，经验册不超过 8 MiB。
+适用于有限窗口问题。不执行旧卷携带的程序，不重新生成原生专用二进制。
+HELP
+}
+function replay_usage_error() { replay_usage >&2; exit 64; }
+function replay_invalid() { print -u2 -r -- "$1"; exit 65; }
+function replay_pin() {
+  local result
+  if [[ -x /usr/bin/openssl ]]; then
+    result="$(/usr/bin/openssl dgst -sha256 -r < "$1")"
+  else
+    result="$(shasum -a 256 < "$1")"
+  fi
+  result="${result%% *}"
+  [[ "${#result}" == 64 && "$result" != *[^0-9a-f]* ]] || replay_invalid "无法确定文件标识"
+  print -r -- "$result"
+}
+function replay_length() {
+  local -a sizes
+  zstat -A sizes +size "$1" || exit 66
+  print -r -- "$sizes[1]"
+}
+function replay_import() {
+  [[ -r "$1" && -f "$1" ]] || { print -u2 '文件不可读';exit 66; }
+  (( $(replay_length "$1") <= $3 )) || replay_invalid '文件过长'
+  cp -X -- "$1" "$2"
+  (( $(replay_length "$2") <= $3 )) || replay_invalid '文件过长'
+}
+function replay_check_pin() {
+  local found
+  found="$(replay_pin "$1")"
+  [[ "$2" == "$found" ]] || replay_invalid "给定标识与$3不符"
+}
+function replay_qsize() {
+  local count
+  (( $(replay_length "$1")>=8 )) || replay_invalid "题表过短"
+  count="$(od -An -j5 -tu1 -N1 "$1")"
+  (( count>0 && count<=32 )) || replay_invalid '题表的状态数错误'
+  print -r -- "$((8+257*count))"
+}
+op="${1:-帮助}"
+case "$op" in
+  备题) (( $#==4 )) || replay_usage_error ;;
+  借学) (( $#==7 )) || replay_usage_error ;;
+  核借) (( $#==6 )) || replay_usage_error ;;
+  重学) (( $#>=7 && $#<=1030 )) && [[ "$4" == -- ]] || replay_usage_error ;;
+  帮助|-h|--help) replay_usage;exit 0 ;;
+  *) replay_usage_error ;;
+esac
+[[ -n "$argv[-1]" ]] || replay_usage_error
+dst="${argv[-1]:a}"
+if [[ "$op" == 核借 ]];then
+  parent="${TMPDIR:-/tmp}"
+  [[ -d "$dst" ]] || exit 66
+else
+  [[ "$argv[-2]" == -o ]] || replay_usage_error
+  parent="${dst:h}"
+  [[ -d "$parent" && ! -e "$dst" && ! -L "$dst" ]] || { print -u2 "请选择已有父目录下的新路径";exit 73; }
+fi
+t="$(mktemp -d "$parent/u08-next-question-XXXXXXXX")"
+trap 'rm -rf -- "$t"' EXIT
+out="$t/结果"
+mkdir "$out"
+q="$out/题.uq"
+g="$out/知识.ug"
+if [[ "$op" == 备题 ]];then
+  replay_import "${2:a}" "$t/声明" 1048576
+  "$f/审题" <"$t/声明"
+  { cat "$t/声明";print;cat "$root/induction/交题.u"; } >"$t/题.u"
+  "$root/u" 运行 "$t/题.u" </dev/null >"$q"
+else
+  replay_import "${2:a}" "$q" 8232
+  replay_check_pin "$q" "$3" '题表'
+fi
+n="$(replay_qsize "$q")"
+(( n==$(replay_length "$q") )) || replay_invalid '题表长度异常'
+{ cat "$q";printf '\000'; } | "$f/推演" >"$t/空"
+cat "$q" "$t/空" | "$f/验法" >"$t/验空"
+if [[ "$op" == 备题 ]];then
+  pin="$(replay_pin "$q")"
+  ln "$q" "$dst"
+  print -r -- "$pin"
+  exit 0
+fi
+print -r -- "$3" >"$out/题目标识.txt"
+function replay_records() {
+  # 逐段写出小端长度与原始字节。一次管道，段之间互不构造新窗口。
+  zmodload zsh/system
+  local input prefix
+  local -a sizes
+  local -i size bytes got ended total=0
+  cat "$t/表"
+  for input in "$@";do
+    [[ -r "$input" && -f "$input" ]] || { print -u2 '记录不可读';exit 66; }
+    zstat -A sizes +size -- "$input" || exit 66
+    size=$sizes[1]
+    total=$((total+size))
+    (( size<=16777216 && total<=100000000 )) || replay_invalid '长度超过一段 16 MiB 或合计一亿字节的限制'
+    printf -v prefix '\\%03o\\%03o\\%03o\\%03o' $((size&255)) $(((size>>8)&255)) $(((size>>16)&255)) $((size>>24))
+    printf "$prefix"
+    bytes=0
+    {
+      while true;do
+        sysread -s 65536 -o 1 -c got || { ended=$?;break; }
+        bytes=$((bytes+got))
+        (( bytes<=size )) || replay_invalid '记录读取中变长'
+      done
+    } <"$input"
+    (( ended==5 && bytes==size )) || replay_invalid '记录未能完整读取'
+  done
+}
+if [[ "$op" == 重学 ]];then
+  kind=U08H
+  "$h/合类" <"$t/空" >"$t/表" 2>"$out/分类.txt"
+  cat "$t/表" "$t/空" | "$h/验类" >>"$out/分类.txt"
+  if replay_records "${(@)argv[5,-3]}" | "$root/bin/存法/快记" >"$t/历史" 2>>"$out/分类.txt";then
+    :
+  else
+    failures=("${pipestatus[@]}")
+    cat "$out/分类.txt" >&2
+    if [[ "$failures[1]" == 66 ]];then exit 66;fi
+    replay_invalid '读取失败，未交付经验册和知识卷。'
+  fi
+else
+  replay_import "${4:a}" "$t/历史" 8388608
+  replay_check_pin "$t/历史" "$5" '来源'
+  print -r -- "$5" >"$out/来源标识.txt"
+  kind="$(head -c 4 "$t/历史")"
+fi
+case "$kind" in
+  U08Q)
+    (( $(replay_length "$t/历史")<=800000 )) || replay_invalid '知识卷过长'
+    oldn="$(replay_qsize "$t/历史")"
+    { head -c "$oldn" "$t/历史";cat "$t/历史"; } | "$f/验法" >"$t/前证"
+    if cat "$t/历史" "$t/空" | "$f/迁学" >"$g" 2>"$t/诊断";then
+      :
+    else
+      rc=$?
+      cat "$t/诊断" >&2
+      exit "$rc"
+    fi
+    ;;
+  U08H)
+    "$h/验册" <"$t/历史" >"$t/前证"
+    if cat "$t/历史" "$t/空" | "$h/投窗" >"$t/权重" 2>"$t/诊断"; then
+      "$f/推演" <"$t/权重" >"$g"
+    else
+      rc=$?
+      cat "$t/诊断" >&2
+      exit "$rc"
+    fi
+    ;;
+  *) replay_invalid '来源须为 .ug 知识卷或 .uh 经验册' ;;
+esac
+cat "$q" "$g" | "$f/验法" >"$out/核证.txt"
+if [[ "$kind" == U08H ]];then
+  cat "$t/历史" "$g" | "$h/验册" >"$out/迁移核证.txt"
+  if [[ "$op" == 重学 ]];then
+    mv "$t/历史" "$out/经验.uh"
+    replay_pin "$out/经验.uh" >"$out/经验标识.txt"
+  fi
+else
+  cat "$t/历史" "$g" | "$f/验迁" >"$out/迁移核证.txt"
+fi
+"$f/写法" <"$g" >"$out/问答.u"
+"$root/bin/uc" <"$out/问答.u" >/dev/null
+replay_pin "$g" >"$out/标识.txt"
+if [[ "$op" == 核借 ]];then
+  for item in "$out"/*;do
+    other="$dst/${item:t}"
+    [[ -f "$other" && ! -L "$other" ]] && cmp -s "$item" "$other" || replay_invalid "成果不符    ${item:t}"
+  done
+  print '题表、来源、问答与全部交付文件复核一致。'
+  exit 0
+fi
+cat "$out/核证.txt"
+if [[ -f "$out/迁移核证.txt" ]];then cat "$out/迁移核证.txt";fi
+if [[ "$op" == 重学 ]];then print -r -- "经验册 SHA-256    $(cat "$out/经验标识.txt")";fi
+print -r -- "知识卷 SHA-256    $(cat "$out/标识.txt")"
+mv -n -- "$out" "$dst"
+test ! -e "$out"
+print -r -- "已核证    $dst"

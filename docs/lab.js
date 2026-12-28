@@ -35,6 +35,7 @@ function decisions() {
   })
   const link = '?case=' + key + '&lang=' + tr('en', 'zh')
   id('share').href = link
+  id('relay').href = 'commitment.html' + link
   if (/^https?:$/.test(location.protocol) && location.search !== link)
     history.replaceState(null, '', link + location.hash)
 }

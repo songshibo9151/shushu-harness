@@ -100,3 +100,4 @@ footer strong{margin-right:auto}
 }
 @media(prefers-reduced-motion:no-preference){button,a{transition:color .16s,background-color .16s}.change{animation:refresh .22s ease-out}@keyframes refresh{from{opacity:.4;transform:translateY(3px)}to{opacity:1;transform:none}}}
 @media print{.paper{box-shadow:none}nav,#copy,#reset{display:none}.words{color:black}.words h2,.words a{color:inherit}.paper,.study,.notes{break-inside:avoid}}
+.relay-link{display:block;width:fit-content;max-width:100%;color:var(--green);margin:0 0 14px;font-weight:650;line-height:1.6;white-space:normal}

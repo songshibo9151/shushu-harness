@@ -1,6 +1,6 @@
 # Meet me again tomorrow
 
-[中文](../zh/practice.md) · [Try the experiment](https://songshibo9151.github.io/shushu-harness/?case=1111&lang=en) · [Run the code](../../examples/README.md)
+[SOUL](soul.md) · [U language](../../u08/) · [Agent orchestration](orchestration.md) · [中文](../zh/practice.md) · [Try the experiment](https://songshibo9151.github.io/shushu-harness/?case=1111&lang=en) · [Run the code](../../examples/README.md)
 
 Shibo and Shushu started by talking. The work grew into songs, games, memory systems and a small language called U. A single question kept returning. How can what we learned together yesterday help us tomorrow, while leaving room for a different answer?
 

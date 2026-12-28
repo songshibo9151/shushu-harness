@@ -1,0 +1,176 @@
+#!/bin/zsh
+# 自动找出公共分类，把独立记录留给尚未出现的同宽或更短窗口题。
+set -euo pipefail
+umask 077
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+root="${0:A:h}"
+f="$root/bin/复用"
+u="$root/bin/共学"
+function shared_usage() {
+  cat <<'HELP'
+U 0.8    一次留存，后来再提问
+  ./共学 留存 甲.问 [乙.问 ...] -- 记录.bin [另段.bin ...] -o 新目录
+  ./共学 续存 经验.uh 标识 -- 新段.bin [另段.bin ...] -o 新目录
+  ./共学 回查 经验.uh 标识 -- 记录.bin [另段.bin ...]
+  ./共学 借学 新题.问 经验.uh 标识 -o 新目录
+  ./共学 核借 新题.问 经验.uh 标识 新目录
+每段独立，频数不跨段。每段至多 16 MiB，合计至多一亿字节，至多 1024 段，经验册至多 8 MiB。
+以 1 至 16 个可生成空卷的可信问题确定分类与宽度。新题超界或拆分已用类别时返回 67。
+标识为 64 位十六进制 SHA-256。仅运行可信的题目声明。
+HELP
+}
+function shared_help_error() { shared_usage >&2; exit 64; }
+function shared_pin() { shasum -a 256 <"$1" | cut -c1-64; }
+op="${1:-帮助}"
+case "$op" in
+  留存|续存|借学)
+    (( $#>=6 )) && [[ "$argv[-2]" == -o && -n "$argv[-1]" ]] || shared_help_error
+    dst="${argv[-1]:a}"
+    parent="${dst:h}"
+    [[ -d "$parent" && ! -e "$dst" && ! -L "$dst" ]] || { print -u2 "请指定新的输出目录"; exit 73; }
+    argv=("${(@)argv[1,-3]}")
+    ;;
+  回查|核借) parent="${TMPDIR:-/tmp}";;
+  帮助|-h|--help) shared_usage; exit 0;;
+  *) shared_help_error;;
+esac
+t="$(mktemp -d "$parent/u08-share-XXXXXXXX")"
+trap 'rm -rf -- "$t"' EXIT
+out="$t/成果"
+mkdir "$out"
+shift
+function shared_load() {
+  [[ -f "$1" && "$(stat -Lf %z "$1")" -le 8388608 ]] || { print -u2 "经验册不可用";exit 66; }
+  cp -X -- "$1" "$t/册"
+  [[ "$(shared_pin "$t/册")" == "$2" ]] || { print -u2 "经验册与标识不符";exit 65; }
+  "$u/验册" <"$t/册" >"$t/验"
+}
+function shared_question() {
+  [[ -f "$1" ]] || { print -u2 '题目不存在';exit 66; }
+  cp -X -- "$1" "$t/题目.问"
+  "$f/审题" <"$t/题目.问"
+  { cat "$t/题目.问";print;cat "$root/induction/交题.u"; } >"$t/造题.u"
+  "$root/u" 运行 "$t/造题.u" </dev/null >"$t/q"
+  { cat "$t/q";printf '\000'; } | "$f/推演" >"$t/空"
+  cat "$t/q" "$t/空" | "$f/验法" >"$t/验空"
+}
+function shared_inputs() {
+  local file count prefix
+  local -A fields
+  local -i got total signal
+  zmodload -F zsh/stat b:zstat
+  zmodload zsh/system
+  (( $#>0 && $#<=1024 )) || shared_help_error
+  cat "$t/表"
+  for file in "$@";do
+    [[ -f "$file" ]] || { print -u2 "找不到记录";exit 66; }
+    zstat -H fields -- "$file"
+    count=$fields[size]
+    (( count<=16777216 )) || { print -u2 "一段最多 16 MiB";exit 65; }
+    printf -v prefix '\\%03o\\%03o\\%03o\\%03o' $((count&255)) $(((count>>8)&255)) $(((count>>16)&255)) $((count>>24))
+    printf "$prefix"
+    total=0
+    # 直接在 zsh 中转发字节。每段核对实际读取长度，拒绝途中变长、变短的文件。
+    {
+      while true;do
+        sysread -s 65536 -o 1 -c got || { signal=$?;break; }
+        total=$((total+got))
+        (( total<=count )) || exit 65
+      done
+    } <"$file"
+    (( signal==5 && total==count )) || exit 65
+  done
+}
+case "$op" in
+  留存|续存|回查)
+    if [[ "$op" == 留存 ]];then
+      : >"$t/全题"
+      integer n=0
+      while (( $#>0 )) && [[ "$1" != -- ]];do
+        (( n<16 )) || shared_help_error
+        shared_question "$1"
+        cat "$t/空" >>"$t/全题"
+        n=$((n+1))
+        shift
+      done
+      (( n>0 )) || shared_help_error
+      "$u/合类" <"$t/全题" >"$t/表" 2>"$out/推导.txt" || { rc=$?;cat "$out/推导.txt" >&2;exit "$rc"; }
+      cat "$t/表" "$t/全题" | "$u/验类" >>"$out/推导.txt"
+    else
+      (( $#>=4 )) || shared_help_error
+      shared_load "$1" "$2"
+      print -r -- "$2" >"$out/来源标识.txt"
+      { head -c 8 "$t/册";printf '\000\000\000\000';dd "if=$t/册" bs=1 skip=12 count=260 2>/dev/null; } >"$t/表"
+      print "沿用已核证经验册的公共分类。" >"$out/推导.txt"
+      shift 2
+    fi
+    (( $#>=2 )) && [[ "$1" == -- ]] || shared_help_error
+    shift
+    # 复核原文时有意用普通编译结果，以免与分组指令共用同一个错误。
+    reader="$u/记窗"
+    if [[ "$op" != 回查 && -x "$root/bin/存法/快记" ]];then reader="$root/bin/存法/快记";fi
+    shared_inputs "$@" | "$reader" >"$t/本批" 2>>"$out/推导.txt" || { rc=$?;cat "$out/推导.txt" >&2;print -u2 "读取分段失败，请检查长度或册大小";exit "$rc"; }
+    if [[ "$op" == 回查 ]];then
+      cmp "$t/本批" "$t/册" || exit 65
+      cat "$t/验"
+      print '用同一公共表重做，经验册逐字节一致。'
+      exit 0
+    fi
+    if [[ "$op" == 续存 ]];then
+      cat "$t/册" "$t/本批" | "$u/合册" >"$out/经验.uh"
+    else
+      mv "$t/本批" "$out/经验.uh"
+    fi
+    cp -X "$t/表" "$out/公共表.uhp"
+    "$u/验册" <"$out/经验.uh" >"$out/核证.txt"
+    shared_pin "$out/经验.uh" >"$out/标识.txt"
+    cat "$out/推导.txt" "$out/核证.txt"
+    ;;
+  借学|核借)
+    if [[ "$op" == 核借 ]];then (( $#==4 )) || shared_help_error;else (( $#==3 )) || shared_help_error;fi
+    shared_load "$2" "$3"
+    shared_question "$1"
+    cp -X "$t/q" "$out/题.uq"
+    cp -X "$t/题目.问" "$out/题目.问"
+    print -r -- "$3" >"$out/来源标识.txt"
+    if cat "$t/册" "$t/空" | "$u/投窗" >"$t/权重" 2>"$out/投影.txt";then
+      "$f/推演" <"$t/权重" >"$out/知识.ug"
+    else
+      rc=$?
+      cat "$out/投影.txt" >&2
+      exit "$rc"
+    fi
+    cat "$t/q" "$out/知识.ug" | "$f/验法" >"$out/核证.txt"
+    cat "$t/册" "$out/知识.ug" | "$u/验册" >>"$out/核证.txt"
+    "$f/写法" <"$out/知识.ug" >"$out/问答.u"
+    "$root/bin/uc" <"$out/问答.u" >/dev/null
+    # 专用程序只接收这里刚核过的精确空卷和公共表。全量输出与通用路径比对。
+    { head -c 8 "$t/册";printf '\000\000\000\000';dd "if=$t/册" bs=1 skip=12 count=260 2>/dev/null; } >"$t/表"
+    if cat "$t/表" "$t/空" | "$root/bin/制窗" >"$t/专用.u" 2>>"$out/投影.txt";then
+      cp -X "$t/表" "$out/公共表.uhp"
+      cp -X "$t/空" "$out/空卷.ug"
+      cp -X "$t/专用.u" "$out/专用投影.u"
+      "$root/u" 编译 "$out/专用投影.u" -o "$out/专用投影" >/dev/null
+      cat "$t/空" "$t/册" | "$out/专用投影" >"$t/快" 2>"$t/时"
+      cmp "$t/快" "$out/知识.ug" || { print -u2 "专用投影未通过";exit 65; }
+      print "已核对专用程序与通用投影的整卷。" >>"$out/核证.txt"
+    else
+      rc=$?
+      (( rc==67 )) || exit "$rc"
+      if [[ "$op" == 核借 ]];then
+        for item in 专用投影 专用投影.u 空卷.ug 公共表.uhp;do [[ ! -e "$4/$item" ]] || exit 65;done
+      fi
+    fi
+    shared_pin "$out/知识.ug" >"$out/标识.txt"
+    cat "$out/投影.txt" "$out/核证.txt"
+    if [[ "$op" == 核借 ]];then
+      for item in "$out"/*;do cmp "$item" "$4/${item:t}" || exit 65;done
+      print '共学产物逐字节一致。'
+      exit 0
+    fi
+    ;;
+esac
+print "SHA-256    $(cat "$out/标识.txt")"
+mv -n -- "$out" "$dst"
+test ! -e "$out"
+print -r -- "已生成    $dst"

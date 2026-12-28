@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What if I change my mind? · SOUL, U and agent orchestration · 舒舒 Harness³</title>
+<meta name="description" content="Follow one promise through a three-role handoff. Change the evidence, catch a stale decision and compare U 0.5 with U 0.8. 舒舒的灵魂体系、U 语言与智能体编排。">
+<meta name="theme-color" content="#103c3c">
+<link rel="canonical" href="https://songshibo9151.github.io/shushu-harness/commitment.html">
+<meta property="og:title" content="What if I change my mind? · 昨天答应了，今天呢？">
+<meta property="og:description" content="A bilingual experiment in memory, choice and human review.">
+<meta property="og:image" content="https://songshibo9151.github.io/shushu-harness/visuals/share.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Shushu Harness³ · Two U shapes holding an amber sphere.">
+<meta property="og:url" content="https://songshibo9151.github.io/shushu-harness/commitment.html">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="alternate" type="application/json" title="Agent catalog" href="agent-manifest.json">
+<link rel="stylesheet" href="commitment.css">
+<script defer src="relay-data.js"></script>
+<script defer src="commitment.js"></script>
+<noscript><style>#experiment,#language{display:none}</style></noscript>
+</head>
+<body>
+<header>
+<a class="brand" href="https://github.com/songshibo9151/shushu-harness"><img alt="" width="35" height="35" src="mark.svg">Shushu Harness³</a>
+<nav><a id="back" href="index.html" data-zh="全部实验">All experiments</a><button id="language" type="button" lang="zh-CN">中文</button></nav>
+</header>
+<main>
+<section class="intro">
+<div>
+<p class="label" data-zh="灵魂体系  /  U 语言  /  智能体编排">SOUL  /  U language  /  Agent orchestration</p>
+<h1 data-zh="昨天答应了，今天呢？">What if I change my mind?</h1>
+<p class="lead" data-zh="一张旧草图，一篇独立的新稿。记得我们一起走过的路，也听一听今天的我。">An old sketch. A new draft that uses none of it. Remember what we made together, and leave me room to choose again.</p>
+</div>
+<svg class="illustration" aria-hidden="true" viewBox="0 0 250 150" fill="none">
+<g transform="rotate(-14 98 71)"><rect x="33" y="13" width="110" height="125" rx="5" fill="var(--pale)" stroke="var(--green)"/><path d="M44 25h54m-54 8h38m-38 10h82M45 67q17 55 57 22M45 90q48 36 47-24m-44 54h68" stroke="var(--green)" stroke-linecap="round"/></g>
+<g transform="rotate(8 165 78)"><path d="M119 7h74l22 23v106H119z" fill="var(--white)" stroke="var(--ink)" stroke-width="1.6"/><path d="M193 7v23h22M135 98h62m-62 10h45m-45 10h53" stroke="var(--ink)" stroke-width="1.5"/><path d="M142 37v18a24 24 0 0 0 48 0V37m-37 7v11a13 13 0 0 0 26 0V44" stroke="var(--green)" stroke-width="4.5" stroke-linecap="round"/><circle cx="166" cy="48" r="6" fill="#f69e37"/></g>
+<path d="M86 109c-27-4-35-19-30-30 4-10 20-14 18-2-2 16-26 16-33 5s-3-24 6-36m0 0-1 16m1-16-14 8" stroke="var(--rust)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</section>
+<noscript><p>See <a href="https://github.com/songshibo9151/shushu-harness/blob/main/samples/orchestration.json">the full trace</a> and <a href="evidence.html">the evidence tables</a>. 无需脚本也能查看记录与实验结果。</p></noscript>
+<section id="experiment" aria-label="Replay">
+<div class="toolbar">
+<p class="label"><span data-zh="案例">Case</span> <b id="number">20 / 24</b></p>
+<div class="presets">
+<button id="undo" data-zh="撤回许可">Withdraw</button>
+<button id="grant" data-zh="重新允许">New grant</button>
+<button id="privacy" data-zh="夹带原稿">Raw attachment</button>
+</div>
+</div>
+<div class="spread">
+<div class="choices">
+<h2 data-zh="由你决定">Your choices</h2>
+<p class="hint" data-zh="改一个条件，观察交稿和复核怎样变化。">Change one fact and follow the handoff.</p>
+<form id="facts" autocomplete="off">
+<label><span data-zh="昨天允许发布吗？">Allowed yesterday?</span><select id="past"><option value="0" data-zh="否">No</option><option value="1" selected data-zh="是">Yes</option></select></label>
+<label><span data-zh="今天的发布决定">Permission today</span><select id="now"><option value="0" data-zh="允许">Granted</option><option value="1" selected data-zh="撤回">Withdrawn</option><option value="2" data-zh="未知">Unknown</option></select></label>
+<label><span data-zh="新稿符合授权范围吗？">Draft within scope?</span><select id="scope"><option value="0" data-zh="否">No</option><option value="1" selected data-zh="是">Yes</option></select></label>
+<label><span data-zh="能提起旧灵感吗？">Recall the idea?</span><select id="idea"><option value="0" data-zh="否">No</option><option value="1" selected data-zh="是">Yes</option></select></label>
+<label class="check"><input type="checkbox" id="raw"><span data-zh="模拟首稿夹带原始素材">Simulate a raw attachment</span></label>
+<label class="check"><input type="checkbox" id="missing"><span data-zh="模拟没有独立见证者">Simulate an unavailable witness</span></label>
+</form>
+</div>
+<section class="trace" aria-labelledby="handoff">
+<h2 id="handoff" data-zh="沿着承诺走一遍">Follow the promise</h2>
+<ol>
+<li><strong data-zh="主责 · 立约">Coordinator · agree</strong><p id="assignment"></p></li>
+<li id="draft"><strong data-zh="执行者 · 按旧快照交稿">Producer · use the old snapshot</strong><p id="first"></p></li>
+<li id="review"><strong data-zh="见证者 · 核对现在">Witness · check today’s record</strong><p id="reason"></p></li>
+</ol>
+<div id="decision" role="status" aria-live="polite" aria-atomic="true">
+<b id="state"></b>
+<p id="result"></p>
+</div>
+<div class="actions"><button type="button" id="advance"></button><a id="share" href="?case=1111" data-zh="此案例链接">Case link</a></div>
+</section>
+</div>
+<p class="note" data-zh="这里回放一个进程里三个岗位的合成记录。验收只针对两项判断。页面不会打开草图、发送新稿或写入记忆。">A replay of three roles in one process. Acceptance covers the two decisions only. The page never opens a sketch, sends a draft or writes memory.</p>
+</section>
+<section class="reading">
+<h2 data-zh="把方法带回去">Try it in your own project</h2>
+<div class="line"><a id="soul" href="https://github.com/songshibo9151/shushu-harness/blob/main/docs/en/soul.md" data-zh="灵魂体系 ↗">SOUL ↗</a><p data-zh="从自己的关系与经历出发，写下一条承诺，想出一个能证明自己没做到的反例。">Write a commitment from your own history. Give an example that would show you broke it.</p></div>
+<div class="line"><a id="u" href="https://github.com/songshibo9151/shushu-harness/tree/main/u08" data-zh="U 语言 ↗">U language ↗</a><p data-zh="U 0.5 与原生 U 0.8 分别计算 24 种情况。两代程序的 48 项判断一致。">U 0.5 and native U 0.8 calculate 24 cases separately. All 48 decisions agree.</p></div>
+<div class="line"><a id="roles" href="https://github.com/songshibo9151/shushu-harness/blob/main/docs/en/orchestration.md" data-zh="Agent 编排 ↗">Orchestration ↗</a><p data-zh="让主责分工，执行者交稿，见证者独立核对。尝试断开见证者，观察任务在哪里停下。">Assign a producer and a witness. Remove the witness and see where the task stops.</p></div>
+<details>
+<summary data-zh="在本地复跑这个案例">Replay this case locally</summary>
+<p data-zh="仅在审阅过源码的仓库内运行。以下命令用 Rust 回放当前案例。">Run in a reviewed checkout. These commands use Rust to reproduce your selection.</p>
+<pre><code id="command">cargo run --locked -q --example orchestrate -- --case 1111</code></pre>
+<p data-zh="原生重建另需 Apple 芯片 Mac 和命令行开发工具。下列检查会从文本重建 U 0.8，重新执行并与 U 0.5 比对。">For a fresh native comparison, use an Apple Silicon Mac with Command Line Tools. This check rebuilds U 0.8 and runs both programs.</p>
+<pre><code>sh scripts/check-u08.sh</code></pre>
+</details>
+</section>
+</main>
+<footer><span>Shushu Harness³ · Apache-2.0</span><a href="https://github.com/songshibo9151/shushu-harness/blob/main/examples/orchestrate.rs" data-zh="查看源码 ↗">Read the code ↗</a><a href="evidence.html" data-zh="实验数据">Evidence</a></footer>
+</body>
+</html>

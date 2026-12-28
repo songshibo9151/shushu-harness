@@ -19,7 +19,12 @@
     "practice_zh": "docs/zh/practice.md",
     "host": "examples/README.md",
     "vectors": "protocol/vectors.json",
-    "offline_lab": "docs/index.html"
+    "offline_lab": "docs/index.html",
+    "soul": "SOUL.md",
+    "u_native": "u08/README.md",
+    "orchestration": "docs/en/orchestration.md",
+    "orchestration_zh": "docs/zh/orchestration.md",
+    "handoff_lab": "docs/commitment.html"
   },
   "capabilities": [
     {
@@ -83,13 +88,15 @@
     {
       "id": "language",
       "description": {
-        "en": "U language, program search and independent checking",
-        "zh-CN": "U 语言、程序合成与独立校验"
+        "en": "U language 0.5, program search and independent checking",
+        "zh-CN": "U 语言 0.5、程序合成与独立校验"
       },
       "paths": [
         "u/README.md",
         "u/examples/study.rs",
-        "experiments/04-transfer/results.csv"
+        "experiments/04-transfer/results.csv",
+        "experiments/02-renewal/03-分别判断.u",
+        "u/tests/renewal.rs"
       ]
     },
     {
@@ -116,6 +123,53 @@
         "samples/host.jsonl",
         "samples/host.expected.json"
       ]
+    },
+    {
+      "id": "soul",
+      "description": {
+        "en": "SOUL, relational identity, human choice and revisable commitments",
+        "zh-CN": "灵魂体系、关系身份契约、人的选择与承诺修订"
+      },
+      "paths": [
+        "SOUL.md",
+        "docs/zh/soul.md",
+        "docs/en/soul.md",
+        "samples/covenant.json",
+        "docs/zh/research/relationships.md"
+      ]
+    },
+    {
+      "id": "orchestration",
+      "description": {
+        "en": "Agent orchestration, role assignment, evidence, rework and human review",
+        "zh-CN": "智能体编排、角色选择、证据、失败回交与人工验收"
+      },
+      "paths": [
+        "docs/zh/orchestration.md",
+        "docs/en/orchestration.md",
+        "examples/orchestrate.rs",
+        "samples/orchestration.json",
+        "docs/commitment.html"
+      ]
+    },
+    {
+      "id": "u-native",
+      "description": {
+        "en": "U 0.8 native self-hosting toolchain, bounded synthesis and reuse on Apple Silicon",
+        "zh-CN": "U 0.8 知行，自举编译、有限算法合成与知识复用，适用于苹果芯片 Mac"
+      },
+      "paths": [
+        "u08/README.md",
+        "u08/README.zh-CN.md",
+        "u08/language.md",
+        "u08/docs/语言.md",
+        "u08/docs/创造算法.md",
+        "u08/reuse.md",
+        "u08/examples/今天的选择.u",
+        "samples/u08-choices.txt",
+        "u08/build.zsh",
+        "scripts/check-u08.sh"
+      ]
     }
   ],
   "runtime": {
@@ -130,7 +184,14 @@
     "effects": "Synthetic fixtures only. No messaging transport. File commands operate on caller-supplied local paths.",
     "optional_reader": "Node.js 20+ for the independent encoding check only",
     "host": "cargo run --locked --quiet --example host",
-    "catalog": "cargo run --locked --quiet -- catalog"
+    "catalog": "cargo run --locked --quiet -- catalog",
+    "orchestration": "cargo run --locked --quiet --example orchestrate -- --case 1111",
+    "optional_native_u": {
+      "version": "0.8.0",
+      "platform": "Apple Silicon macOS, Xcode Command Line Tools, /usr/bin/python3, zsh",
+      "comparison": "sh scripts/check-u08.sh",
+      "scope": "24 synthetic inputs. The portable build compares a recorded native output."
+    }
   },
   "protocol": {
     "name": "shushu-events",

@@ -1,0 +1,94 @@
+#!/bin/zsh
+# 一个明确的学习批次。核证后对照所有前缀，再针对本批实测择路，留存给下一批的统计。
+set -euo pipefail
+umask 077
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+root="${0:A:h}"
+function flow_usage() {
+  print "用法  ./知行 题目.问 本批记录.bin [上次目录] -o 新目录"
+  print "      ./知行 续算 上次目录 新记录.bin -o 新目录"
+  print "      ./知行 借学 新题.问 旧.ug 旧标识 -o 新目录"
+  print "      ./知行 核迁 新题.问 旧.ug 旧标识 新目录"
+  print "      ./知行 长忆 题目.问 记录.bin -o 新目录"
+  print "      ./知行 接合 左目录 左标识 右目录 右标识 -o 新目录"
+  print "      ./知行 查阅 目录 标识     或     ./知行 重验 目录 原文.bin"
+  print "有限窗口题产生回执、知识.ug 与生成程序。超出窗口预算时自动使用长忆卷 知识.ut。只执行可信题目。"
+}
+if [[ "${1:-}" == --help ]];then flow_usage;exit 0;fi
+case "${1:-}" in
+  借学|核迁) exec "$root/tools/transfer.zsh" "$@" ;;
+  长忆|接合|查阅|重验) exec "$root/tools/long.zsh" "$@" ;;
+  续算)
+    if [[ -f "${2:-}/知识.ut" ]];then exec "$root/tools/long.zsh" "$@";fi
+    shift; exec "$root/tools/warm.zsh" "$@" ;;
+esac
+if (( $#!=4 && $#!=5 )) || [[ "${argv[-2]}" != -o || -z "${argv[-1]}" ]];then flow_usage;exit 64;fi
+dest="${argv[-1]:a}"
+problem="${1:a}"
+if (( $#==5 ));then
+  previous="${3:a}"
+  if [[ -f "$previous/知识.ut" ]]; then exec "$root/tools/long.zsh" 继学 "$@";fi
+fi
+data="${2:a}"
+[[ ! -e "$dest" && ! -L "$dest" && -d "${dest:h}" ]] || { print -u2 '请选择新目录';exit 73; }
+[[ -f "$data" && -f "$problem" && "$(stat -Lf %z "$data")" -le 16777216 ]] || { print -u2 '需要可信题目与至多 16 MiB 的一批字节';exit 66; }
+tmp="$(mktemp -d "${dest:h}/u08-batch-XXXXXXXX")"
+trap 'rm -rf -- "$tmp"' EXIT
+t="$tmp/成果"
+cp -cX -- "$data" "$tmp/记录" 2>/dev/null || cp -X -- "$data" "$tmp/记录"
+cp -X -- "$problem" "$tmp/题.问"
+cd -- "$root"
+if (( $#==5 ));then
+  mkdir "$tmp/旧"
+  cp -X -- "$previous/知识.ug" "$tmp/旧/知识.ug"
+  ./创法 增学 "$tmp/题.问" "$tmp/旧" "$tmp/记录" -o "$t" >"$tmp/生成"
+  cat "$tmp/旧/知识.ug" "$t/知识.ug" | ./u 运行 tools/复量.u >"$t/同权读取.txt"
+else
+  if ./创法 学习 "$tmp/题.问" "$tmp/记录" -o "$t" >"$tmp/生成"; then
+    :
+  else
+    rc=$?
+    if (( rc!=67 ));then exit "$rc";fi
+    print "开始验证能否只靠末尾作答，并为所有可达入口计算作用。"
+    tools/long.zsh 长忆 "$tmp/题.问" "$tmp/记录" -o "$dest"
+    exit 0
+  fi
+fi
+./u 编译 "$t/逐步.u" -o "$t/逐步" >/dev/null
+./u 编译 "$t/问答.u" -o "$t/问答" >/dev/null
+labels=(逐步 问答)
+if [[ -f "$t/并行" ]];then labels+=(并行); fi
+# 同一份输入。先预热全部路径并逐字节比较，随后循环轮换，每个计分样本也复核。
+for ((round=0;round<=7;round++));do
+  for ((j=0;j<${#labels};j++));do
+    k="$labels[$((1+(round+j)%${#labels}))]"
+    "$t/$k" <"$tmp/记录" >"$tmp/答" 2>"$tmp/时"
+    if (( round==0 && j==0 ));then
+      [[ "$(stat -f %z "$tmp/答")" == $((1+$(stat -f %z "$tmp/记录"))) ]]
+      cp -X -- "$tmp/答" "$t/回执.bin"
+    else
+      cmp "$tmp/答" "$t/回执.bin" || { print -u2 "存在不同答案，撤回本次候选";exit 65; }
+    fi
+    if (( round ));then cat "$tmp/时" >>"$tmp/$k.ns"; fi
+  done
+done
+{ print "${#labels}";for k in $labels;do cat "$tmp/$k.ns";done; } >"$t/内核纳秒.txt"
+choice=$(./u 运行 tools/取舍.u <"$t/内核纳秒.txt" 2>"$t/比较.txt")
+[[ "$choice" == 逐步 || "$choice" == 问答 || "$choice" == 并行 ]]
+print -r -- "$choice" >"$t/选用.txt"
+cp -X -- "$t/$choice" "$t/已选"
+codesign --verify --strict "$t/已选"
+"$t/已选" <"$tmp/记录" >"$tmp/复查" 2>/dev/null
+cmp "$tmp/复查" "$t/回执.bin"
+shasum -a 256 <"$tmp/记录" | cut -c1-64 >"$t/输入.sha256"
+cat "$t/核证.txt" "$t/公式.txt" "$t/比较.txt"
+print "所有路径逐字节一致，共 $(stat -f %z "$t/回执.bin") 个前缀。择用 $choice。"
+if [[ -f "$t/同权读取.txt" ]]; then
+  read -r prev now mass <"$t/同权读取.txt"
+  print "在同样的 $mass 份权重上，原树读取 $prev 次，新树读取 $now 次。"
+fi
+shasum -a 256 <"$t/知识.ug" |cut -c1-64 >"$t/标识.txt"
+print "知识卷 SHA-256    $(cat "$t/标识.txt")"
+mv -n -- "$t" "$dest"
+test ! -e "$t"
+print -r -- "新目录    $dest"

@@ -1,5 +1,7 @@
 # One host, four components · 一次完整接入
 
+[Three-role orchestration](../docs/en/orchestration.md) · [主责、执行与见证](../docs/zh/orchestration.md) · [Runnable example](orchestrate.rs)
+
 [Source](host.rs) · [Host events](../samples/host.jsonl) · [Permitted rows](../samples/room.json) · [Expected output](../samples/host.expected.json)
 
 ```sh

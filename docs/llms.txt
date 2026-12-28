@@ -1,13 +1,14 @@
 # Shushu Harness³ · 舒舒
 
-> Open Rust research toolkit for long-running AI agents, governed memory, bounded self-improvement, the U language and human–AI collaboration. English and Chinese. Apache-2.0. Synthetic examples. The protocol is experimental.
+> SOUL, agent orchestration and the U 0.8 self-hosted toolchain. Open Rust research toolkit for long-running AI agents, governed memory, bounded self-improvement, the U language and human–AI collaboration. English and Chinese. Apache-2.0. Synthetic examples. The protocol is experimental.
 
 ## Start here
 
 - [Capability catalog with byte offsets and checksums](https://songshibo9151.github.io/shushu-harness/agent-manifest.json)
 - [Collected English and Chinese guides, code and traces](https://songshibo9151.github.io/shushu-harness/llms-full.txt)
-- [Versioned source release](https://github.com/songshibo9151/shushu-harness/releases/tag/v0.1.0)
+- [Earlier v0.1.0 release](https://github.com/songshibo9151/shushu-harness/releases/tag/v0.1.0)
 
+- [One promise, three roles · 从承诺到交接](https://songshibo9151.github.io/shushu-harness/commitment.html)
 - [Study results in plain HTML · 四组实验数据](https://songshibo9151.github.io/shushu-harness/evidence.html)
 - [Interactive cases](https://songshibo9151.github.io/shushu-harness/)
 - [Read the practice](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/docs/en/practice.md)
@@ -23,6 +24,32 @@
 - [Trust boundaries](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/SECURITY.md)
 - [Public edition and original sources](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/docs/PROVENANCE.md)
 - [Reproduction guide](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/experiments/README.md)
+
+## SOUL, relational identity, human choice and revisable commitments · 灵魂体系、关系身份契约、人的选择与承诺修订
+
+- [SOUL.md](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/SOUL.md)
+- [docs/zh/soul.md](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/docs/zh/soul.md)
+- [docs/en/soul.md](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/docs/en/soul.md)
+- [samples/covenant.json](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/samples/covenant.json)
+- [docs/zh/research/relationships.md](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/docs/zh/research/relationships.md)
+
+## Agent orchestration, role assignment, evidence, rework and human review · 智能体编排、角色选择、证据、失败回交与人工验收
+
+- [docs/zh/orchestration.md](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/docs/zh/orchestration.md)
+- [docs/en/orchestration.md](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/docs/en/orchestration.md)
+- [examples/orchestrate.rs](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/examples/orchestrate.rs)
+- [samples/orchestration.json](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/samples/orchestration.json)
+- [docs/commitment.html](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/docs/commitment.html)
+
+## U 0.8 native self-hosting toolchain, bounded synthesis and reuse on Apple Silicon · U 0.8 知行，自举编译、有限算法合成与知识复用，适用于苹果芯片 Mac
+
+- [u08/README.md](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/u08/README.md)
+- [u08/README.zh-CN.md](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/u08/README.zh-CN.md)
+- [u08/language.md](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/u08/language.md)
+- [u08/reuse.md](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/u08/reuse.md)
+- [samples/u08-choices.txt](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/samples/u08-choices.txt)
+- [u08/build.zsh](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/u08/build.zsh)
+- [scripts/check-u08.sh](https://raw.githubusercontent.com/songshibo9151/shushu-harness/main/scripts/check-u08.sh)
 
 ## Integral Reflexive Praxis and human–AI collaboration · 一体反身、双 U 与人机共生
 

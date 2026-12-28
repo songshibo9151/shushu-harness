@@ -60,14 +60,16 @@
     },
     {
       "description": {
-        "en": "U language, program search and independent checking",
-        "zh-CN": "U 语言、程序合成与独立校验"
+        "en": "U language 0.5, program search and independent checking",
+        "zh-CN": "U 语言 0.5、程序合成与独立校验"
       },
       "id": "language",
       "paths": [
         "u/README.md",
         "u/examples/study.rs",
-        "experiments/04-transfer/results.csv"
+        "experiments/04-transfer/results.csv",
+        "experiments/02-renewal/03-分别判断.u",
+        "u/tests/renewal.rs"
       ]
     },
     {
@@ -94,6 +96,53 @@
         "samples/host.jsonl",
         "samples/host.expected.json"
       ]
+    },
+    {
+      "description": {
+        "en": "SOUL, relational identity, human choice and revisable commitments",
+        "zh-CN": "灵魂体系、关系身份契约、人的选择与承诺修订"
+      },
+      "id": "soul",
+      "paths": [
+        "SOUL.md",
+        "docs/zh/soul.md",
+        "docs/en/soul.md",
+        "samples/covenant.json",
+        "docs/zh/research/relationships.md"
+      ]
+    },
+    {
+      "description": {
+        "en": "Agent orchestration, role assignment, evidence, rework and human review",
+        "zh-CN": "智能体编排、角色选择、证据、失败回交与人工验收"
+      },
+      "id": "orchestration",
+      "paths": [
+        "docs/zh/orchestration.md",
+        "docs/en/orchestration.md",
+        "examples/orchestrate.rs",
+        "samples/orchestration.json",
+        "docs/commitment.html"
+      ]
+    },
+    {
+      "description": {
+        "en": "U 0.8 native self-hosting toolchain, bounded synthesis and reuse on Apple Silicon",
+        "zh-CN": "U 0.8 知行，自举编译、有限算法合成与知识复用，适用于苹果芯片 Mac"
+      },
+      "id": "u-native",
+      "paths": [
+        "u08/README.md",
+        "u08/README.zh-CN.md",
+        "u08/language.md",
+        "u08/docs/语言.md",
+        "u08/docs/创造算法.md",
+        "u08/reuse.md",
+        "u08/examples/今天的选择.u",
+        "samples/u08-choices.txt",
+        "u08/build.zsh",
+        "scripts/check-u08.sh"
+      ]
     }
   ],
   "collection": {
@@ -101,301 +150,421 @@
     "files": {
       "CITATION.cff": {
         "length": 491,
-        "offset": 269907,
+        "offset": 382516,
         "sha256": "e0c6a088723e466190117a0e7e877e8e721f495c0e6452c14581f34290991b81"
       },
       "CONTRIBUTING.md": {
-        "length": 1451,
-        "offset": 195135,
-        "sha256": "58847c0d81c90ea24af3659c1eea16acdcb37772f6c50dd6f30bc7d692e105d4"
+        "length": 1620,
+        "offset": 203956,
+        "sha256": "3d7da25dd6bcc2d49b8e0b3f81da74e33b707a6af1553f04e5d190dce0d63b5c"
       },
       "LICENSE": {
         "length": 11358,
-        "offset": 271032,
+        "offset": 383641,
         "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
       },
       "NOTICE": {
         "length": 507,
-        "offset": 270464,
+        "offset": 383073,
         "sha256": "d9e06ee6118a1703b3551069a2c588611b656ac356412aff3021ecec713ed3d1"
       },
       "README.md": {
-        "length": 7391,
+        "length": 8800,
         "offset": 344,
-        "sha256": "ea14e29c509eced8de6ff008952e9b1149ac50ace1b038e47a820334406892bb"
+        "sha256": "b3d4cffab37581546b47d086d91ea3e90fa19e368583fd909a176cb74a2245ba"
       },
       "README.zh-CN.md": {
-        "length": 6919,
-        "offset": 7807,
-        "sha256": "77493d25d3cea3a870eef2544f0f8de2c7632f8a376d216b9050fa9267627ce6"
+        "length": 8577,
+        "offset": 9216,
+        "sha256": "1179290fcc13cf8988a60df506ce6f2d061333a4074e81f2d9aa02be1bb25530"
       },
       "SECURITY.md": {
-        "length": 2054,
-        "offset": 14800,
-        "sha256": "61319abec379209ccd2ac15463065f830249d6c1de220ea43e9927075530ee2b"
+        "length": 2672,
+        "offset": 17867,
+        "sha256": "4609283a3fd673b379a8fceba846a3b9f2da3f12f83f0443209934c5a1d2fe98"
+      },
+      "SOUL.md": {
+        "length": 2139,
+        "offset": 281617,
+        "sha256": "b84ef93bb8dbbcb62095e431ea6b08ea2ab0f8e9315dffb736e4c779008f3e67"
       },
       "agent-manifest.json": {
-        "length": 4208,
-        "offset": 61816,
-        "sha256": "0ede4f5303fd5e75c7fcfee9f985991e0ad0e8d01c0fbc4fe3019b27cf72a7e9"
+        "length": 6344,
+        "offset": 67686,
+        "sha256": "bededeee66041eec4b3e8c43cb111ec161778d61466ad4a70377278ffc3bf5dc"
       },
       "docs/PROVENANCE.md": {
-        "length": 2683,
-        "offset": 66109,
-        "sha256": "6f517cf3996b51f249a11b0f0c996aa19677dc68bb277a2cd29450e0101de240"
+        "length": 3334,
+        "offset": 74115,
+        "sha256": "30307a3cbb6b9cfd84b9f02795cc3e3f14aff2d219091c0756ab79ce853c80dd"
+      },
+      "docs/commitment.css": {
+        "length": 6414,
+        "offset": 373783,
+        "sha256": "92d79f5febefaeaa530cbb2db6528960dc8c84a6edc872629103781c2301f13b"
+      },
+      "docs/commitment.html": {
+        "length": 8646,
+        "offset": 323179,
+        "sha256": "0f806cf9d94b28ea8d00de471a24633d1bad2892fd4ccea433fd358746309239"
+      },
+      "docs/commitment.js": {
+        "length": 6626,
+        "offset": 367072,
+        "sha256": "e0a8618dfdb4dd93a33d27b3e8151da19492c2bec681d8c9db4a9adbc675dcbe"
       },
       "docs/en/architecture.md": {
-        "length": 4181,
-        "offset": 27075,
-        "sha256": "0683d85a82a2013dbab29571c62f300aece6586a30df7ee98373726b9b3fc6fd"
+        "length": 4793,
+        "offset": 31503,
+        "sha256": "18f7a343e0dd3d610ca6c81e8969a847b297555d32b40399511bdbeaf86d3cd8"
+      },
+      "docs/en/orchestration.md": {
+        "length": 5284,
+        "offset": 299329,
+        "sha256": "9a75c13aeb6f61a8da7da092489cc9e2a6585c564a61377356c816f9da0f585c"
       },
       "docs/en/practice.md": {
-        "length": 3328,
-        "offset": 20053,
-        "sha256": "687d2baa0d82c5abc60c914cb98b4b6cf0a6b764731b08a07bbd16e3d0dcf1fe"
+        "length": 3418,
+        "offset": 24287,
+        "sha256": "b1c350b48a379fa621a8e74dc6046ba2b272ac3996d1bc0c2cab8cb977b292c2"
       },
       "docs/en/research/README.md": {
         "length": 5567,
-        "offset": 71003,
+        "offset": 79660,
         "sha256": "c1e76a4132ecec2cd8c0f932c07ac473339bfaad59f0a440c6e9c5b2b81d2a48"
+      },
+      "docs/en/soul.md": {
+        "length": 4117,
+        "offset": 288160,
+        "sha256": "8fd2e2a2862e93611b26a19b06aab9754b1e0d270f133b4cab2d6321b228044a"
       },
       "docs/evidence.html": {
         "length": 10102,
-        "offset": 210105,
+        "offset": 219375,
         "sha256": "6eadb9e3683fe5c42901a717d8d6683a8619ae356f58570257d3eea7910e4244"
       },
       "docs/index.html": {
-        "length": 13360,
-        "offset": 196664,
-        "sha256": "8644ef8de0474e42e8de7d4cabe4fbab202cb67459fc643d5e416f778394e967"
+        "length": 13640,
+        "offset": 205654,
+        "sha256": "e126feb8587c5938cab7a6296e7680179c22c6d60b11fa4d507a79dca6872907"
       },
       "docs/reading.md": {
-        "length": 3043,
-        "offset": 16928,
-        "sha256": "c8a12980ad0d333a61b0e8dcc84f2d319607a30970ed2398185729cb8ccfb540"
+        "length": 3592,
+        "offset": 20613,
+        "sha256": "060b67faad7d2608c63669d3b7102cd09597507d151e202ca8c3696fc0e34b27"
       },
       "docs/zh/architecture.md": {
-        "length": 3819,
-        "offset": 31350,
-        "sha256": "e2a21418ba8dfed4433ab438a8c7c12276bf006077a5e78fed6515c90035f010"
+        "length": 4495,
+        "offset": 36390,
+        "sha256": "29a0c1646fadb5061569d9b384e5d6f41946b81746da925cb99ddebf47d653a2"
+      },
+      "docs/zh/orchestration.md": {
+        "length": 5215,
+        "offset": 294018,
+        "sha256": "f2376f3c4bdf019e8ce68377fb0e59cddc56e28c29cfc58c80dda14e8fec814f"
       },
       "docs/zh/practice.md": {
-        "length": 3518,
-        "offset": 23467,
-        "sha256": "f36aae4bbfa22c4970f3b51bae046b69ff32856eecc027a8a1bd024cc39a1673"
+        "length": 3622,
+        "offset": 27791,
+        "sha256": "bfcdad01ec4dddaeaae3fe16c6221fa1bb5cbb0e2844816b8eff3172ef89798e"
       },
       "docs/zh/research/irp.md": {
         "length": 22561,
-        "offset": 76667,
+        "offset": 85324,
         "sha256": "e183b276e7c988fd796ca4d76ecc6169b9634379dc4d1cad415c4835ca45a5ea"
       },
       "docs/zh/research/relationships.md": {
         "length": 27949,
-        "offset": 99332,
+        "offset": 107989,
         "sha256": "48bcee871bc62d1f7a104e5b8f275abfcecb78c08e37a8caf6a50bdbd7438014"
       },
+      "docs/zh/soul.md": {
+        "length": 4256,
+        "offset": 283826,
+        "sha256": "83c02f29da257cd22d8eaec85a6b9d34e77ed7b966e4f01244d22165abe4b085"
+      },
       "examples/README.md": {
-        "length": 3708,
-        "offset": 35258,
-        "sha256": "eb7473888a3d41bf9b2758436d2e265dce9484d73da0b9e5f1660ad827921053"
+        "length": 3862,
+        "offset": 40974,
+        "sha256": "e9f335709e7e206bddee2893635fabe195e6b7e6435363fbbb79978786086c19"
       },
       "examples/host.rs": {
         "length": 7800,
-        "offset": 39048,
+        "offset": 44918,
         "sha256": "26b87af113725e114f20b451ba6a5cafcca2eddf276d927239c44c353e9a10f9"
+      },
+      "examples/orchestrate.rs": {
+        "length": 15161,
+        "offset": 304708,
+        "sha256": "87935deef73eb9063a7523d8464b3ff5713782c7930008e3fbcf8c5c64ce81a4"
       },
       "experiments/01-handoff/README.md": {
         "length": 1613,
-        "offset": 191934,
+        "offset": 200755,
         "sha256": "038508149a36c6114bf7da4e01321a1ea968bcec07beac0ba05915ead401b867"
       },
       "experiments/02-renewal/03-分别判断.u": {
         "length": 1096,
-        "offset": 248639,
+        "offset": 257909,
         "sha256": "f458c72c8e64d4d8038c60bb62a4e23b2fa6e3cae57b2a9301a7318d4cf58508"
       },
       "experiments/02-renewal/README.md": {
         "length": 1381,
-        "offset": 193659,
+        "offset": 202480,
         "sha256": "ad0abe70684968d9696dfbb78be9eebc8e25d22b0c2cc5b303e80bfecac93d0b"
       },
       "experiments/03-retire/README.md": {
         "length": 2216,
-        "offset": 177162,
+        "offset": 185819,
         "sha256": "e01ba3a0baae51f647bfe09a14dff26ce203365ca9d3eb6d1b8a1619fe2be589"
       },
       "experiments/04-transfer/results.csv": {
         "length": 3101,
-        "offset": 187505,
+        "offset": 196326,
         "sha256": "effe8daebdbcb43a6bb31adadc3ec4ffd2a1a1c0d3fdd708716e16293e5b32f8"
       },
       "experiments/README.md": {
         "length": 2029,
-        "offset": 68879,
+        "offset": 77536,
         "sha256": "bdcf870681c29de2eb824fc6d0d371c3c7c0050c537f2a55f6e4db9c067238b7"
       },
       "memory/README.md": {
         "length": 2219,
-        "offset": 161499,
+        "offset": 170156,
         "sha256": "619759052b458f6a79d458998f08f4f981e5dbb00b033c61bcc8e4f2735b823b"
       },
       "native/README.md": {
         "length": 1133,
-        "offset": 190705,
+        "offset": 199526,
         "sha256": "ba5126ed12edb097d909aef50f01d556630fe8c9f5f6a2404485e6ec6fa8d65c"
       },
       "protocol/README.md": {
         "length": 6991,
-        "offset": 129813,
+        "offset": 138470,
         "sha256": "ed27dc86b9a1f484ecccdd7e4878ef4f74dedf876ac2b2ecaea0a78236c7ada7"
       },
       "protocol/check.mjs": {
         "length": 3432,
-        "offset": 58299,
+        "offset": 64169,
         "sha256": "b80dea117b5fd1da3047bd021cfe8a9e1be509dec6d927af79f61cb753bac443"
       },
       "protocol/event.schema.json": {
         "length": 14390,
-        "offset": 136896,
+        "offset": 145553,
         "sha256": "99d510be1340768b64d543ad83d023243fc4773d138de39f27a4879eaba1e588"
       },
       "protocol/vectors.json": {
         "length": 11279,
-        "offset": 46933,
+        "offset": 52803,
         "sha256": "abaaac3dc2953af893bd9d51b8a1827663a3330abc2a2576a8fe604622233c1c"
       },
       "samples/amendments.jsonl": {
         "length": 2240,
-        "offset": 220297,
+        "offset": 229567,
         "sha256": "320658d14463bfb578a6b222a49fe560bca7b4085b9abf001d054fc66431ffc5"
+      },
+      "samples/covenant.json": {
+        "length": 1564,
+        "offset": 292361,
+        "sha256": "51b2e4d160dfb40de41b9da9fb7b85454e8235ba967067b6e8e96fb8d9d04f32"
       },
       "samples/demo.expected.json": {
         "length": 528,
-        "offset": 153335,
+        "offset": 161992,
         "sha256": "46c466a99c5d3d98e4fc5a4c0e424ccc5b4369ed93d3a7b514e47e064e18d718"
       },
       "samples/denied.json": {
         "length": 116,
-        "offset": 247736,
+        "offset": 257006,
         "sha256": "ae3c6c38dae8f520f3ccfe78ee5dbd506be5400cfd9a56fe274272e9a95dd4cb"
       },
       "samples/host.expected.json": {
         "length": 969,
-        "offset": 224715,
+        "offset": 233985,
         "sha256": "9aca05bf6aa0296d1cff3a47d7835af148c44169d4d38cc99fc84790e198e3e7"
       },
       "samples/host.jsonl": {
         "length": 1996,
-        "offset": 222627,
+        "offset": 231897,
         "sha256": "ca23c195e00080390de159214713b2305a223953ec35fcce30872a30b470fa00"
       },
       "samples/journey.jsonl": {
         "length": 1859,
-        "offset": 151381,
+        "offset": 160038,
         "sha256": "ab80a669b476783a1f5e1e82d5b658c7497e1bd43b89dbfc15520dceab71ce1e"
+      },
+      "samples/orchestration.json": {
+        "length": 3119,
+        "offset": 319966,
+        "sha256": "3fd0ddfcf2891ae4c38339a2dd478a22b84fc998d1e4fe377b99796276f6010a"
       },
       "samples/policy.expected.json": {
         "length": 739,
-        "offset": 176316,
+        "offset": 184973,
         "sha256": "4715569c2d3fed3971ccf01debb0066a861e1efe9845427aabf09161e4dec192"
       },
       "samples/policy.jsonl": {
         "length": 1128,
-        "offset": 175092,
+        "offset": 183749,
         "sha256": "afcf437c3557ebb46b002dfc027878e69dbbef9228b3788bba4b822b91a07fec"
       },
       "samples/room.json": {
         "length": 1463,
-        "offset": 163799,
+        "offset": 172456,
         "sha256": "f9df79d89ae7e02d4780107d76174943b19e5c650480e6051d830ae6adde6d82"
+      },
+      "samples/u08-choices.txt": {
+        "length": 1599,
+        "offset": 362491,
+        "sha256": "59763f90bac9f68fb8138f79531c24cf555798ae0007bd3f6d713edeea5dc31b"
+      },
+      "scripts/check-u08.sh": {
+        "length": 717,
+        "offset": 366269,
+        "sha256": "e4f85d003fc853294dbe1abd9baf73ecf6d47bdb569f949036780287c6da632f"
       },
       "scripts/continue.sh": {
         "length": 1315,
-        "offset": 160101,
+        "offset": 168758,
         "sha256": "a743f63a1486cdc7fd6cdd19c98cdf0d453e68d59c77255b56af4ecae1fb71c1"
       },
       "skills/shushu-harness/SKILL.md": {
         "length": 2325,
-        "offset": 127392,
+        "offset": 136049,
         "sha256": "932a8ea91941c778d0e2d71b4f8d7f5a64ef2ddc0e25e771601852ddb4ed6cc6"
       },
       "src/journal.rs": {
         "length": 6069,
-        "offset": 153951,
+        "offset": 162608,
         "sha256": "993f10eca59230fd610281e1e594ad91bf5f42d804b0db911f5941a987c15aff"
       },
       "src/learning.rs": {
         "length": 5388,
-        "offset": 169621,
+        "offset": 178278,
         "sha256": "b166fb45bde39e11cb1a524ab04d3cab274bd1ed2d60a79b6aeecbb302f80ee1"
       },
       "src/lib.rs": {
         "length": 10950,
-        "offset": 225768,
+        "offset": 235038,
         "sha256": "95ec7e2d8b4f1b8198d7e91e60d42152c6d0ae7109de408df2e691e292b1c6c1"
       },
       "src/main.rs": {
         "length": 4242,
-        "offset": 243416,
+        "offset": 252686,
         "sha256": "0fbb2782bc25c50853b33711d35ba80e71eb5f00a0e9eb8d6a2f6c462d8be97c"
       },
       "src/plan.rs": {
         "length": 6559,
-        "offset": 236787,
+        "offset": 246057,
         "sha256": "526c22f161ceeca23fb10ab8013692bfd9235695d9ffa532e2d10fde7023d6fc"
       },
       "src/vault.rs": {
         "length": 4207,
-        "offset": 165339,
+        "offset": 173996,
         "sha256": "89f683487acb6729e7027085fcd302d74ca5168529b80b1e399e3bd6774d383c"
       },
       "tests/persistence.rs": {
         "length": 5552,
-        "offset": 264275,
+        "offset": 273545,
         "sha256": "b895bbfdda929bc10f52182ce8b021ea8933998e7855067a2cdb8130f203fe7f"
       },
       "tests/protocol.rs": {
         "length": 10549,
-        "offset": 253641,
+        "offset": 262911,
         "sha256": "c6927ffb600874bada6cab92c355514f689652825b8e71174d7b6be51766d950"
       },
       "tests/vectors.rs": {
         "length": 3721,
-        "offset": 249839,
+        "offset": 259109,
         "sha256": "5c43985fd6021ef0fe0d019047f9172b44f3013ecd7e658f9cd3e24b90703b48"
       },
       "u/README.md": {
-        "length": 2275,
-        "offset": 179468,
-        "sha256": "dc888d653620fd4ca255e4bcbfe5d8bce4481d44f9adb6c6adc714a999ddd459"
+        "length": 2439,
+        "offset": 188125,
+        "sha256": "9080b5b5b75bf17a46062872a1733429bab275552530ce87a6f8f7169c3fc031"
       },
       "u/examples/study.rs": {
         "length": 5582,
-        "offset": 181821,
+        "offset": 190642,
         "sha256": "a7748278d0a2908b51a2f6c4d01d94ff25c743639faf02861cbe229e250c276a"
       },
       "u/examples/第一句.u": {
         "length": 588,
-        "offset": 247941,
+        "offset": 257211,
         "sha256": "b085eb19b0b447b8f1b3843d2996e09160dc1b12ff576768260ee0e9bed954cf"
+      },
+      "u/tests/renewal.rs": {
+        "length": 2361,
+        "offset": 279183,
+        "sha256": "adbdebcffc23f789fe58d1aadca1f6658fa02e1d996660a3e7836470c801c3f9"
+      },
+      "u08/README.md": {
+        "length": 4471,
+        "offset": 331906,
+        "sha256": "9332a9a2e05ac998143dbbd66dfce61b174626c59cbc1e2c3bd0d58e1490de18"
+      },
+      "u08/README.zh-CN.md": {
+        "length": 4293,
+        "offset": 336457,
+        "sha256": "e1c3b30c0a5a3f5b874249f187cb7cea7efb2ce9bb467be2401a789594c977c7"
+      },
+      "u08/build.zsh": {
+        "length": 2014,
+        "offset": 364174,
+        "sha256": "2e1dd1cc38146312ff2d5d90ab7ae3a962a6455b7f2330c461ef1140dfd22275"
+      },
+      "u08/docs/创造算法.md": {
+        "length": 2763,
+        "offset": 355733,
+        "sha256": "aa5c835c73517ef868527e7e06322d611e749a2245f432a5b4b308afcae57549"
+      },
+      "u08/docs/语言.md": {
+        "length": 12718,
+        "offset": 342925,
+        "sha256": "14dd213e2915dd5c52203b5c18d3d9135b9da8d3bac9931a1ef70549b415a56d"
+      },
+      "u08/examples/今天的选择.u": {
+        "length": 873,
+        "offset": 361517,
+        "sha256": "3671b38110fb56044d6aba9762c2e3612146a25bf5492826b0f77154201208d2"
+      },
+      "u08/language.md": {
+        "length": 2012,
+        "offset": 340832,
+        "sha256": "b4182a63eda3e7a6cdea5c0ea3d49f940a0d94d602e4513660d248caf1fc4437"
+      },
+      "u08/reuse.md": {
+        "length": 2847,
+        "offset": 358580,
+        "sha256": "f4a77cbd7c1d750b9fccc84e9a4cf95ac42b72579e6ec8904cb18a47ad656071"
+      },
+      "u08/tools/verify.zsh": {
+        "length": 2152,
+        "offset": 380284,
+        "sha256": "42414c39d922d816a18cd3f19363b7c611502156eae6b5ab09569c3fd7b73b36"
       }
     },
-    "length": 282420,
+    "length": 395029,
     "offset_origin": 0,
     "offset_unit": "bytes",
-    "sha256": "98064b770932b6f43068031b8f74db872b4e7c4fe3b52f55e5f8c3652a0c1248",
+    "sha256": "3ae9674dd14643fc92f077b645d3ad4f92866f596c89d0336e7aac863a030338",
     "url": "https://songshibo9151.github.io/shushu-harness/llms-full.txt"
   },
   "entrypoints": {
     "contributing": "CONTRIBUTING.md",
     "en": "README.md",
     "evidence": "experiments/README.md",
+    "handoff_lab": "docs/commitment.html",
     "host": "examples/README.md",
     "offline_lab": "docs/index.html",
+    "orchestration": "docs/en/orchestration.md",
+    "orchestration_zh": "docs/zh/orchestration.md",
     "practice": "docs/en/practice.md",
     "practice_zh": "docs/zh/practice.md",
     "provenance": "docs/PROVENANCE.md",
     "safety": "SECURITY.md",
+    "soul": "SOUL.md",
+    "u_native": "u08/README.md",
     "vectors": "protocol/vectors.json",
     "zh-CN": "README.zh-CN.md"
   },
@@ -419,7 +588,14 @@
     "effects": "Synthetic fixtures only. No messaging transport. File commands operate on caller-supplied local paths.",
     "host": "cargo run --locked --quiet --example host",
     "network": "Cargo can fetch dependencies at build time. The local examples require no service or credentials.",
+    "optional_native_u": {
+      "comparison": "sh scripts/check-u08.sh",
+      "platform": "Apple Silicon macOS, Xcode Command Line Tools, /usr/bin/python3, zsh",
+      "scope": "24 synthetic inputs. The portable build compares a recorded native output.",
+      "version": "0.8.0"
+    },
     "optional_reader": "Node.js 20+ for the independent encoding check only",
+    "orchestration": "cargo run --locked --quiet --example orchestrate -- --case 1111",
     "toolchain": "Rust stable >=1.90",
     "verification": [
       "sh scripts/check.sh --study",

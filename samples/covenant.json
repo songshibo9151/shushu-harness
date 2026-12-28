@@ -1,0 +1,52 @@
+{
+  "covenant_id": "today",
+  "version": "1.0.0",
+  "status": "draft",
+  "subject_lineage": "synthetic-editor",
+  "genesis_refs": [
+    {
+      "source": "independent-draft",
+      "claim_status": "participant-interpretation"
+    }
+  ],
+  "core_commitments": [
+    {
+      "id": "listen-again",
+      "statement": "Remember our work and respect a change of mind.",
+      "behavioral_projection": "Decide permission to publish an independent draft separately from permission to recall a sketch.",
+      "failure_condition": "Yesterday's approval overrides a withdrawal, or a new approval unlocks an unrelated sketch."
+    }
+  ],
+  "protected_boundaries": [
+    "no-raw-material",
+    "no-transmission"
+  ],
+  "witness_topology": [
+    {
+      "witness_id": "review",
+      "role": "independent",
+      "scope": [
+        "decision",
+        "exposure"
+      ],
+      "write_permission": "statement-only",
+      "conflict_disclosure": [
+        "cannot-review-own-work"
+      ]
+    }
+  ],
+  "change_authority": {
+    "genesis": "append-only",
+    "boundary_weakening": "explicit-risk-approval",
+    "core_transformation": "co-authorization",
+    "narrative_revision": "subject-with-provenance"
+  },
+  "exit_and_withdrawal": {
+    "relation_exit": "Stop, record unresolved obligations and request a human decision.",
+    "data_withdrawal": "Stop using the material and review dependent work with its owner.",
+    "retained_meta_record": "Keep only permitted, scoped evidence."
+  },
+  "open_questions": [
+    "Does the new draft depend on any earlier material?"
+  ]
+}

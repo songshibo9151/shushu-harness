@@ -1,6 +1,6 @@
 # The lifecycle of a promise
 
-[中文](../zh/architecture.md) · [Protocol](../../protocol/README.md) · [Research](research/README.md)
+[SOUL](soul.md) · [U language](../../u08/) · [Agent orchestration](orchestration.md) · [中文](../zh/architecture.md) · [Protocol](../../protocol/README.md) · [Research](research/README.md)
 
 An agent writes a report. A witness confirms its evidence. A person accepts the result, then cancels printing. A week later the report is still a useful source. The old permission has expired. One success bit cannot represent all four facts.
 
@@ -26,6 +26,9 @@ flowchart TD
 
 | Layer | State and invariants | Implementation |
 | --- | --- | --- |
+| SOUL | Name a commitment, a failure condition and a witness. A value statement grants no permission. | [Public account](../../SOUL.md) · [Synthetic covenant](../../samples/covenant.json) |
+| Orchestration | Assign distinct producer and witness identities. Route failed work for repair. Retain human acceptance. | [Runnable handoff](../../examples/orchestrate.rs) |
+| Two U implementations | Check publication and recall on the same 24 synthetic inputs. The dialects differ. | [U 0.5](../../u/) · [U 0.8](../../u08/) |
 | Commitment | An amendment invalidates the old submission and checkpoint. Accepted work is closed. A later goal needs a new brief. | [plan.rs](../../src/plan.rs) |
 | Evidence | The witness binds checks to the submission. Both target quality and system boundaries must pass. A failed check requires a new submission. | [protocol tests](../../tests/protocol.rs) |
 | Recoverability | Append one event against an independently remembered head. A stale writer, inconsistent tail or old backup presented against the current pin fails. | [journal.rs](../../src/journal.rs) |

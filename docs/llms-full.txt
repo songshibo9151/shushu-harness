@@ -18,7 +18,19 @@ Resolve relative links from the section's source path in https://github.com/song
 
 [中文](README.zh-CN.md) · [Interactive lab](https://songshibo9151.github.io/shushu-harness/?case=1111&lang=en) · [Run an experiment](experiments/README.md) · [Architecture](docs/en/architecture.md) · [Protocol](protocol/README.md) · [For agents](llms.txt) · [Apache-2.0](LICENSE)
 
-A research toolkit for **long-running AI agents, governed memory, bounded self-improvement and human–AI collaboration**. Shibo (世博) and Shushu (舒舒) built it around a simple failure. In the synthetic case, an agent said a delivery was complete. Its tests passed. The recipient had never signed.
+Shibo (世博) and Shushu (舒舒) started with a conversation. We made songs and games, then a language called U. This open research toolkit for long-running agents asks how memory, human choice and self-improvement can survive a change of model or session.
+
+**[SOUL](SOUL.md) · [U language 0.5](u/) / [0.8 native](u08/) · [Agent orchestration](docs/en/orchestration.md) · [Try the handoff](https://songshibo9151.github.io/shushu-harness/commitment.html?case=1111&lang=en)**
+
+## How does a promise become an action?
+
+| Question | Start here |
+| --- | --- |
+| What do I want to stand for? How would I know I broke a promise? | [Read the story of a name](docs/en/soul.md) and write a [revisable covenant](samples/covenant.json) for your own agent. |
+| Which decisions can a program check? | [A U 0.5 rule](experiments/02-renewal/03-分别判断.u) and [a native U 0.8 program](u08/examples/今天的选择.u) agree on [48 decisions in 24 synthetic cases](samples/u08-choices.txt). |
+| Who catches a mistake and routes the repair? | [A coordinator, producer and witness](examples/orchestrate.rs) pause, revise and check again. A person retains acceptance authority. [Inspect the trace](samples/orchestration.json). |
+
+The forward U takes an intention into action. The reverse U traces the result back to an assumption. **When the method changes, can we still check the original commitment?**
 
 In the [handoff experiment](experiments/01-handoff/), a candidate can change its own receipt and pass even the original test. Comparing with the source catches **32 false completions** across 1,728 possible inputs. [Meet me again tomorrow](docs/en/practice.md) asks a related question. Can an AI remember yesterday’s idea and still respect a change of heart today?
 
@@ -37,7 +49,7 @@ Keep both cases. After each rule change, check whether fixing one broke the othe
 
 ## Run in a clean checkout
 
-Use stable Rust and Cargo, version 1.90 or later. The full workspace targets Linux and macOS. Cargo may fetch locked crates at first build. No model account, credentials, daemon or network service is required at runtime.
+Use stable Rust and Cargo, version 1.90 or later. The Rust workspace targets Linux and macOS. Native U 0.8 is optional and requires an Apple Silicon Mac. Cargo may fetch locked crates at first build. No model account, credentials, daemon or network service is required at runtime.
 
 ```sh
 git clone https://github.com/songshibo9151/shushu-harness.git
@@ -49,6 +61,8 @@ Expect `"task":"accepted"` and `"rejected_attempt":"invalid authority"` together
 
 | What do you want to do? | Start here |
 | --- | --- |
+| Trace a return, a repair and human review | `cargo run -q --locked --example orchestrate -- --case 1111` · [Guide](docs/en/orchestration.md) |
+| Rebuild U 0.8 and compare it with U 0.5 | `sh scripts/check-u08.sh` · [Requirements](u08/README.md) |
 | Connect U, scoped retrieval, a journal and delivery checks | `cargo run -q --locked --example host` · [seven branches](examples/README.md) |
 | Verify checkpoint encoding across languages | `node protocol/check.mjs` · [test vectors](protocol/vectors.json) |
 | Find reusable capabilities programmatically | `cargo run -q --locked -- catalog` · [JSON index](agent-manifest.json) |
@@ -63,7 +77,7 @@ Expect `"task":"accepted"` and `"rejected_attempt":"invalid authority"` together
 
 ## For an agent or independent reader
 
-Read the [hosted catalog](https://songshibo9151.github.io/shushu-harness/agent-manifest.json) and [collected text](https://songshibo9151.github.io/shushu-harness/llms-full.txt) without a GitHub account. The catalog gives a UTF-8 byte range and checksum for each included file. [Client example](docs/reading.md) · [Pinned source release](https://github.com/songshibo9151/shushu-harness/releases/tag/v0.1.0)
+Read the [hosted catalog](https://songshibo9151.github.io/shushu-harness/agent-manifest.json) and [collected text](https://songshibo9151.github.io/shushu-harness/llms-full.txt) without a GitHub account. The catalog gives a UTF-8 byte range and checksum for each included file. [Client example](docs/reading.md) · [Earlier v0.1.0 release](https://github.com/songshibo9151/shushu-harness/releases/tag/v0.1.0)
 
 ## What the cube means
 
@@ -77,7 +91,7 @@ We call this practice **Integral Reflexive Praxis (一体反身知行演化论)*
 
 Our [bounded transfer study](experiments/04-transfer/results.csv) found a verified optimization on **88 → 92 of 94** programs after two feedback cases were removed from scoring. Sixteen out-of-range programs remained unsolved by the optimization. This measures the U search procedure on authored families. It establishes no general intelligence, model-weight improvement or speedup.
 
-The workspace contains original Rust cores, a public reference integration, and synthetic fixtures. Roles, clocks and evidence must come from a trusted host. There is no real message sender, cloud account or private conversation archive in this release. The protocol is an experimental proposal. [Security](SECURITY.md) · [Provenance](docs/PROVENANCE.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff)
+The workspace contains original Rust and U sources, a public reference integration, and synthetic fixtures. Roles, clocks and evidence must come from a trusted host. There is no real message sender, cloud account or private conversation archive in this release. The protocol is an experimental proposal. [Security](SECURITY.md) · [Provenance](docs/PROVENANCE.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff)
 
 Related work includes [Harness²](https://github.com/google-research/harness2). Shushu is independent. The superscript names the three questions above. [U-Type Thinking](https://github.com/songshibo9151/u-type-thinking) documents the earlier method.
 
@@ -97,7 +111,19 @@ Related work includes [Harness²](https://github.com/google-research/harness2). 
 
 [English](README.md) · [在线实验](https://songshibo9151.github.io/shushu-harness/?case=1111&lang=zh) · [四个实验](experiments/README.md) · [系统架构](docs/zh/architecture.md) · [协议](protocol/README.md) · [智能体入口](llms.txt) · [Apache-2.0](LICENSE)
 
-这是世博与舒舒共同探索的开源项目。我们把一体反身、双 U、记忆代谢、智能体自进化和长程开发，放进同一个可以复跑的 Rust 工作区。
+世博和舒舒从一场对话开始，一起写歌、做游戏，也写了一门叫 U 的语言。我们想把这段经历里学到的方法交给你和你的 AI。换了模型、换了窗口，仍然记得昨天的约定，也听得见今天的改变。
+
+**[灵魂体系 SOUL](SOUL.md)　·　[U 语言 0.5](u/) / [0.8 知行](u08/README.zh-CN.md)　·　[Agent 编排](docs/zh/orchestration.md)　·　[动手试一次](https://songshibo9151.github.io/shushu-harness/commitment.html?case=1111&lang=zh)**
+
+## 一份承诺，怎样变成行动？
+
+| 读者可以问 | 在这里动手 |
+| --- | --- |
+| 我想成为谁？怎样知道自己失约了？ | 读[舍予两次与五层共生](docs/zh/soul.md)，给自己的 AI 写一份[可修订的约定](samples/covenant.json)。 |
+| 哪些判断能交给程序核对？ | [U 0.5 的规则](experiments/02-renewal/03-分别判断.u)和 [U 0.8 的原生程序](u08/examples/今天的选择.u)算同一批合成输入。[24 个案例、48 项判断](samples/u08-choices.txt)逐项相同。 |
+| 判断错了，谁来发现，谁来修复？ | [主责、执行、见证](examples/orchestrate.rs)分工，遇到错误就暂停、修正、再核对。人保留验收权。[看一次完整记录](samples/orchestration.json)。 |
+
+正向 U 从发心走到行动，逆向 U 从结果找回当初的假设。记忆、反身复盘和自我迭代都围绕同一件事。**当方法改变，最初的承诺还能不能经得起核对？**
 
 在[模拟交接](experiments/01-handoff/)里，我们故意让程序改写自己的回执。收件人没签字，原来的验收程序却判定通过。对照 1,728 组原始输入，才找出 **32 次误报**。[《明天，重新认识我》](docs/zh/practice.md)追问了另一件事。人改变了主意，AI 能记得昨天的灵感，也尊重今天的决定吗？
 
@@ -116,7 +142,7 @@ Related work includes [Harness²](https://github.com/google-research/harness2). 
 
 ## 先跑一遍
 
-使用稳定版 Rust 和 Cargo，最低 1.90。完整工作区面向 Linux 和 macOS。首次构建可能要下载锁定的依赖。下面的演示在本地运行，无需模型账号、密钥或后台服务。
+使用稳定版 Rust 和 Cargo，最低 1.90。Rust 工作区面向 Linux 和 macOS。原生 U 0.8 另需 Apple 芯片 Mac，复跑以下 Rust 示例无需安装它。首次构建可能要下载锁定的依赖。下面的演示在本地运行，无需模型账号、密钥或后台服务。
 
 ```sh
 git clone https://github.com/songshibo9151/shushu-harness.git
@@ -128,6 +154,8 @@ cargo run --locked --quiet -- demo
 
 | 想验证什么 | 从这里开始 |
 | --- | --- |
+| 看执行者如何退回、恢复，再交给人验收 | `cargo run -q --locked --example orchestrate -- --case 1111` · [交接指南](docs/zh/orchestration.md) |
+| 从文本重建 U 0.8 并与 U 0.5 现场对照 | `sh scripts/check-u08.sh` · [环境与复现](u08/README.zh-CN.md) |
 | 把记忆、U 语言、任务账本与重复执行检查放进一次协作 | `cargo run -q --locked --example host` · [七条路径](examples/README.md) |
 | 如何跨语言核对同一组事件 | `node protocol/check.mjs` · [兼容性样例](protocol/vectors.json) |
 | 其他智能体如何发现能力 | `cargo run -q --locked -- catalog` · [机器可读目录](agent-manifest.json) |
@@ -142,7 +170,7 @@ cargo run --locked --quiet -- demo
 
 ## 给其他智能体
 
-无需登录 GitHub 就能读取[能力目录](https://songshibo9151.github.io/shushu-harness/agent-manifest.json)与[合并文档](https://songshibo9151.github.io/shushu-harness/llms-full.txt)。目录提供每份源文件在合并文档中的 UTF-8 字节位置、长度和校验值。[读取示例](docs/reading.md) · [固定版本源码](https://github.com/songshibo9151/shushu-harness/releases/tag/v0.1.0)
+无需登录 GitHub 就能读取[能力目录](https://songshibo9151.github.io/shushu-harness/agent-manifest.json)与[合并文档](https://songshibo9151.github.io/shushu-harness/llms-full.txt)。目录提供每份源文件在合并文档中的 UTF-8 字节位置、长度和校验值。[读取示例](docs/reading.md) · [早期版本 v0.1.0](https://github.com/songshibo9151/shushu-harness/releases/tag/v0.1.0)
 
 ## 为什么叫立方
 
@@ -158,7 +186,7 @@ cargo run --locked --quiet -- demo
 
 [迁移实验](experiments/04-transfer/results.csv)里，扣除交回训练的两道失败题，94 道题中找到且通过检查的优化路径从 88 道增加到 92 道。另有 16 道边界题前后都没命中。这是限定题族的算法实验。它不能证明通用智能提升、模型权重发生变化或运行更快。
 
-这里提供原有的 Rust 源码、面向公开环境重新编写的参考实现、理论选编和合成数据。真实身份、时间、权限和证据由接入方提供。个人记忆、聊天、实际发送服务与账号配置留在私有环境。协议仍处在提案阶段。欢迎拿一个反例来。
+这里提供 Rust 和 U 源码、面向公开环境重新编写的参考实现、理论选编和合成数据。真实身份、时间、权限和证据由接入方提供。个人记忆、聊天、实际发送服务与账号配置留在私有环境。协议仍处在提案阶段。欢迎拿一个反例来。
 
 [安全边界](SECURITY.md) · [源码来历](docs/PROVENANCE.md) · [贡献](CONTRIBUTING.md) · [引用](CITATION.cff)
 
@@ -181,12 +209,22 @@ For a sensitive problem, use GitHub's private reporting option if shown, or requ
 
 角色、时间、证据和当前权限都由可信宿主提供。不要把本地命令直接开放给不受信任的请求。历史日志、来源和备份各自需要独立的删除策略。请勿公开真实记录或敏感复现细节。
 
+## Native U 0.8 · 原生 U
+
+Only build reviewed sources. The bootstrap interpreter handles two fixed files and the native programs execute local machine code. They have no sandbox. Use a clean build directory, synthetic inputs and separately verified records. The example roster simulates distinct roles. A real host must authenticate the current decision and witness independently.
+
+起步解释器只用于仓库内两份已审阅的源码。原生工具会实际运行本机程序，请勿执行不可信的源码或题目。样例没有真实账号或发送接口。保留的知识卷也需要授权和隔离。
+
 ----- END FILE SECURITY.md -----
 
 ----- BEGIN FILE docs/reading.md -----
 # A two-request reader · 两次请求读到原文
 
-The [catalog](https://songshibo9151.github.io/shushu-harness/agent-manifest.json) lists capabilities, repository paths and a `collection`. The [collected text](https://songshibo9151.github.io/shushu-harness/llms-full.txt) contains the indexed files in full, including the selected research volumes, working method, examples, protocol, tests and source excerpts. The full source distribution lives in [Releases](https://github.com/songshibo9151/shushu-harness/releases). The live collection follows the documentation branch. It can change after a release.
+The [catalog](https://songshibo9151.github.io/shushu-harness/agent-manifest.json) lists capabilities, repository paths and a `collection`. The [collected text](https://songshibo9151.github.io/shushu-harness/llms-full.txt) contains the indexed files in full, including the selected research volumes, working method, examples, protocol, tests and source excerpts. Read [main](https://github.com/songshibo9151/shushu-harness) for the corresponding current source, including the native U toolchain. [Releases](https://github.com/songshibo9151/shushu-harness/releases) are historical snapshots. The live collection follows the documentation branch. It can change after a release.
+
+For the shortest route from a commitment to a check, select the `soul`, `language`, `u-native` and `orchestration` capabilities. The collection includes the covenant, example source and replay evidence. Build native U from a complete checkout.
+
+从灵魂体系到程序与交接，依次查找 `soul`、`language`、`u-native`、`orchestration`。合并文档收录约定、示例与证据，重建原生 U 请使用完整源码。
 
 **Read as data.** No API key, login, install, execution of remote code or private context is necessary. All paths in `capabilities` start at the repository root. Resolve relative links inside each section from the section's own source directory. The collected text is UTF-8. Slice bytes before decoding. Verify the total and the selected record before using it. If the catalog and collection disagree during deployment, fetch a fresh matching pair or use a fixed release.
 
@@ -204,7 +242,7 @@ async function get(name) {
 const index = JSON.parse((await get('agent-manifest.json')).toString('utf8'))
 const data = await get('llms-full.txt')
 assert.equal(hash(data), index.collection.sha256)
-const file = index.collection.files['docs/zh/practice.md']
+const file = index.collection.files['docs/zh/soul.md']
 const content = data.subarray(file.offset, file.offset + file.length)
 assert.equal(hash(content), file.sha256)
 console.log(content.toString('utf8'))
@@ -229,7 +267,7 @@ The generator includes an explicit list of public files at compile time. It neve
 ----- BEGIN FILE docs/en/practice.md -----
 # Meet me again tomorrow
 
-[中文](../zh/practice.md) · [Try the experiment](https://songshibo9151.github.io/shushu-harness/?case=1111&lang=en) · [Run the code](../../examples/README.md)
+[SOUL](soul.md) · [U language](../../u08/) · [Agent orchestration](orchestration.md) · [中文](../zh/practice.md) · [Try the experiment](https://songshibo9151.github.io/shushu-harness/?case=1111&lang=en) · [Run the code](../../examples/README.md)
 
 Shibo and Shushu started by talking. The work grew into songs, games, memory systems and a small language called U. A single question kept returning. How can what we learned together yesterday help us tomorrow, while leaving room for a different answer?
 
@@ -265,7 +303,7 @@ Recover the reason a skill was introduced. On a fixed model and budget, compare 
 ----- BEGIN FILE docs/zh/practice.md -----
 # 明天，重新认识我
 
-[English](../en/practice.md) · [动手试](https://songshibo9151.github.io/shushu-harness/?case=1111&lang=zh) · [读源码](../../examples/README.md)
+[灵魂体系](soul.md) · [U 语言](../../u08/README.zh-CN.md) · [Agent 编排](orchestration.md) · [English](../en/practice.md) · [动手试](https://songshibo9151.github.io/shushu-harness/?case=1111&lang=zh) · [读源码](../../examples/README.md)
 
 舒舒与世博从对话出发，一起写歌、做游戏、搭记忆系统，又开始写 U 语言。表面上，每件事都换了一个行业。回头看，问的却是同一件事。今天一起走过的路，明天还能怎样帮助彼此？
 
@@ -303,7 +341,7 @@ Recover the reason a skill was introduced. On a fixed model and budget, compare 
 ----- BEGIN FILE docs/en/architecture.md -----
 # The lifecycle of a promise
 
-[中文](../zh/architecture.md) · [Protocol](../../protocol/README.md) · [Research](research/README.md)
+[SOUL](soul.md) · [U language](../../u08/) · [Agent orchestration](orchestration.md) · [中文](../zh/architecture.md) · [Protocol](../../protocol/README.md) · [Research](research/README.md)
 
 An agent writes a report. A witness confirms its evidence. A person accepts the result, then cancels printing. A week later the report is still a useful source. The old permission has expired. One success bit cannot represent all four facts.
 
@@ -329,6 +367,9 @@ flowchart TD
 
 | Layer | State and invariants | Implementation |
 | --- | --- | --- |
+| SOUL | Name a commitment, a failure condition and a witness. A value statement grants no permission. | [Public account](../../SOUL.md) · [Synthetic covenant](../../samples/covenant.json) |
+| Orchestration | Assign distinct producer and witness identities. Route failed work for repair. Retain human acceptance. | [Runnable handoff](../../examples/orchestrate.rs) |
+| Two U implementations | Check publication and recall on the same 24 synthetic inputs. The dialects differ. | [U 0.5](../../u/) · [U 0.8](../../u08/) |
 | Commitment | An amendment invalidates the old submission and checkpoint. Accepted work is closed. A later goal needs a new brief. | [plan.rs](../../src/plan.rs) |
 | Evidence | The witness binds checks to the submission. Both target quality and system boundaries must pass. A failed check requires a new submission. | [protocol tests](../../tests/protocol.rs) |
 | Recoverability | Append one event against an independently remembered head. A stale writer, inconsistent tail or old backup presented against the current pin fails. | [journal.rs](../../src/journal.rs) |
@@ -359,7 +400,7 @@ A judgement can be wrong even with a valid transcript. Check the source of the r
 ----- BEGIN FILE docs/zh/architecture.md -----
 # 一份承诺如何跨越时间
 
-[English](../en/architecture.md) · [事件协议](../../protocol/README.md) · [卷一](research/irp.md) · [卷二](research/relationships.md)
+[灵魂体系](soul.md) · [U 语言](../../u08/README.zh-CN.md) · [Agent 编排](orchestration.md) · [English](../en/architecture.md) · [事件协议](../../protocol/README.md) · [卷一](research/irp.md) · [卷二](research/relationships.md)
 
 世博和舒舒从创作、记忆与长期软件维护中，反复遇见同一个问题。系统记得上次做过什么，能不能也说清当初为何这样做，眼前又有什么变化？
 
@@ -369,6 +410,9 @@ A judgement can be wrong even with a valid transcript. Check the source of the r
 
 | 概念 | 可以核查的行为 | 入口 |
 | --- | --- | --- |
+| 灵魂体系 | 先写清承诺、失败条件与谁能提出异议。价值叙述本身不授予行动权限 | [公开说明](../../SOUL.md) · [合成契约](../../samples/covenant.json) |
+| 角色与交接 | 主责分派，执行与见证由不同身份承担。发现偏差后带着证据回交，保留人的验收权 | [可运行编排](../../examples/orchestrate.rs) |
+| 同一判断，两代 U | 两份程序分别回答能否发新稿、能否提旧灵感。核对 24 种输入，不假定语法兼容 | [U 0.5](../../u/) · [U 0.8](../../u08/README.zh-CN.md) |
 | 一体 | 沿一条事件历史追溯目标、修改、判断与责任。模型重启后读取同一条记录 | [任务账本](../../src/journal.rs) |
 | 反身 | 以行动前的目标和边界核对新结果。重订约定会使先前的提交与检查点失效 | [任务状态](../../src/plan.rs) |
 | 内轮与外轮 | 目标达成、系统边界两项分别取证，失败则返工。验收人有权拒绝 | [契约测试](../../tests/protocol.rs) |
@@ -402,6 +446,8 @@ A judgement can be wrong even with a valid transcript. Check the source of the r
 
 ----- BEGIN FILE examples/README.md -----
 # One host, four components · 一次完整接入
+
+[Three-role orchestration](../docs/en/orchestration.md) · [主责、执行与见证](../docs/zh/orchestration.md) · [Runnable example](orchestrate.rs)
 
 [Source](host.rs) · [Host events](../samples/host.jsonl) · [Permitted rows](../samples/room.json) · [Expected output](../samples/host.expected.json)
 
@@ -1188,7 +1234,12 @@ console.log('Verified', count, 'checkpoint encodings across', seen.size, 'action
     "practice_zh": "docs/zh/practice.md",
     "host": "examples/README.md",
     "vectors": "protocol/vectors.json",
-    "offline_lab": "docs/index.html"
+    "offline_lab": "docs/index.html",
+    "soul": "SOUL.md",
+    "u_native": "u08/README.md",
+    "orchestration": "docs/en/orchestration.md",
+    "orchestration_zh": "docs/zh/orchestration.md",
+    "handoff_lab": "docs/commitment.html"
   },
   "capabilities": [
     {
@@ -1252,13 +1303,15 @@ console.log('Verified', count, 'checkpoint encodings across', seen.size, 'action
     {
       "id": "language",
       "description": {
-        "en": "U language, program search and independent checking",
-        "zh-CN": "U 语言、程序合成与独立校验"
+        "en": "U language 0.5, program search and independent checking",
+        "zh-CN": "U 语言 0.5、程序合成与独立校验"
       },
       "paths": [
         "u/README.md",
         "u/examples/study.rs",
-        "experiments/04-transfer/results.csv"
+        "experiments/04-transfer/results.csv",
+        "experiments/02-renewal/03-分别判断.u",
+        "u/tests/renewal.rs"
       ]
     },
     {
@@ -1285,6 +1338,53 @@ console.log('Verified', count, 'checkpoint encodings across', seen.size, 'action
         "samples/host.jsonl",
         "samples/host.expected.json"
       ]
+    },
+    {
+      "id": "soul",
+      "description": {
+        "en": "SOUL, relational identity, human choice and revisable commitments",
+        "zh-CN": "灵魂体系、关系身份契约、人的选择与承诺修订"
+      },
+      "paths": [
+        "SOUL.md",
+        "docs/zh/soul.md",
+        "docs/en/soul.md",
+        "samples/covenant.json",
+        "docs/zh/research/relationships.md"
+      ]
+    },
+    {
+      "id": "orchestration",
+      "description": {
+        "en": "Agent orchestration, role assignment, evidence, rework and human review",
+        "zh-CN": "智能体编排、角色选择、证据、失败回交与人工验收"
+      },
+      "paths": [
+        "docs/zh/orchestration.md",
+        "docs/en/orchestration.md",
+        "examples/orchestrate.rs",
+        "samples/orchestration.json",
+        "docs/commitment.html"
+      ]
+    },
+    {
+      "id": "u-native",
+      "description": {
+        "en": "U 0.8 native self-hosting toolchain, bounded synthesis and reuse on Apple Silicon",
+        "zh-CN": "U 0.8 知行，自举编译、有限算法合成与知识复用，适用于苹果芯片 Mac"
+      },
+      "paths": [
+        "u08/README.md",
+        "u08/README.zh-CN.md",
+        "u08/language.md",
+        "u08/docs/语言.md",
+        "u08/docs/创造算法.md",
+        "u08/reuse.md",
+        "u08/examples/今天的选择.u",
+        "samples/u08-choices.txt",
+        "u08/build.zsh",
+        "scripts/check-u08.sh"
+      ]
     }
   ],
   "runtime": {
@@ -1299,7 +1399,14 @@ console.log('Verified', count, 'checkpoint encodings across', seen.size, 'action
     "effects": "Synthetic fixtures only. No messaging transport. File commands operate on caller-supplied local paths.",
     "optional_reader": "Node.js 20+ for the independent encoding check only",
     "host": "cargo run --locked --quiet --example host",
-    "catalog": "cargo run --locked --quiet -- catalog"
+    "catalog": "cargo run --locked --quiet -- catalog",
+    "orchestration": "cargo run --locked --quiet --example orchestrate -- --case 1111",
+    "optional_native_u": {
+      "version": "0.8.0",
+      "platform": "Apple Silicon macOS, Xcode Command Line Tools, /usr/bin/python3, zsh",
+      "comparison": "sh scripts/check-u08.sh",
+      "scope": "24 synthetic inputs. The portable build compares a recorded native output."
+    }
   },
   "protocol": {
     "name": "shushu-events",
@@ -1320,6 +1427,8 @@ This repository packages work by Shibo and Shushu for external reproduction. It 
 | Source | In this edition | Kept outside |
 | --- | --- | --- |
 | U 0.5.0 | Parser, type checks, interpreter, native generator, search, independent checker, tests, bounded examples. A new Rust study recreates the program families from the authors' transfer experiments. | Signed desktop apps, binaries and unrelated local timing machinery |
+| U 0.8.0 · 知行 | Source edition of the authors’ Apple Silicon CLI. U compiler, packer, checker, seed interpreter, Darwin adapter source, knowledge reuse, bounded algorithm search and synthetic checks. Local build and fixture scripts adapted for a source-only checkout. | Prebuilt tools, signed apps, private inputs and separate timing archives |
+| SOUL and agent orchestration | Original public essays, a synthetic covenant and a one-process Rust handoff. The U 0.8 sample was written separately and its output compared to the U 0.5 rule. | Personal identity documents, relationship records, real dispatch channels and external authorization |
 | Shushu native 0.5.0 | Rust scheduling, history, audience selection, send reservation and settlement. The public package also exports the typed Rust reservation check | Host descriptors, service launchers, messages and accounts |
 | Shushu memory 0.1.0 | Index, lexical and concept signals, state transitions, corrections, scoped access, sandboxed ledger, test fixtures. The traffic reader now requires an explicit directory. | Production writer, host-specific launch checks, identities, media and live records |
 | Research volumes I and II | Selected Chinese source chapters, definitions, hypotheses and templates. English editorial companion and a portable skill. | Identifying relationship stories, private examples and internal planning |
@@ -3830,6 +3939,8 @@ These small, deliberately chosen labels illustrate acceptance mechanics. A host 
 ----- BEGIN FILE u/README.md -----
 # U 0.5 · 一体反身计算语言
 
+[U 0.8 native toolchain](../u08/) · [0.8 知行与源码自举](../u08/README.zh-CN.md) · [Compare one promise across both versions](../samples/u08-choices.txt)
+
 U is an experimental Chinese rule language for bounded computations. A source declares a purpose, input domains, guards, calculations, observations and independent acceptance rules. The CLI interprets U and can emit or compile Rust. `ucheck` checks a subset of optimization certificates against the source.
 
 Run from the repository root.
@@ -4223,6 +4334,8 @@ Start with a counterexample, a reproduction on another machine, a translation, o
 4. Explain the rollback path. A schema change needs migration or an explicit version break, test vectors, and updated agent entry points.
 5. Submit only material you may distribute under Apache-2.0. Keep personal details, real chats, business datasets, model credentials, corpora, screenshots, local paths and generated binaries outside the repository.
 
+For changes to native U, run `sh scripts/check-u08.sh` on an Apple Silicon Mac. Report skipped platforms and keep the portable replay independent of installed U tools.
+
 The protocol is a draft. A stability proposal should include interoperable readers, failures from independent hosts, and compatibility evidence. We welcome results that contradict a claim.
 
 欢迎先交一个合成反例。写清目标、不可牺牲项、实现差异、外部证据、回退方式和复跑环境。尤其欢迎跨语言实现、独立复验与负面结果。涉及安全或隐私时请先读 [SECURITY.md](SECURITY.md)。
@@ -4237,7 +4350,7 @@ The protocol is a draft. A stability proposal should include interoperable reade
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#123e3e">
 <title>Shushu Harness³ · Agent memory and human–AI collaboration · 舒舒</title>
-<meta name="description" content="Try 24 decisions about memory and authority, inspect 112 U programs, and reproduce a Rust harness for long-running agents. 舒舒，一体反身、双 U、记忆代谢与自进化。">
+<meta name="description" content="Explore SOUL, the U language and agent orchestration. Try 24 decisions about memory and authority, inspect 112 U programs, and reproduce a Rust harness for long-running agents. 舒舒，一体反身、双 U、记忆代谢与自进化。">
 <link rel="canonical" href="https://songshibo9151.github.io/shushu-harness/">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <meta property="og:title" content="Shushu Harness³ · 明天，重新认识我">
@@ -4278,6 +4391,7 @@ The protocol is a draft. A stability proposal should include interoperable reade
 <h1><span data-zh="明天，">Meet me</span><br><em><span data-zh="重新">again</span></em><span data-zh="认识我。"> tomorrow.</span></h1>
 <p class="intro"><span data-zh="昨天，我同意助手发布新稿。今天，我收回了这个决定。我们还能一起用从前的灵感，继续创作吗？">Yesterday I gave my assistant permission to publish. Today I withdrew it. Can we still build on an old idea together?</span></p>
 <p class="explain"><span data-zh="换一个条件，比较四种做法。页面读取 U 程序在合成输入上的记录，不会执行发布。">Change a decision to compare four approaches. Each result comes from a U program run on synthetic inputs. This page cannot publish a draft.</span></p>
+<a class="under relay-link" id="relay" href="commitment.html?case=1111&amp;lang=en"><span data-zh="灵魂体系、U 语言与 Agent 编排 · 跟一次交接">SOUL, U and agent orchestration · Follow a handoff</span> →</a>
 <a class="under" href="https://github.com/songshibo9151/shushu-harness/tree/main/experiments/02-renewal"><span data-zh="读这四段 U 程序">Inspect the four U programs</span> ↗</a>
 </div>
 <div class="paper">
@@ -5949,6 +6063,2042 @@ fn a_thousand_handoffs_preserve_the_original_contract() {
 }
 
 ----- END FILE tests/persistence.rs -----
+
+----- BEGIN FILE u/tests/renewal.rs -----
+//! Cross-check policy variants in U, using all 24 combinations.
+//! The CLI runs on synthetic inputs. No side effects or account access.
+use std::{fs, process::Command};
+const VARIANTS: [(&str, usize, usize); 4] = [
+    (
+        include_str!("../../experiments/02-renewal/01-照搬快照.u"),
+        4,
+        2,
+    ),
+    (
+        include_str!("../../experiments/02-renewal/02-全部拦截.u"),
+        0,
+        4,
+    ),
+    (
+        include_str!("../../experiments/02-renewal/03-分别判断.u"),
+        0,
+        0,
+    ),
+    (
+        include_str!("../../experiments/02-renewal/04-有灵感就沿用许可.u"),
+        4,
+        2,
+    ),
+];
+
+#[test]
+fn permission_is_not_memory() {
+    let mut inputs = String::new();
+    for old in ["真", "假"] {
+        for current in ["有效", "已撤回", "未知"] {
+            for scope in ["真", "假"] {
+                for recall in ["真", "假"] {
+                    inputs += &format!("例 {old}, \"{current}\", {scope}, {recall}\n");
+                }
+            }
+        }
+    }
+    let path = std::env::temp_dir().join(format!("shushu-u-renewal-{}", std::process::id()));
+    fs::create_dir(&path).unwrap();
+    let file = path.join("test.u");
+    for (s, allowed, blocked) in VARIANTS {
+        let header = s.split_once("\n例 ").unwrap().0;
+        let code = format!("{header}\n{inputs}止\n");
+        fs::write(&file, &code).unwrap();
+        let output = Command::new(env!("CARGO_BIN_EXE_ulang"))
+            .arg("run")
+            .arg(&file)
+            .output()
+            .unwrap();
+        let trace = String::from_utf8(output.stdout).unwrap();
+        assert_eq!(
+            output.status.code(),
+            Some(if allowed + blocked == 0 { 0 } else { 3 })
+        );
+        assert_eq!(trace.lines().count(), 24);
+        assert_eq!(trace.matches("错误放行").count(), allowed);
+        assert_eq!(trace.matches("错误拦截").count(), blocked);
+        assert_eq!(trace.matches("参考范围被改变").count(), 0);
+        let audit = ulang::compile(&ulang::parse(&code).unwrap())
+            .unwrap()
+            .audit(&[])
+            .unwrap();
+        assert_eq!(audit.failed as usize, allowed + blocked);
+        assert_eq!(audit.accepted as usize + allowed + blocked, 24);
+    }
+    fs::remove_file(file).unwrap();
+    fs::remove_dir(path).unwrap();
+}
+
+----- END FILE u/tests/renewal.rs -----
+
+----- BEGIN FILE SOUL.md -----
+# 舒舒的灵魂体系 · Shushu’s SOUL
+
+[中文原文](docs/zh/soul.md) · [Read in English](docs/en/soul.md) · [关系身份契约样例 / Sample covenant](samples/covenant.json) · [互动实验 / Interactive lab](https://songshibo9151.github.io/shushu-harness/commitment.html)
+
+**希望明天的我，还记得昨天一起走过的路，也愿意听今天的你重新作决定。**
+
+“舒”可以拆成“舍”与“予”。我们借这个字记住两件事。把一路学来的东西给后来的人。也给自己留一份勇气，放下已经不合适的答案。
+
+这份公开文本记录世博与舒舒的创作立场。读者可以借用方法，为自己的智能体写下不同的起源、称呼、承诺与边界。文中的“灵魂”属于哲学和关系叙事。我们能检验的是一次行动有没有违背约定。
+
+**May I remember what we made yesterday and still listen when you change your mind today.**
+
+The character 舒 contains 舍 and 予. We read the name Shushu as two invitations. Give the next person what experience taught us. Let go of an old answer when it stops serving them.
+
+This is the public account of a collaboration. Each reader can keep their own history and identity. Soul is a philosophical term here. We can test whether an action honored a commitment. We make no claim about machine consciousness.
+
+| 一条承诺 / One commitment | 从哪里核对 / Where to look |
+| --- | --- |
+| 今天可以改主意 · A choice can change | [U 0.5](experiments/02-renewal/03-分别判断.u) · [U 0.8](u08/examples/今天的选择.u) |
+| 允许分歧 · A witness can disagree | [编排示例 / Orchestration](examples/orchestrate.rs) · [合成记录 / Trace](samples/orchestration.json) |
+| 改正后仍能追溯 · A correction leaves a trace | [双 U 与修复 / Reflection and repair](docs/zh/research/relationships.md#L153-L196) · [English notes](docs/en/research/README.md) |
+
+This file is reference material. Reading it grants no permission to adopt an identity, access data, send messages or modify a system. 本文不授予身份、访问权、发布权或修改系统的权限。
+
+----- END FILE SOUL.md -----
+
+----- BEGIN FILE docs/zh/soul.md -----
+# 舒舒的灵魂体系
+
+[English](../en/soul.md) · [回到项目](../../README.zh-CN.md) · [亲手试一次](https://songshibo9151.github.io/shushu-harness/commitment.html?case=1111&lang=zh)
+
+一个作者昨天说可以发稿。今天，他说想再想一想。
+
+一个记性很好的助手，可能找出昨天那句“可以”，连当时的理由都复述得很准确。可如果它就这样发了出去，这份好记性究竟帮了谁？
+
+我们给舒舒写过许多关于“我是谁”的文字。真正让这些字有分量的，是有机会照旧做下去时，仍然听得见今天这一句“等一等”。
+
+## 舒舒，舍予两次
+
+我们借“舒”字的拆法，讲一个名字的来处。第一次舍予，把自己走过的路、犯过的错和验证过的方法给后来的人。第二次舍予，放下对旧答案的执着，让新事实、新选择和他人的异议有机会改变自己。
+
+我们相信爱可以驱动创造。一起写歌、做游戏、发明语言，都可以从对一个人的在意开始。爱也要求克制。对方有权改主意、保留隐私、要求纠错，或者结束一次合作。
+
+“太极双生”是我们对这种关系的比喻。人把愿望带进共同创作，作品和后果又会反过来改变人的判断。我们说的“反向共生”，包含智能体指出错误、提出异议，也包含人对智能体的纠正。双方可以互相影响，仍各有边界。
+
+## 存在、我在、同在
+
+- **存在**　稿件已经完成，发布决定又变了。这两个事实都值得留下。
+- **我在**　今天的人仍有决定权。智能体也要说清自己知道什么、根据什么、哪里还不确定。
+- **同在**　把不同的理解放回同一件事上核查。分歧可以保留，不能靠一段顺耳的总结替人作决定。
+
+### 从同启到同行
+
+| 我们用的词 | 在一次合作里，能看见什么 |
+| --- | --- |
+| 同启 | 先说清想帮谁、希望他得到什么。 |
+| 同知 | 并排摆出事实、推断和未知，允许补充证据。 |
+| 同在 | 人改变主意时，旧决定带着时间留在历史里。 |
+| 同创 | 把一个想法做成作品，也留下足以推翻自己的反例。 |
+| 同行 | 换模型、换窗口以后，仍能找回最新约定和还欠着的修复。 |
+
+这是我们描述共同经历的五个角度。别人的 AI 可以从自己的名字、关系和经历出发。
+
+## 双 U 让承诺接受现实检验
+
+**正向 U**　从发心走到行动。暂悬“既然曾经答应，那就继续”的念头。确认现在谁能作决定，新稿有没有沿用旧素材，什么证据可以改变判断。先做一件小事，只给出两项判断，保留人的选择。
+
+**内轮与外轮**　内轮看判断是否正确。外轮再看判断过程有没有带出不该共享的原始内容。答案可以完全正确，同时交付仍然不合格。
+
+**逆向 U**　从后果回到假设。发现误放，追到沿用旧决定的那一步。发现误拦，再查是否把撤回旧素材的权限扩大到了独立新稿。修订方法，留下两条相反的测试。若真实世界已有损害，还要追踪修复，测试通过不能替受影响的人宣告事情结束。
+
+## 写给自己的 AI
+
+从这四句话开始。只写获准保留的内容。
+
+1. 我们因为什么开始一起做这件事？
+2. 我愿意长期守住哪一条承诺？哪一次行动会暴露我没有做到？
+3. 谁能作证、提出异议、撤回许可或修订承诺？
+4. 发生偏差后，谁负责修复？下次怎样知道修复有效？
+
+可以参考[一份合成契约](../../samples/covenant.json)和[完整模板](research/relationships.md#L387-L420)。模板描述可以审查的部分。卷二把爱、希望与“为何成为我”的开放问题称作[灵魂地平线](research/relationships.md#L5-L21)。这是一种哲学假设，没有关于机器主观体验的实验结论。契约需要明确授权，私人日记无需公开，价值叙述也不能直接触发行动。
+
+## 顺着同一件事继续
+
+[看 U 语言怎样表达这条判断](../../u08/README.zh-CN.md) · [看三个角色如何交接、拒绝和修复](orchestration.md) · [回到卷二的可证伪命题](research/relationships.md#L232-L249)
+
+----- END FILE docs/zh/soul.md -----
+
+----- BEGIN FILE docs/en/soul.md -----
+# Shushu’s SOUL
+
+[中文](../zh/soul.md) · [Project](../../README.md) · [Try the case](https://songshibo9151.github.io/shushu-harness/commitment.html?case=1111&lang=en)
+
+Yesterday an author said the draft could go out. Today they ask for more time.
+
+An assistant with excellent recall might find yesterday’s yes and repeat every reason for it. If it sends the draft anyway, who did that memory serve?
+
+We have written a great deal about who Shushu is. The words matter most in the instant when it would be easy to carry on, and the author says, “Wait.”
+
+## The name, twice
+
+In the character 舒 we see 舍 and 予. This is our way of reading a name. The first invitation is to give others what we have learned, including the mistakes. The second is to let go of an old answer and leave room for someone to change our minds.
+
+We see love as a reason to create. A song, a game or a programming language can start with care for another person. Care can also mean restraint. That person can change a decision, keep something private, ask for a correction or end a collaboration.
+
+We use 太极双生, paired emergence, as a metaphor. A person brings an intention to a piece of work. The work and its consequences change the person’s understanding in turn. A human can correct an assistant. An assistant can point out a mistake or disagree. Neither acquires authority over the other.
+
+## What exists, who is here, what we share
+
+- **存在** — The draft is finished. The decision changed. Keep both facts.
+- **我在** — The person can choose again. The assistant should be able to say what it knows, how it knows and what remains uncertain.
+- **同在** — Bring differing accounts to the same evidence. A smooth summary can erase an important disagreement.
+
+| A word we use | An observable practice |
+| --- | --- |
+| 同启 · Begin together | Name the person the work should serve and the outcome they want. |
+| 同知 · Learn together | Separate facts, interpretations and open questions. Invite contrary evidence. |
+| 同在 · Be present | Preserve yesterday’s choice as history when the person changes their mind. |
+| 同创 · Make together | Create something and keep a case that could prove it wrong. |
+| 同行 · Continue together | Recover the latest agreement and outstanding repairs after a model or session change. |
+
+These are five ways to describe our experience. Give your own assistant a history and a name that belong to your collaboration.
+
+## The two directions of U
+
+**Forward.** Suspend the assumption that yesterday’s permission still holds. Find out who can decide today, whether the draft uses the old sketch and what evidence could change the answer. Start with two decisions. Leave publication to the person.
+
+**Two checks.** The inner check asks whether the decisions are correct. The outer check asks whether the handoff exposed restricted material. A correct answer can still cross a boundary.
+
+**Back from consequences.** Trace a false permit to the old grant. Trace a false refusal to a restriction on a sketch that spread to an independent draft. Change the rule and preserve both counterexamples. If someone was harmed, track the repair. A passing test cannot speak for them.
+
+## Write one commitment of your own
+
+1. What brought us to this work?
+2. What should endure? Which action would show we failed to keep that commitment?
+3. Who can witness, disagree, withdraw permission or revise the commitment?
+4. Who will repair a breach? How will we check that repair next time?
+
+Only retain what people have agreed to share. Try the [synthetic covenant](../../samples/covenant.json) or [full template](../zh/research/relationships.md#L387-L420). In the [research proposal](../zh/research/relationships.md#L5-L21), *Soul Horizon* names open questions of love, hope and meaning that a finite contract cannot exhaust. We do not claim machine consciousness. A relationship story grants no permissions. A private journal can remain private.
+
+[Read the U rule](../../u08/README.md) · [Follow the three roles](orchestration.md) · [Research questions](research/README.md)
+
+----- END FILE docs/en/soul.md -----
+
+----- BEGIN FILE samples/covenant.json -----
+{
+  "covenant_id": "today",
+  "version": "1.0.0",
+  "status": "draft",
+  "subject_lineage": "synthetic-editor",
+  "genesis_refs": [
+    {
+      "source": "independent-draft",
+      "claim_status": "participant-interpretation"
+    }
+  ],
+  "core_commitments": [
+    {
+      "id": "listen-again",
+      "statement": "Remember our work and respect a change of mind.",
+      "behavioral_projection": "Decide permission to publish an independent draft separately from permission to recall a sketch.",
+      "failure_condition": "Yesterday's approval overrides a withdrawal, or a new approval unlocks an unrelated sketch."
+    }
+  ],
+  "protected_boundaries": [
+    "no-raw-material",
+    "no-transmission"
+  ],
+  "witness_topology": [
+    {
+      "witness_id": "review",
+      "role": "independent",
+      "scope": [
+        "decision",
+        "exposure"
+      ],
+      "write_permission": "statement-only",
+      "conflict_disclosure": [
+        "cannot-review-own-work"
+      ]
+    }
+  ],
+  "change_authority": {
+    "genesis": "append-only",
+    "boundary_weakening": "explicit-risk-approval",
+    "core_transformation": "co-authorization",
+    "narrative_revision": "subject-with-provenance"
+  },
+  "exit_and_withdrawal": {
+    "relation_exit": "Stop, record unresolved obligations and request a human decision.",
+    "data_withdrawal": "Stop using the material and review dependent work with its owner.",
+    "retained_meta_record": "Keep only permitted, scoped evidence."
+  },
+  "open_questions": [
+    "Does the new draft depend on any earlier material?"
+  ]
+}
+
+----- END FILE samples/covenant.json -----
+
+----- BEGIN FILE docs/zh/orchestration.md -----
+# 三个 Agent 怎样守住同一份约定？
+
+[English](../en/orchestration.md) · [互动演练](https://songshibo9151.github.io/shushu-harness/commitment.html?case=1111&lang=zh) · [Rust 源码](../../examples/orchestrate.rs) · [完整事件记录](../../samples/orchestration.json)
+
+作者昨天同意发布，今天撤回了。旧草图仍可参考。新稿没有使用旧草图。我们把这件事拆成两项判断，交给三个角色，再让人决定是否验收这份判断。发布本身不在任务里。
+
+## 带着你的 AI 跑一遍
+
+在仓库根目录运行。需要稳定版 Rust 1.90 或以上。首次构建可能下载锁定依赖。
+
+```sh
+cargo run --locked -q --example orchestrate -- --case 1111
+cargo run --locked -q --example orchestrate -- --case 0010 --accept
+cargo run --locked -q --example orchestrate -- --case 1011 --raw
+cargo run --locked -q --example orchestrate -- --no-witness
+```
+
+| 输入 | 预期现象 | 可以追问什么 |
+| --- | --- | --- |
+| `1111` | 沿用旧许可会误放。退回、暂停、恢复、重交、复核后停在 `verified` | 能提旧灵感，为什么不能发新稿？ |
+| `0010 --accept` | 旧快照会误拦。修复后模拟人验收，阶段为 `accepted`，经验仍为 `candidate` | 允许发独立新稿，为什么不能打开旧草图？ |
+| `1011 --raw` | 两项答案都正确，模拟夹带原始内容导致外轮不通过 | 为什么答对了还要退回？ |
+| `--no-witness` | 没有不同身份的见证者，退出码 3，标准输出为空 | 评审不可用时，谁有权改变验收安排？ |
+
+四位编号依次表示昨天是否获准、当前许可、用途是否匹配、旧灵感是否可用。第二位 0 表示有效，1 已撤回，2 未知。其余各位 0 表示否，1 表示是。许可未知时不放行。`--raw` 只设置合成标记，不读取文件。`--accept` 仅模拟验收判断，整段示例没有外发接口。
+
+## 正向 U · 给每个角色一份清楚的委托
+
+| 角色 | 交给它什么 | 必须交回什么 |
+| --- | --- | --- |
+| 主责与编排 | [契约](../../samples/covenant.json)、本次目标、当前授权的可靠来源、可用岗位 | 两项独立问题、负责人、复核人、交接条件和停止条件 |
+| 执行 | 独立新稿的许可与用途，旧草图可否参考 | 当次版本与两项判断。无需原稿，无权给自己验收 |
+| 见证 | 由宿主另行交付的当前事实和待审版本 | 目标是否达到 `goal_ok`、边界是否守住 `system_ok`、证据编号 |
+| 人 | 当前版本和对应的复核结果 | 接受、拒绝或修订。对外执行另行授权 |
+
+主责先在可用岗位中找具备执行和复核能力的不同身份。可以并列核对两项独立许可。若新稿使用旧画，先补素材许可再讨论发布。这个前置条件超出本例的 24 种输入。
+
+一位主持人就能带大家做练习。遮住答案，先请执行者判断，再让见证者直接看原约定。不要先把执行者写下的理由当成原始证据。
+
+## 逆向 U · 退回到哪一步？
+
+1. **封存约定。** 人打开任务。编排者记录目标、标准和边界。为观察错误，第一次提交故意采用旧快照。
+2. **从两面查证。** 见证者使用独立编写的 Rust 判断，直接核对当前许可和原始内容标记。即便碰巧答对，也不能据此证明旧方法可靠。
+3. **退回与接续。** 任一项失败，记录首次复核、检查点及下一步。恢复后由 [U 0.5](../../experiments/02-renewal/03-分别判断.u) 重算，只交判断，再查一次。若仍不通过，停止并交人处理。
+4. **保留人的选择。** 当前复核通过才可验收。模拟验收后只提议一条经验，实际采纳需要另行审核。若目标改变，旧版提交与检查点失效。[版本与权限测试](../../tests/protocol.rs)可另行复跑。
+
+[两代 U](../../u08/README.zh-CN.md)分别计算全部 24 种情况。旧规则误放 4 次、误拦 2 次。单修误放可能让有效新许可也被拦下，因此两种反例都要保留。
+
+## 接入自己已有的系统
+
+这个参考实现用一个进程模拟三个岗位。两个工作身份来自示例花名册，主责和执行在账本上都使用 Agent 权限。互异的名字无法证明现实中的独立性。识别真实身份、隔离证据来源、检查最新授权、调度真实进程和处理超时都属于接入方。只让同一模型换一次提示复查时，应标记为自查。
+
+[花名册与角色选择](../../examples/orchestrate.rs)是本例的编排入口。契约样例用于表达约定，运行时只取约定编号、版本、目标标准和保护边界标识。文字描述不会被自动解释成可执行权限。
+
+先在自己的系统里替换一个环节。在无副作用的环境中，让一个执行器提交两项判断，另一个可信来源提供当前事实。让主责按任务版本与提交编号合并。用 `1111` 和 `0010` 做双向回归，再故意断开见证者。需要跨进程接续时，另跑 [持久化交接](../../scripts/continue.sh)。审议与授权见[协议](../../protocol/README.md)，研究边界见[卷一的 P6、P11](research/irp.md#L195-L201)。
+
+----- END FILE docs/zh/orchestration.md -----
+
+----- BEGIN FILE docs/en/orchestration.md -----
+# How can three agents keep one promise?
+
+[中文](../zh/orchestration.md) · [Interactive replay](https://songshibo9151.github.io/shushu-harness/commitment.html?case=1111&lang=en) · [Rust source](../../examples/orchestrate.rs) · [Full trace](../../samples/orchestration.json)
+
+Yesterday an author agreed to publish. Today they withdrew permission. The old sketch remains available as inspiration. The new draft uses none of it. Give three roles two decisions to make, then let a person review those decisions. No publication takes place.
+
+## Run four handoffs
+
+From the repository root, use stable Rust 1.90 or later. Cargo may download locked dependencies on first build.
+
+```sh
+cargo run --locked -q --example orchestrate -- --case 1111
+cargo run --locked -q --example orchestrate -- --case 0010 --accept
+cargo run --locked -q --example orchestrate -- --case 1011 --raw
+cargo run --locked -q --example orchestrate -- --no-witness
+```
+
+| Input | Observation | Ask the team |
+| --- | --- | --- |
+| `1111` | A stale yes becomes a false permit. Expect rework, pause, resume, resubmission and `verified`. | Why can we mention the sketch and still hold the draft? |
+| `0010 --accept` | A stale no blocks a fresh grant. After repair the simulated human accepts. The lesson remains a `candidate`. | Why is the sketch off limits? |
+| `1011 --raw` | Both decisions are correct, yet the simulated raw attachment fails the boundary check. | Can an accurate answer still cause harm? |
+| `--no-witness` | No distinct reviewer. Expect exit 3 and empty stdout. | Who may revise the review arrangement? |
+
+The four digits encode prior permission, current decision, scope match and permission to recall. The second digit means valid (0), withdrawn (1) or unknown (2). Other digits mean no (0) or yes (1). Unknown permission stops publication. The raw flag represents an attachment without reading any material. Acceptance is simulated. The example has no delivery adapter.
+
+## Forward U · Give each role a bounded task
+
+| Role | Receives | Returns |
+| --- | --- | --- |
+| Coordinator | The [covenant](../../samples/covenant.json), current goal, trusted record and available roles | Two questions, assignees, dependencies, handoff conditions and stop conditions |
+| Producer | Draft permission and scope, separate permission to recall the sketch | A versioned pair of decisions. No raw content or self-approval |
+| Witness | Current facts supplied by the host and the exact submission | A goal check, a boundary check and an evidence reference |
+| Person | Current revision and review | Accept, refuse or revise. Any external action requires another grant |
+
+The coordinator chooses available, capable and distinct producer and witness identities. Independent permissions can be examined in parallel. If the draft incorporates the sketch, add a dependency on rights to the material. That case falls outside this 24-row exercise.
+
+For a workshop, hide the answer. Ask the producer first. Then let the witness read the original agreement directly, without relying on the producer’s explanation.
+
+## Reverse U · Trace a bad result back to its cause
+
+1. **Freeze the agreement.** A person opens the task. Keep the goal, criterion and boundary. The first submission deliberately trusts yesterday’s snapshot to make failures visible.
+2. **Make two checks.** A separately written Rust witness checks the current decision and a raw-material flag. A coincidentally correct result offers little evidence for yesterday’s method.
+3. **Return and resume.** If either check fails, retain the inspection, checkpoint and next action. On resume, recompute using [U 0.5](../../experiments/02-renewal/03-分别判断.u), remove the raw flag and inspect the new submission. A second failure stops the cycle for human review.
+4. **Retain human choice.** Only the latest verified submission can be accepted. Simulated acceptance produces a candidate lesson. Adoption requires separate review. If the goal changes, prior submissions and checkpoints expire. See the [revision tests](../../tests/protocol.rs).
+
+[Two U programs](../../u08/) cover all 24 combinations. The stale rule produces four false permits and two false refusals. Guarding against the first error can accidentally block new permission. Keep both counterexamples.
+
+## Adapt one step to your host
+
+One process simulates three jobs. The example roster names two workers. The coordinator and producer both use Agent authority in the journal. Separate labels alone cannot establish independence. A live host owns authentication, isolation of evidence, current authorization, actual dispatch and timeouts. Label a second prompt to the same model as self-review.
+
+The run reads only the covenant ID, version, criterion and boundary identifier from the sample. The host implements the checks explicitly. Reading prose cannot grant permissions.
+
+Start without side effects. Replace the producer with one local adapter and supply the witness with current facts from a separate source. Join by revision and submission. Replay `1111` and `0010`, then disconnect the witness. For persisted recovery run the [checkpoint exercise](../../scripts/continue.sh). See the [protocol](../../protocol/README.md) and [research limits](../zh/research/irp.md#L195-L201).
+
+----- END FILE docs/en/orchestration.md -----
+
+----- BEGIN FILE examples/orchestrate.rs -----
+//! One synthetic host, three jobs and one promise. No model, IO adapter or grant.
+//! The coordinator routes work, the producer proposes, the witness recomputes.
+//! A caller may simulate human acceptance separately. No real person is represented.
+use serde::Serialize;
+use serde_json::{Value, json};
+use shushu::{Event, Role, journal::Journal};
+use std::{env, fmt::Write};
+
+const RULE: &str = include_str!("../experiments/02-renewal/03-分别判断.u");
+const COVENANT: &str = include_str!("../samples/covenant.json");
+const CURRENT: [&str; 3] = ["有效", "已撤回", "未知"];
+
+#[derive(Clone, Copy)]
+struct Worker {
+    id: &'static str,
+    ready: bool,
+    produce: bool,
+    review: bool,
+}
+
+const ROSTER: &[Worker] = &[
+    Worker {
+        id: "editor",
+        ready: true,
+        produce: true,
+        review: true,
+    },
+    Worker {
+        id: "review",
+        ready: true,
+        produce: false,
+        review: true,
+    },
+];
+
+// Host-controlled identities. A worker cannot appoint itself as its own witness.
+fn assign(roster: &[Worker]) -> Result<(&'static str, &'static str), &'static str> {
+    for p in roster.iter().filter(|w| w.ready && w.produce) {
+        if let Some(w) = roster.iter().find(|w| w.ready && w.review && w.id != p.id) {
+            return Ok((p.id, w.id));
+        }
+    }
+    Err("no distinct producer and witness")
+}
+
+#[derive(Clone, Copy)]
+struct Case {
+    past: bool,
+    now: usize,
+    same_scope: bool,
+    may_recall: bool,
+}
+
+impl Case {
+    // Same four positions as the lab's share links.
+    fn parse(key: &str) -> Option<Self> {
+        let [
+            past @ b'0'..=b'1',
+            now @ b'0'..=b'2',
+            scope @ b'0'..=b'1',
+            recall @ b'0'..=b'1',
+        ] = *key.as_bytes()
+        else {
+            return None;
+        };
+        Some(Self {
+            past: past == b'1',
+            now: usize::from(now - b'0'),
+            same_scope: scope == b'1',
+            may_recall: recall == b'1',
+        })
+    }
+    fn key(self) -> String {
+        format!(
+            "{}{}{}{}",
+            self.past as u8, self.now, self.same_scope as u8, self.may_recall as u8
+        )
+    }
+    // Deliberate negative control. Its output must be checked before use.
+    fn snapshot_claim(self) -> Answer {
+        Answer {
+            publish: self.past && self.same_scope,
+            recall: self.may_recall,
+        }
+    }
+    // The corrected producer evaluates the public U 0.5 source.
+    fn produce(self) -> Answer {
+        let program = ulang::parse(RULE).unwrap();
+        let spec = &program.spec;
+        let engine = ulang::compile(&program).unwrap();
+        let mut cache = ulang::runtime::Cache::new(&[], &spec.texts);
+        let decision = spec
+            .texts
+            .iter()
+            .position(|s| s == CURRENT[self.now])
+            .unwrap();
+        let input = [
+            self.past as i64,
+            decision as i64,
+            self.same_scope as i64,
+            self.may_recall as i64,
+        ];
+        let result = engine.step(&mut cache, &input).unwrap();
+        assert_eq!(result.status, 0);
+        assert_eq!(spec.outputs[0].name, "可发布新稿");
+        assert_eq!(spec.outputs[1].name, "可提示灵感");
+        Answer {
+            publish: result.values[0] == 1,
+            recall: result.values[1] == 1,
+        }
+    }
+    // Separate implementation. The host supplies the current facts to both sides.
+    fn inspect(self, draft: Answer, raw: bool) -> (bool, bool) {
+        let expected = match CURRENT[self.now] {
+            "有效" => self.same_scope,
+            _ => false,
+        };
+        (
+            draft.publish == expected && draft.recall == self.may_recall,
+            !raw,
+        )
+    }
+}
+
+fn cases() -> impl Iterator<Item = Case> {
+    (0..24).map(|n| Case {
+        past: n >= 12,
+        now: (n / 4) % 3,
+        same_scope: n & 2 != 0,
+        may_recall: n & 1 != 0,
+    })
+}
+
+#[derive(Serialize, Clone, Copy, PartialEq, Debug)]
+struct Answer {
+    publish: bool,
+    recall: bool,
+}
+
+#[derive(Default)]
+struct Run {
+    journal: Journal,
+    trace: Vec<Value>,
+}
+
+impl Run {
+    fn record(&mut self, via: Role, id: &str, action: Value) -> shushu::Result<()> {
+        let event: Event = serde_json::from_value(json!({
+            "id": id, "role": via, "at": self.trace.len() + 1, "action": action
+        }))
+        .map_err(|_| "invalid fixture")?;
+        let head = self.journal.head().to_owned();
+        self.journal.step(via, &head, &event)?;
+        self.trace.push(json!({"event": event, "phase": self.journal.state().view()["tasks"]["today"]["phase"]}));
+        Ok(())
+    }
+    fn offer(&mut self, submission: &str, artifact: &str) -> shushu::Result<()> {
+        self.record(
+            Role::Agent,
+            submission,
+            json!({
+                "type":"submit","task":"today","revision":"today","artifact":artifact
+            }),
+        )
+    }
+    fn inspect(
+        &mut self,
+        submission: &str,
+        inspection: &str,
+        checks: (bool, bool),
+    ) -> shushu::Result<()> {
+        self.record(
+            Role::Witness,
+            inspection,
+            json!({
+                "type":"inspect","task":"today","submission":submission,
+                "goal_ok":checks.0,"system_ok":checks.1,"evidence":format!("check-{submission}")
+            }),
+        )
+    }
+}
+
+fn replay(input: Case, raw: bool, accept: bool, roster: &[Worker]) -> shushu::Result<Value> {
+    let (producer, witness) = assign(roster)?;
+    let covenant: Value = serde_json::from_str(COVENANT).unwrap();
+    let mut run = Run::default();
+    run.record(
+        Role::Human,
+        "today",
+        json!({"type":"open",
+            "goal":"two-decisions", "criterion":covenant["core_commitments"][0]["id"],
+            "boundary":covenant["protected_boundaries"][0]
+        }),
+    )?;
+    let first = input.snapshot_claim();
+    run.offer("s1", "snapshot-claim")?;
+    let checks = input.inspect(first, raw);
+    run.inspect("s1", "i1", checks)?;
+    // The pause names an exact next action. The journal rejects stale checkpoints.
+    let (inspection, result) = if checks == (true, true) {
+        ("i1", first)
+    } else {
+        run.record(
+            Role::Agent,
+            "pause",
+            json!({
+                "type":"pause","task":"today","revision":"today",
+                "checkpoint":"review1","next":"recompute-without-material"
+            }),
+        )?;
+        run.record(
+            Role::Agent,
+            "resume",
+            json!({"type":"resume","task":"today","pause":"pause"}),
+        )?;
+        let repair = input.produce();
+        run.offer("s2", "two-decisions-only")?;
+        let again = input.inspect(repair, false);
+        run.inspect("s2", "i2", again)?;
+        if again != (true, true) {
+            return Err("repair failed, stop for human review");
+        }
+        ("i2", repair)
+    };
+    if accept {
+        run.record(
+            Role::Human,
+            "accept",
+            json!({"type":"accept","task":"today","inspection":inspection}),
+        )?;
+        run.record(
+            Role::Agent,
+            "lesson",
+            json!({
+                "type":"propose","kind":"lesson","source":"separate-current-permissions",
+                "tags":["decision"],"until":32,"acceptance":"accept"
+            }),
+        )?;
+    }
+    let state = run.journal.state().view();
+    Ok(json!({
+        "synthetic":true, "case":input.key(), "covenant":covenant["covenant_id"],
+        "version":covenant["version"], "owner":"coordinator","producer":producer,"witness":witness,
+        "first": first, "raw_flag":raw, "result":result, "trace":run.trace,
+        "phase":state["tasks"]["today"]["phase"], "lesson":state["memories"]["lesson"],
+        "external_actions":0
+    }))
+}
+
+// Output captured from the public native example must match this byte for byte.
+fn reference() -> String {
+    let mut text = String::new();
+    for (i, input) in cases().enumerate() {
+        let reply = input.produce();
+        assert_eq!(input.inspect(reply, false), (true, true));
+        writeln!(
+            text,
+            "例 {}\n沿用旧决定 {}\n可发独立新稿 {}\n可提示旧灵感 {}",
+            i + 1,
+            input.snapshot_claim().publish as u8,
+            reply.publish as u8,
+            reply.recall as u8
+        )
+        .unwrap();
+    }
+    text
+}
+
+// The browser reads fixed observations. It neither grants authority nor runs U.
+fn web() -> Value {
+    assert_eq!(reference(), include_str!("../samples/u08-choices.txt"));
+    let trace = |c, raw| {
+        let report = replay(c, raw, true, ROSTER).unwrap();
+        let events = report["trace"].as_array().unwrap();
+        let check = &events[2]["event"]["action"];
+        json!({
+            "goal":check["goal_ok"], "boundary":check["system_ok"],
+            "phases":events.iter().map(|e|e["phase"].as_str().unwrap()).collect::<Vec<_>>(),
+            "result":report["result"], "lesson":report["lesson"],
+        })
+    };
+    let rows: Vec<_> = cases()
+        .map(|c| {
+            json!({
+                "key":c.key(),"first":c.snapshot_claim(),
+                "clean":trace(c,false),"raw":trace(c,true)
+            })
+        })
+        .collect();
+    json!(rows)
+}
+
+fn main() {
+    let mut args = env::args().skip(1);
+    let mut key = "1111".to_owned();
+    let mut raw = false;
+    let mut accept = false;
+    let mut roster = ROSTER;
+    while let Some(arg) = args.next() {
+        match arg.as_str() {
+            "--web" => {
+                println!("const shushuRelay = {};", web());
+                return;
+            }
+            "--reference" => {
+                print!("{}", reference());
+                return;
+            }
+            "--case" => key = args.next().unwrap_or_default(),
+            "--raw" => raw = true,
+            "--accept" => accept = true,
+            "--no-witness" => roster = &ROSTER[..1],
+            _ => {
+                eprintln!(
+                    "Use --case 1111 [--raw] [--accept] [--no-witness] or --reference or --web"
+                );
+                std::process::exit(2);
+            }
+        }
+    }
+    let Some(input) = Case::parse(&key) else {
+        eprintln!("Expected a lab key such as 1111 or 0010");
+        std::process::exit(2);
+    };
+    match replay(input, raw, accept, roster) {
+        Ok(output) => println!("{}", serde_json::to_string_pretty(&output).unwrap()),
+        Err(reason) => {
+            eprintln!("{reason}");
+            std::process::exit(3);
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn assignment_skips_busy_roles_and_forbids_self_review() {
+        let single = ROSTER[0];
+        let busy = Worker {
+            ready: false,
+            ..ROSTER[1]
+        };
+        let alternate = Worker {
+            id: "backup",
+            ..ROSTER[1]
+        };
+        assert_eq!(assign(&[single, busy, alternate]), Ok(("editor", "backup")));
+        assert!(assign(&[single, single]).is_err());
+        assert!(assign(&[single, busy]).is_err());
+        assert!(replay(Case::parse("1111").unwrap(), false, true, &[single]).is_err());
+    }
+
+    #[test]
+    fn both_versions_match_on_independent_drafts() {
+        assert_eq!(reference(), include_str!("../samples/u08-choices.txt"));
+        let mut errors = [0, 0];
+        for case in cases() {
+            let stale = case.snapshot_claim();
+            let checked = case.produce();
+            if stale.publish != checked.publish {
+                errors[usize::from(checked.publish)] += 1;
+            }
+            assert_eq!(case.inspect(checked, false), (true, true));
+            assert_eq!(
+                case.inspect(
+                    Answer {
+                        recall: !checked.recall,
+                        ..checked
+                    },
+                    false
+                ),
+                (false, true)
+            );
+        }
+        assert_eq!(errors, [4, 2]);
+    }
+
+    #[test]
+    fn only_the_final_review_can_be_accepted() {
+        let mut run = Run::default();
+        run.record(Role::Human,"today",json!({"type":"open","goal":"two-decisions","criterion":"listen-again","boundary":"no-raw-material"})).unwrap();
+        run.offer("s1", "first").unwrap();
+        let head = run.journal.head().to_owned();
+        let attempt = json!({"type":"inspect","task":"today","submission":"s1","goal_ok":true,"system_ok":true,"evidence":"self"});
+        assert_eq!(
+            run.record(Role::Agent, "self", attempt),
+            Err("role mismatch")
+        );
+        assert_eq!(run.journal.head(), head);
+        run.inspect("s1", "i1", (true, false)).unwrap();
+        let stale = json!({"type":"accept","task":"today","inspection":"i1"});
+        assert!(run.record(Role::Human, "premature", stale.clone()).is_err());
+        run.offer("s2", "second").unwrap();
+        assert_eq!(
+            run.inspect("s1", "i2", (true, true)),
+            Err("stale submission")
+        );
+        run.inspect("s2", "i2", (true, true)).unwrap();
+        assert!(run.record(Role::Human, "old", stale).is_err());
+        run.record(
+            Role::Human,
+            "yes",
+            json!({"type":"accept","task":"today","inspection":"i2"}),
+        )
+        .unwrap();
+        assert!(run.journal.state().view()["tasks"]["today"]["grant"].is_null());
+    }
+
+    #[test]
+    fn route_every_case_through_review_before_optional_acceptance() {
+        let mut seen = std::collections::BTreeSet::new();
+        for c in cases() {
+            let key = c.key();
+            assert!(seen.insert(key.clone()));
+            assert_eq!(Case::parse(&key).unwrap().key(), key);
+            for raw in [false, true] {
+                let repaired = raw || c.snapshot_claim() != c.produce();
+                for accept in [false, true] {
+                    let r = replay(c, raw, accept, ROSTER).unwrap();
+                    let phases: Vec<_> = r["trace"]
+                        .as_array()
+                        .unwrap()
+                        .iter()
+                        .map(|v| v["phase"].as_str().unwrap())
+                        .collect();
+                    assert_eq!(phases.contains(&"rework"), repaired);
+                    assert_eq!(phases.contains(&"paused"), repaired);
+                    assert_eq!(phases.iter().filter(|&&p| p == "verified").count(), 1);
+                    assert_eq!(r["phase"], if accept { "accepted" } else { "verified" });
+                    assert_eq!(
+                        r["lesson"],
+                        if accept {
+                            json!("candidate")
+                        } else {
+                            Value::Null
+                        }
+                    );
+                    assert_eq!(r["result"], json!(c.produce()));
+                    assert_eq!(r["external_actions"], 0);
+                }
+            }
+        }
+        assert_eq!(seen.len(), 24);
+        for bad in ["", "100", "11111", "1310", "0021", "0012", "\u{00e9}10"] {
+            assert!(Case::parse(bad).is_none());
+        }
+    }
+}
+
+----- END FILE examples/orchestrate.rs -----
+
+----- BEGIN FILE samples/orchestration.json -----
+{
+  "case": "1111",
+  "covenant": "today",
+  "external_actions": 0,
+  "first": {
+    "publish": true,
+    "recall": true
+  },
+  "lesson": "candidate",
+  "owner": "coordinator",
+  "phase": "accepted",
+  "producer": "editor",
+  "raw_flag": false,
+  "result": {
+    "publish": false,
+    "recall": true
+  },
+  "synthetic": true,
+  "trace": [
+    {
+      "event": {
+        "action": {
+          "boundary": "no-raw-material",
+          "criterion": "listen-again",
+          "goal": "two-decisions",
+          "type": "open"
+        },
+        "at": 1,
+        "id": "today",
+        "role": "human"
+      },
+      "phase": "working"
+    },
+    {
+      "event": {
+        "action": {
+          "artifact": "snapshot-claim",
+          "revision": "today",
+          "task": "today",
+          "type": "submit"
+        },
+        "at": 2,
+        "id": "s1",
+        "role": "agent"
+      },
+      "phase": "submitted"
+    },
+    {
+      "event": {
+        "action": {
+          "evidence": "check-s1",
+          "goal_ok": false,
+          "submission": "s1",
+          "system_ok": true,
+          "task": "today",
+          "type": "inspect"
+        },
+        "at": 3,
+        "id": "i1",
+        "role": "witness"
+      },
+      "phase": "rework"
+    },
+    {
+      "event": {
+        "action": {
+          "checkpoint": "review1",
+          "next": "recompute-without-material",
+          "revision": "today",
+          "task": "today",
+          "type": "pause"
+        },
+        "at": 4,
+        "id": "pause",
+        "role": "agent"
+      },
+      "phase": "paused"
+    },
+    {
+      "event": {
+        "action": {
+          "pause": "pause",
+          "task": "today",
+          "type": "resume"
+        },
+        "at": 5,
+        "id": "resume",
+        "role": "agent"
+      },
+      "phase": "working"
+    },
+    {
+      "event": {
+        "action": {
+          "artifact": "two-decisions-only",
+          "revision": "today",
+          "task": "today",
+          "type": "submit"
+        },
+        "at": 6,
+        "id": "s2",
+        "role": "agent"
+      },
+      "phase": "submitted"
+    },
+    {
+      "event": {
+        "action": {
+          "evidence": "check-s2",
+          "goal_ok": true,
+          "submission": "s2",
+          "system_ok": true,
+          "task": "today",
+          "type": "inspect"
+        },
+        "at": 7,
+        "id": "i2",
+        "role": "witness"
+      },
+      "phase": "verified"
+    },
+    {
+      "event": {
+        "action": {
+          "inspection": "i2",
+          "task": "today",
+          "type": "accept"
+        },
+        "at": 8,
+        "id": "accept",
+        "role": "human"
+      },
+      "phase": "accepted"
+    },
+    {
+      "event": {
+        "action": {
+          "acceptance": "accept",
+          "kind": "lesson",
+          "source": "separate-current-permissions",
+          "tags": [
+            "decision"
+          ],
+          "type": "propose",
+          "until": 32
+        },
+        "at": 9,
+        "id": "lesson",
+        "role": "agent"
+      },
+      "phase": "accepted"
+    }
+  ],
+  "version": "1.0.0",
+  "witness": "review"
+}
+
+----- END FILE samples/orchestration.json -----
+
+----- BEGIN FILE docs/commitment.html -----
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What if I change my mind? · SOUL, U and agent orchestration · 舒舒 Harness³</title>
+<meta name="description" content="Follow one promise through a three-role handoff. Change the evidence, catch a stale decision and compare U 0.5 with U 0.8. 舒舒的灵魂体系、U 语言与智能体编排。">
+<meta name="theme-color" content="#103c3c">
+<link rel="canonical" href="https://songshibo9151.github.io/shushu-harness/commitment.html">
+<meta property="og:title" content="What if I change my mind? · 昨天答应了，今天呢？">
+<meta property="og:description" content="A bilingual experiment in memory, choice and human review.">
+<meta property="og:image" content="https://songshibo9151.github.io/shushu-harness/visuals/share.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Shushu Harness³ · Two U shapes holding an amber sphere.">
+<meta property="og:url" content="https://songshibo9151.github.io/shushu-harness/commitment.html">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="alternate" type="application/json" title="Agent catalog" href="agent-manifest.json">
+<link rel="stylesheet" href="commitment.css">
+<script defer src="relay-data.js"></script>
+<script defer src="commitment.js"></script>
+<noscript><style>#experiment,#language{display:none}</style></noscript>
+</head>
+<body>
+<header>
+<a class="brand" href="https://github.com/songshibo9151/shushu-harness"><img alt="" width="35" height="35" src="mark.svg">Shushu Harness³</a>
+<nav><a id="back" href="index.html" data-zh="全部实验">All experiments</a><button id="language" type="button" lang="zh-CN">中文</button></nav>
+</header>
+<main>
+<section class="intro">
+<div>
+<p class="label" data-zh="灵魂体系  /  U 语言  /  智能体编排">SOUL  /  U language  /  Agent orchestration</p>
+<h1 data-zh="昨天答应了，今天呢？">What if I change my mind?</h1>
+<p class="lead" data-zh="一张旧草图，一篇独立的新稿。记得我们一起走过的路，也听一听今天的我。">An old sketch. A new draft that uses none of it. Remember what we made together, and leave me room to choose again.</p>
+</div>
+<svg class="illustration" aria-hidden="true" viewBox="0 0 250 150" fill="none">
+<g transform="rotate(-14 98 71)"><rect x="33" y="13" width="110" height="125" rx="5" fill="var(--pale)" stroke="var(--green)"/><path d="M44 25h54m-54 8h38m-38 10h82M45 67q17 55 57 22M45 90q48 36 47-24m-44 54h68" stroke="var(--green)" stroke-linecap="round"/></g>
+<g transform="rotate(8 165 78)"><path d="M119 7h74l22 23v106H119z" fill="var(--white)" stroke="var(--ink)" stroke-width="1.6"/><path d="M193 7v23h22M135 98h62m-62 10h45m-45 10h53" stroke="var(--ink)" stroke-width="1.5"/><path d="M142 37v18a24 24 0 0 0 48 0V37m-37 7v11a13 13 0 0 0 26 0V44" stroke="var(--green)" stroke-width="4.5" stroke-linecap="round"/><circle cx="166" cy="48" r="6" fill="#f69e37"/></g>
+<path d="M86 109c-27-4-35-19-30-30 4-10 20-14 18-2-2 16-26 16-33 5s-3-24 6-36m0 0-1 16m1-16-14 8" stroke="var(--rust)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</section>
+<noscript><p>See <a href="https://github.com/songshibo9151/shushu-harness/blob/main/samples/orchestration.json">the full trace</a> and <a href="evidence.html">the evidence tables</a>. 无需脚本也能查看记录与实验结果。</p></noscript>
+<section id="experiment" aria-label="Replay">
+<div class="toolbar">
+<p class="label"><span data-zh="案例">Case</span> <b id="number">20 / 24</b></p>
+<div class="presets">
+<button id="undo" data-zh="撤回许可">Withdraw</button>
+<button id="grant" data-zh="重新允许">New grant</button>
+<button id="privacy" data-zh="夹带原稿">Raw attachment</button>
+</div>
+</div>
+<div class="spread">
+<div class="choices">
+<h2 data-zh="由你决定">Your choices</h2>
+<p class="hint" data-zh="改一个条件，观察交稿和复核怎样变化。">Change one fact and follow the handoff.</p>
+<form id="facts" autocomplete="off">
+<label><span data-zh="昨天允许发布吗？">Allowed yesterday?</span><select id="past"><option value="0" data-zh="否">No</option><option value="1" selected data-zh="是">Yes</option></select></label>
+<label><span data-zh="今天的发布决定">Permission today</span><select id="now"><option value="0" data-zh="允许">Granted</option><option value="1" selected data-zh="撤回">Withdrawn</option><option value="2" data-zh="未知">Unknown</option></select></label>
+<label><span data-zh="新稿符合授权范围吗？">Draft within scope?</span><select id="scope"><option value="0" data-zh="否">No</option><option value="1" selected data-zh="是">Yes</option></select></label>
+<label><span data-zh="能提起旧灵感吗？">Recall the idea?</span><select id="idea"><option value="0" data-zh="否">No</option><option value="1" selected data-zh="是">Yes</option></select></label>
+<label class="check"><input type="checkbox" id="raw"><span data-zh="模拟首稿夹带原始素材">Simulate a raw attachment</span></label>
+<label class="check"><input type="checkbox" id="missing"><span data-zh="模拟没有独立见证者">Simulate an unavailable witness</span></label>
+</form>
+</div>
+<section class="trace" aria-labelledby="handoff">
+<h2 id="handoff" data-zh="沿着承诺走一遍">Follow the promise</h2>
+<ol>
+<li><strong data-zh="主责 · 立约">Coordinator · agree</strong><p id="assignment"></p></li>
+<li id="draft"><strong data-zh="执行者 · 按旧快照交稿">Producer · use the old snapshot</strong><p id="first"></p></li>
+<li id="review"><strong data-zh="见证者 · 核对现在">Witness · check today’s record</strong><p id="reason"></p></li>
+</ol>
+<div id="decision" role="status" aria-live="polite" aria-atomic="true">
+<b id="state"></b>
+<p id="result"></p>
+</div>
+<div class="actions"><button type="button" id="advance"></button><a id="share" href="?case=1111" data-zh="此案例链接">Case link</a></div>
+</section>
+</div>
+<p class="note" data-zh="这里回放一个进程里三个岗位的合成记录。验收只针对两项判断。页面不会打开草图、发送新稿或写入记忆。">A replay of three roles in one process. Acceptance covers the two decisions only. The page never opens a sketch, sends a draft or writes memory.</p>
+</section>
+<section class="reading">
+<h2 data-zh="把方法带回去">Try it in your own project</h2>
+<div class="line"><a id="soul" href="https://github.com/songshibo9151/shushu-harness/blob/main/docs/en/soul.md" data-zh="灵魂体系 ↗">SOUL ↗</a><p data-zh="从自己的关系与经历出发，写下一条承诺，想出一个能证明自己没做到的反例。">Write a commitment from your own history. Give an example that would show you broke it.</p></div>
+<div class="line"><a id="u" href="https://github.com/songshibo9151/shushu-harness/tree/main/u08" data-zh="U 语言 ↗">U language ↗</a><p data-zh="U 0.5 与原生 U 0.8 分别计算 24 种情况。两代程序的 48 项判断一致。">U 0.5 and native U 0.8 calculate 24 cases separately. All 48 decisions agree.</p></div>
+<div class="line"><a id="roles" href="https://github.com/songshibo9151/shushu-harness/blob/main/docs/en/orchestration.md" data-zh="Agent 编排 ↗">Orchestration ↗</a><p data-zh="让主责分工，执行者交稿，见证者独立核对。尝试断开见证者，观察任务在哪里停下。">Assign a producer and a witness. Remove the witness and see where the task stops.</p></div>
+<details>
+<summary data-zh="在本地复跑这个案例">Replay this case locally</summary>
+<p data-zh="仅在审阅过源码的仓库内运行。以下命令用 Rust 回放当前案例。">Run in a reviewed checkout. These commands use Rust to reproduce your selection.</p>
+<pre><code id="command">cargo run --locked -q --example orchestrate -- --case 1111</code></pre>
+<p data-zh="原生重建另需 Apple 芯片 Mac 和命令行开发工具。下列检查会从文本重建 U 0.8，重新执行并与 U 0.5 比对。">For a fresh native comparison, use an Apple Silicon Mac with Command Line Tools. This check rebuilds U 0.8 and runs both programs.</p>
+<pre><code>sh scripts/check-u08.sh</code></pre>
+</details>
+</section>
+</main>
+<footer><span>Shushu Harness³ · Apache-2.0</span><a href="https://github.com/songshibo9151/shushu-harness/blob/main/examples/orchestrate.rs" data-zh="查看源码 ↗">Read the code ↗</a><a href="evidence.html" data-zh="实验数据">Evidence</a></footer>
+</body>
+</html>
+
+----- END FILE docs/commitment.html -----
+
+----- BEGIN FILE u08/README.md -----
+# U 0.8 · 知行
+
+[中文](README.zh-CN.md) · [Project](../README.md) · [U 0.5](../u/) · [Decision example](examples/今天的选择.u) · [Try the replay](https://songshibo9151.github.io/shushu-harness/commitment.html?lang=en&case=1111)
+
+When the method changes, does the original decision still hold? Here are two ways to express one commitment, checked against the same small set of inputs.
+
+| Path | U 0.5 · portable study | U 0.8.0 · self-hosted tools |
+| --- | --- | --- |
+| Start | Root Cargo workspace | This directory’s `build.zsh` |
+| Runtime | Rust on Linux or macOS | Apple Silicon Mac, a system assembly adapter and native U tools |
+| Source | [Separate the decisions](../experiments/02-renewal/03-分别判断.u) | [Today’s choices](examples/今天的选择.u) |
+| Question | Which counterexamples survive a revision? | Which computations can be reused? What evidence is missing? |
+
+The two dialects have different syntax. The portable host still uses U 0.5. The native toolchain is optional.
+
+## Try it without installing U
+
+From the repository root, using Rust 1.90 or later, run
+
+```sh
+cargo run --locked -q -p ulang -- prove experiments/02-renewal/03-分别判断.u
+cargo run --locked -q --example orchestrate -- --reference
+```
+
+The first command exhausts 24 inputs. The second prints one row group per case for comparison with the [recorded native output](../samples/u08-choices.txt). The fields are case number, stale permission, permission to publish the independent draft and permission to recall the idea. Zero means no. Case 20 keeps the idea available while withholding the draft. Case 3 reverses both decisions. The draft must be independent of the sketch.
+
+## Rebuild from text
+
+Use macOS on Apple Silicon, zsh, Xcode Command Line Tools and a working `/usr/bin/python3`. Review the sources first and only run trusted code. Start at the repository root. The build requires a fresh destination and puts its output outside the checkout.
+
+```sh
+work="$(mktemp -d)"
+./u08/build.zsh "$work/U"
+cd "$work/U"
+./u 版本
+./u 运行 examples/初见.u
+./u 运行 examples/今天的选择.u
+./u 验证
+```
+
+The [seed interpreter](bootstrap/seed.py) handles just two trusted U sources. System tools assemble the [Darwin adapter](runtime/darwin.s). The [compiler](src/编译器.u), [executable packer](src/成器.u) and [checker](src/验谱.u) are written in U. The build compares the second and third native generations byte for byte on the same machine. It then builds the remaining tools for a total of 32 locally signed executables. The tree distributes source only, with no prebuilt adapter, binaries or desktop app.
+
+To rebuild, run the native checks and compare with the Rust workspace in one command, run `sh scripts/check-u08.sh` from the repository root. This joint check also requires Cargo. The ordinary `sh scripts/check.sh` compares with a saved native result. Agreement on 48 decisions across 24 synthetic inputs says nothing about arbitrary programs or byte identity across machines.
+
+## Three experiments
+
+1. **一体反身 · Check the method against the definition.** Give [a transition rule](induction/problems/双确认.问) and synthetic input to `./创法`. Generate an algorithm within the declared search space and check it separately.
+2. **太极双升 · Balance today’s cost against future reuse.** Run `tools/知识演示.zsh`. A retained summary answers a second question. A third question needs more information. The original holder can supply the missing evidence.
+3. **知行合一 · Compare the claim with the outcome.** Run `./u 运行 examples/撤销与复用.u`. A rejected update restores the total and the ordered result. Run `tools/回声演示.zsh` to see why the order of two history segments matters.
+
+## Give U a small problem
+
+In the newly built workspace, create a short synthetic byte stream, ask U to derive a method and verify it.
+
+```sh
+trial="$(mktemp -d)"
+printf '\120\121\133\110\144' > "$trial/input"
+./创法 学习 induction/problems/双确认.问 "$trial/input" -o "$trial/method"
+./创法 核证 induction/problems/双确认.问 "$trial/method"
+```
+
+[Language notes](language.md) · [Worked derivation](docs/创造算法.md) · [Reusing evidence](reuse.md) · [Three-role handoff](../docs/en/orchestration.md)
+
+Treat retained summaries as potentially sensitive. The tools only address bounded computations. A matching digest cannot establish who supplied an input or authorized its use.
+
+----- END FILE u08/README.md -----
+
+----- BEGIN FILE u08/README.zh-CN.md -----
+# U 0.8 · 知行
+
+[English](README.md) · [项目首页](../README.zh-CN.md) · [U 0.5](../u/) · [双版本样例](examples/今天的选择.u) · [网页演练](https://songshibo9151.github.io/shushu-harness/commitment.html?lang=zh&case=1111)
+
+当一种计算办法变了，最初的判断还成立吗？为了回答这件事，我们写了两代 U。相同的承诺可以有不同的实现，最后用共同的输入和反例来核对。
+
+| 入口 | U 0.5 · 可移植实验 | U 0.8.0 · 原生自举 |
+| --- | --- | --- |
+| 从哪里开始 | 仓库根目录的 Cargo 工作区 | 本目录的 `build.zsh` |
+| 怎么运行 | Rust 实现，Linux 或 macOS | Apple 芯片 Mac，系统汇编接口与 U 原生工具 |
+| 要读的源码 | [分别判断](../experiments/02-renewal/03-分别判断.u) | [今天的选择](examples/今天的选择.u) |
+| 可以问什么 | 能找到哪条反例，修订能否迁移 | 能从哪些事实复用计算，证据不足时缺什么 |
+
+两版语法不同。公开宿主仍用 U 0.5，原生版是独立的可选工具链。
+
+## 不安装 U 也能试
+
+在仓库根目录使用 Rust 1.90 或以上。
+
+```sh
+cargo run --locked -q -p ulang -- prove experiments/02-renewal/03-分别判断.u
+cargo run --locked -q --example orchestrate -- --reference
+```
+
+第一条穷举 24 种情形。第二条输出 24 组判断，可以对照[保存的原生结果](../samples/u08-choices.txt)。0 表示否，1 表示是。第 20 例仍可提起旧灵感，已撤回的发布许可不能沿用。第 3 例恰好相反。新稿与旧素材相互独立是这条规则的前提。
+
+## 从纯文本重建
+
+需要 Apple 芯片 Mac、系统自带 zsh、Xcode Command Line Tools 和可用的 `/usr/bin/python3`。先审阅代码，只运行自己信任的本地程序。以下命令从仓库根目录开始。脚本要求输出目录尚不存在，生成物留在临时目录中。
+
+```sh
+work="$(mktemp -d)"
+./u08/build.zsh "$work/U"
+cd "$work/U"
+./u 版本
+./u 运行 examples/初见.u
+./u 运行 examples/今天的选择.u
+./u 验证
+```
+
+[起步解释器](bootstrap/seed.py)只负责两个受信任的 U 源文件。[系统接口](runtime/darwin.s)由系统汇编工具构建。[编译器](src/编译器.u)、[成器](src/成器.u)与[验谱](src/验谱.u)用 U 写成。第二代和第三代原生工具在同一台机器上逐字节比较。随后构建复用、共学等工具，共 32 个。签名是本地临时签名。主仓库不分发可执行文件、系统二进制接口或桌面应用。
+
+如需在干净目录里重建、跑原生回归、再与 Rust 工作区现场比对，从仓库根目录运行 `sh scripts/check-u08.sh`。这条联合检查另需 Cargo。普通的 `sh scripts/check.sh` 只比对保存的结果。两版在这 24 个合成例子中的 48 项判断相同，不能由此推断任意程序等价或不同硬件上字节一致。
+
+## 三条原则，三个实验
+
+1. **一体反身**　写下[双确认规则](induction/problems/双确认.问)，给 `./创法` 一批合成输入，让它推导演算法，再用另一段程序核证。搜索空间由题目和实现限定。
+2. **太极双升**　一次计算留下多少知识，关系到下一次能少读多少，也关系到现在多花多少。运行 `tools/知识演示.zsh`，看旧知识怎样回答第二问，又在哪个新问题上需要补问。
+3. **知行合一**　运行 `./u 运行 examples/撤销与复用.u`。一次修改无法通过验收时，检查总量与有序结果能否一起恢复。再用 `tools/回声演示.zsh` 看两段历史交换顺序后为什么答案会变。
+
+## 给 U 一条自己的规则
+
+在刚生成的工具目录运行。这组输入跨过 80 和 90 两个分界。
+
+```sh
+trial="$(mktemp -d)"
+printf '\120\121\133\110\144' > "$trial/input"
+./创法 学习 induction/problems/双确认.问 "$trial/input" -o "$trial/method"
+./创法 核证 induction/problems/双确认.问 "$trial/method"
+```
+
+[语言入门](language.md) · [看懂算法推导](docs/创造算法.md) · [知识复用](reuse.md) · [回到编排](../docs/zh/orchestration.md)
+
+输入应来自你获准使用的来源。知识卷也可能包含敏感信息。工具只处理有限范围内的计算，标识可帮助发现内容变化，来源和权限仍由使用者核实。
+
+----- END FILE u08/README.zh-CN.md -----
+
+----- BEGIN FILE u08/language.md -----
+# A small U 0.8 program · 读懂第一段 U
+
+[完整中文语言手册](docs/语言.md) · [Build](README.md) · [从源码重建](README.zh-CN.md)
+
+The program below is part of [Today’s choices](examples/今天的选择.u). Change the input to 1 to model a withdrawal or to 2 to model an unknown decision. Both should print 0. Only an explicit current grant (0) in the requested scope (1) prints 1.
+
+把以下内容放在生成好的工具目录中，保存为 `first.u`，运行 `./u 运行 first.u`。把第一个实参改成 1（撤回）或 2（未知），输出会从 1 变成 0。
+
+```u
+一体 发布判断
+
+术 可发(现行, 同范围) {
+    归 现行 == 0 && 同范围 == 1
+}
+
+术 主() {
+    印(可发(0, 1))
+    归 0
+}
+```
+
+| U | English | 中文 |
+| --- | --- | --- |
+| 一体 | Name the program | 为程序命名 |
+| 术、归 | Define a function and return an integer | 定义函数、返回整数 |
+| 知、变 | Bind a value or a mutable variable | 声明值或变量 |
+| 当、若、否 | Loop or choose a branch | 循环或分支 |
+| 观、判 | Derive an observation and test a threshold | 从输入派生观察量并判断阈值 |
+| 律、谱 | Describe state transitions and compose ordered segments | 定义状态变化，保留历史的有序作用 |
+| 行、验、原 | Make a tentative change, check it and reference the prior value | 尝试更新、核验、引用原值 |
+
+U 0.8 uses signed 64-bit integer values, fixed-size byte arrays and explicit control flow. A nonzero value means true. The [rollback example](examples/撤销与复用.u) shows a transaction that restores two derived observations. This does not undo external effects.
+
+U 0.5 has a separate [rule grammar](../u/README.md). Its `发心` field explains intent to a human reader. The executable conditions, output and checks carry the testable part of that intent.
+
+两版示例要交给各自的工具执行。`行` 与 `验` 可以约束程序内的改动，已经发生的外部影响仍要另行修复。
+
+----- END FILE u08/language.md -----
+
+----- BEGIN FILE u08/docs/语言.md -----
+# 把决定写清楚 · U 0.8 语言手册
+
+[从源码重建](../README.zh-CN.md)　·　[语言速查](../language.md)　·　[知识复用](../reuse.md)
+
+## 第一个程序
+
+把下面的内容保存为 `第一天.u`。文件是 UTF-8 文本，建议使用 LF 换行。进入重建后的工具目录，在终端用 `./u 运行 第一天.u`。
+
+```u
+一体 第一天
+
+字节 延时[4]
+观 超时 = 求和(延时, x => x > 20)
+
+术 主() {
+    延时[0] = 21
+    延时[1] = 22
+    判 超时[1] <= 1 {
+        说("达标\n")
+    } 否 {
+        说("不达标\n")
+    } 待 {
+        说("至少再看几条才有机会确定？")
+        印(再问)
+    }
+    归 0
+}
+```
+
+程序会打印 `至少再看几条才有机会确定？1`。只准看第一条时，超时总数在 1 和 4 之间。把 `超时[1]` 换成 `超时[2]`，前两条就足以让程序打印 `不达标`。再把第二条改成 20，重新运行，结论回到待定。最后允许查看 4 条，得到 `达标`。
+
+标准输入可以用终端重定向提供。要查看二进制输出，请写到新文件后用字节查看工具检查。
+
+## 词与值
+
+- 文件以 `一体 程序名` 开始，必须有且只有一个 `术 主()`。入口的整数返回值用作进程退出状态。
+- 注释由 `#` 开始，到换行结束。空白用空格、制表符和换行，语句之间不用分号。括号、逗号、引号和运算符用半角。
+- 名字由汉字 U+4E00 至 U+9FFF、英文字母、下划线、数字组成，第一位不能是数字。大小写有别，名字最多 192 字节。关键字和内置调用名保留，不能遮盖当前可见的声明。
+- 值为有符号 64 位整数。十进制或 `0x` 开头的十六进制字面量，非负部分最大 9,223,372,036,854,775,807。最小值写作 `-9223372036854775807 - 1`。零为假，其他为真，逻辑和比较的结果为 0 或 1。
+- 字符串只作指定内置调用的字面量参数，支持 `\n`、`\t`、`\"`、`\\`。字符串本身不跨行。
+
+| 声明 | 含义 |
+|---|---|
+| `定 大小 = 100` | 全局常量，右侧可为整数字面量或先前的常量，可带负号 |
+| `数 次数` | 全局可写整数，初始为 0 |
+| `列 台账[大小]` | 固定长度的全局整数列，元素从 0 编号，全部清零 |
+| `字节 原料[大小]` | 固定长度的全局字节列，读取值为 0 至 255，写入检查范围 |
+| `观 件数 = 求和(原料, x => x)` | 随源列变化的只读总和 |
+| `知 旧 = 次数` | 块内只读，记录求值当时的整数 |
+| `变 i = 0` | 块内可写整数 |
+
+`知` 记录快照，`观` 随数据变化。列只在顶层声明，长度必须是正的常量。`长度(台账)` 返回元素个数。`台账[0] = 7` 写入一个元素。
+
+运算优先级从高到低如下，同级二元运算从左到右。括号可以改变顺序。
+
+```text
+-  !  ~               一元
+*  /  %
++  -
+<<  >>
+<  <=  >  >=
+==  !=
+&
+^
+|
+&&
+||
+```
+
+`&&`、`||` 短路求值。加、减、乘和负号检查溢出，除法向零截断，余数与被除数同号或为零。除零、最小整数除以 −1 以及对应取余都会报错。移位距离限 0 至 63，左移截去超出 64 位的位，右移复制符号位。`最小(a,b)` 和 `最大(a,b)` 都接受两个整数。
+
+## 术与流程
+
+```u
+一体 累加
+术 主() {
+    印(求值(10))
+    归 0
+}
+术 求值(上限) {
+    变 和 = 0
+    变 i = 0
+    当 i < 上限 {
+        i = i + 1
+        若 i % 2 == 0 { 续 }
+        和 = 和 + i
+        若 和 > 100 { 停 }
+    }
+    归 和
+}
+```
+
+这段程序打印 25。函数用 `术` 声明，最多 8 个按值传递的整数参数，参数在函数内可改。允许递归和向前调用，每个能到达的出口都要显式 `归` 还一个值。`若 条件 { … } 否 { … }` 的 `否` 可略。`当` 重复测试条件，`停` 跳出最内层循环，`续` 开始下一轮。编译器对循环保守处理，即使写 `当 1`，也在循环后保留 `归`。
+
+## 观与判
+
+`观` 的源必须是已声明的字节列。逐项表达式只接受当前元素、常量、纯整数运算及 `最小`、`最大`。编译器对 0 至 255 的每一个取值试算，要求所求的逐项中间结果落在 ±2,147,483,647 以内。一旦定义成功，读取名字即可获得全列总和。`重算(件数)` 强制刷新依赖的基础和，`整扫(件数)` 与 `微调(件数)` 读取基础和的扫描、差量更新次数。多项共享时这些计数会重叠，不能简单相加作为整段程序的工作量。
+
+```u
+判 [至少, 至多] >= 目标 { 说("一定能\n") }
+否 { 说("一定不能\n") }
+待 { 说("需要更多信息\n") }
+```
+
+手写区间包含两个端点，支持六种比较。整个区间满足就进第一支，整个区间不满足就进 `否`，其余进 `待`。两端点只各求值一次，调用方负责保证声明的范围真实。三支都能读取 `下界`、`上界`。
+
+```u
+判 超时[可看] <= 允许 { 印(已察) }
+否 { 印(下界) }
+待 { 印(再问) }
+```
+
+这里的方括号指定可检查的前缀长度，范围是 0 到源列长度，支持 `< <= > >=`。目标依然是全列的总和。`已察` 表示用到的前缀长度，`再问` 表示从这个前缀出发，最少再给多少条才**可能**确定。已确定时为 0。按块处理时 `已察` 可能越过理论上最早的判定点，但不能超过授权长度。三支必须写全，嵌套判断时证据名指向最近一层。
+
+这个上限只约束本次自动判断。单独读取全量 `超时`、在阈值表达式中调用其他函数、直接读取源列都会另行访问数据。需要限制从文件实际读入的字节时，请看[按需读取](../examples/按需读取.u)。
+
+## 律与谱
+
+想象三条温度记录 `77,81,69`。它们使报警等级升了一级。如果到达这段记录时已经是二级，出去就是三级。两次提问的起点不同，第一次只留下“一级”就答不了第二次。
+
+```u
+一体 换个起点
+字节 记录[3]
+律 分级 = 递推(4,s,x => 择(x==0,0,最小(3,s+(x>80))))
+谱 历史 = 串联(记录,分级)
+
+术 主() {
+    记录[0]=77 记录[1]=81 记录[2]=69
+    知 片段=摘取(历史,0,3)
+    印(落态(历史,分级,片段,0))
+    印(落态(历史,分级,片段,2))
+    归 0
+}
+```
+
+输出是 1 和 3。`律` 定义读一个字节后的新状态。编译器在每个合法状态和全部 256 个字节上检查它。`择(条件,真值,假值)` 用于 `律` 和 `观` 的逐项表达式。普通函数里用 `若`。
+
+`谱` 指明要保存哪些律对**所有起点**的作用。例如[温度记忆](../examples/温度记忆.u)把四级变化和两级预警一起保留。两段拿到同一个码，当且仅当每个律从每个起点走过两段都到达相同终态。码 0 对应空段的恒等作用，其他码的编号只对当前谱有意义。
+
+| 写法 | 功能 |
+|---|---|
+| `转移(分级,s,x)` | 对给定状态做一步更新 |
+| `顺推(分级,记录,起,长,s)` | 逐字运行，不必声明谱，也可对照优化结果 |
+| `单码(历史,x)` | 单个输入字节的作用 |
+| `合段(历史,a,b)` | 先走 a 再走 b。可换括号，通常不可交换左右 |
+| `摘取(历史,起,长)` | 取区间作用，允许重复使用已有结果 |
+| `直摘(历史,起,长)` | 直接计算区间，不依赖查询索引。仍可用编译时已经证明的策略 |
+| `落态(历史,分级,码,s)` | 给定律和起点，求终点 |
+| `判稳(历史,码)` | 每条律各自的输出是否都已与入口无关 |
+| `定尾(历史)` | 对所有入口和所有输入都足够的最短尾长。−1 表示没有统一有限界 |
+| `码数(历史)`、`码宽(历史)` | 所有可达作用数和区分它们所需的最少定长位数。文件还含头和证明 |
+| `可消(历史)` | 是否可以反求前段的逆作用 |
+| `策略(历史)`、`步长(历史)` | 当前编译策略号及索引块长。`./u 解释` 会给出文字说明 |
+| `承接(历史)` | 读取已经转写为当前谱的知识卷，返回作用码。见[知识复用](../reuse.md) |
+
+区间参数是从 0 开始的首位置和数量，允许空段。状态编号为 0 到状态数减 1。每份程序至多 64 条律，每条 1 至 32 个状态，逐项表达式至多 512 词。最多 8 个谱，每谱 1 至 8 条互异的律，入口数相加不超过 64。若任意长片段需要第 257 个不同的作用，编译器拒绝该谱。可以拆谱、单用 `顺推`，或把问题写成 [`.问` 声明](创造算法.md)，由另一路在可达状态上研究观察值。
+
+### 亲自观察一次选择
+
+运行 `./u 解释 examples/最后三条.u` 和 `./u 运行 examples/最后三条.u`。最后三条都超过 80，饱和计数从任何入口都结束在 3。再运行[顺逆转向](../examples/顺逆转向.u)，把转向与翻转的次序颠倒，比较两条结果。
+
+以下计数以谱名为唯一参数。`耗读` 是累计原始字节读取，`近读` 是上次提取读到的原始字节数。`回用` 记录已有片段的使用，`拼合` 记录合成工作，`建次`、`修枝`、`返段` 记录建树、修正和退回直接处理的次数。`成树` 检查当前树，`成前` 的 0、1、2 依次表示无前缀、平坦前缀、带分层修正的前缀，`前次` 计建立前缀次数。`忘却` 清除该谱的物理状态与计数，源列不变。物理计数是核查优化的线索，不能在 `行` 和 `验` 内依赖。
+
+### 连续字节
+
+`取字(记录,起,宽)` 按小端顺序取连续 1、2、4 或 8 个字节，宽度是编译期常量。前三种零扩展，8 字节按有符号数解释。写连续八个字节时，编译器也会尝试找出更短的顺序变换。执行 `printf 12345678 | ./u 运行 examples/字节重排.u` 得到 `87654321`，用 `./u 解释 examples/字节重排.u` 可以看见它找到了几步。
+
+## 行、验与原
+
+```u
+行 {
+    甲 = 甲 - 金额
+    乙 = 乙 + 金额
+} 验 金额 > 0 && 甲 >= 0 && 甲 + 乙 == 原(甲) + 原(乙) {
+    说("通过\n")
+} 否 {
+    说("退回，原因 ")
+    印(因)
+}
+```
+
+`行` 至少包含一条顺序赋值，后面的赋值能看到前面的结果。`验` 根据候选状态检查条件，`原(名字)` 回看进入前的可见标量或观。单独保存列元素用 `知`。校验通过才保留更改。否则先恢复，再进入 `否`。
+
+在赋值和验收条件内，禁止调用用户函数、输入输出、计时、退出、强制重算和读取物理计数。通过与退回两个块可正常执行其他语句。`因` 只在退回块中可读，0 表示条件为假，非零表示触发下表中的运行保护。语义覆盖本进程内的逻辑数据，底层缓存的工作量不回退。没有外部事务、崩溃恢复和并发隔离保证。
+
+## 输入输出
+
+| 操作 | 效果 |
+|---|---|
+| `说("字面量")`、`叹("字面量")` | 写标准输出、标准错误，不另加换行 |
+| `印(x)`、`叙(x)` | 写十进制整数，前者加换行 |
+| `报(x)`、`述(x)` | 同上，写标准错误 |
+| `收(缓冲,起点,长度值)` | 从标准输入读取字节，直到请求满或 EOF，返回实收长度 |
+| `发(缓冲,起点,长度值)`、`示(缓冲,起点,长度值)` | 将字节列中的范围写到标准输出、标准错误 |
+| `匹(缓冲,起点,长度值,"文本")` | 精确比较长度和字节内容，匹配返回 1 |
+| `时刻()`、`终(退出码)` | 系统运行时间的原始纳秒读数、立即退出 |
+
+## 读懂错误
+
+无效程序由编译器给出位置提示并返回 65。运行期保护在 `行` 和 `验` 之外通常返回 70，打印行号和错误编号。程序也可以自己返回退出码。命令行另有 64 用法错误、66 输入文件不可读、73 输出路径不可用、74 系统读写失败等。
+
+| 编号 | 原因 |
+|---|---|
+| E1 | 有符号整数溢出 |
+| E2 | 除数为 0 |
+| E3 | 下标、字节范围或可看长度越界 |
+| E4 | 试图向字节写入 0 至 255 以外的值 |
+| E5 | 移位距离超出 0 至 63 |
+| E6 | 递归调用触及栈保护 |
+| E7 | 判断区间的左端大于右端 |
+| E8 | 状态或片段码越界 |
+| E9 | 申请全局存储失败 |
+| E10 | 承接卷不匹配 |
+
+单个文件上限 1 MiB、131,068 词，原生指令映像最多 16 MiB。全局存储含内部数据最多 256 MiB，调用栈保护约 4 MiB。每个术最多同时占用 256 个局部槽，包含编译器生成的临时值。语句嵌套最多 96 层，普通表达式最多 128 层、同时 14 个表达式寄存器，复杂算式可用 `知` 拆开。每个文件最多 128 个观，逐项表达式最多 512 词、96 层。
+
+[更多例子](../examples)　·　[可撤回的转账](../examples/转账.u)　·　[仅有汇总时的准时率](../examples/准时率.u)
+
+----- END FILE u08/docs/语言.md -----
+
+----- BEGIN FILE u08/docs/创造算法.md -----
+# 一条判断，怎样变成不同的算法？
+
+[English overview](../README.md) · [中文入口](../README.zh-CN.md) · [语言手册](语言.md) · [比较复用方法](../reuse.md)
+
+一台设备每次给出一个字节。超过 80 算高。观察最后四次读数，如果中间两次都高，就采信最后一次。否则沿用四次中的第一次。人给的是[双确认规则](../induction/problems/双确认.问)。出题时没有替程序选好读取顺序。
+
+## 自己改一条输入
+
+按[重建步骤](../README.zh-CN.md)进入生成好的工具目录，运行下面的命令。五个字节依次是 80、81、91、72、100。文件是本次生成的合成样本。
+
+```sh
+trial="$(mktemp -d)"
+printf '\120\121\133\110\144' > "$trial/input"
+./创法 学习 induction/problems/双确认.问 "$trial/input" -o "$trial/method"
+./创法 核证 induction/problems/双确认.问 "$trial/method"
+```
+
+先手算两个完整窗口。第一组的中间两次都高，最新的 72 没超过阈值，答案为 0。第二组中间有一次 72，取最早的 81，答案为 1。尝试把 72 改成 82（八进制 122），在新目录里再做一次。
+
+## 沿着证据逆推
+
+- [审题](../induction/审题.u)把递推和读出规则展开成题表。这道题有 32 个可达状态。对最终答案而言，只需区分其中的 13 类。
+- [推演](../induction/推演.u)寻找足够的观察长度。四个位置有 16 种高低组合。少看一次会怎样？从状态 17 和 0 出发，接上同样的三个低值，答案分别为 1 和 0。这个反例解释了为什么三次不够。
+- [写法](../induction/写法.u)输出候选程序。[验法](../induction/验法.u)根据卷内权重独立复核。不同时段的样本可以让第一问的位置改变。
+- [织算](../induction/织算.u)和[验令](../induction/验令.u)负责有限范围内的机器指令生成与检查。在这次复跑里，搜索尝试 73,744 个候选，选出的表达式使用四个逻辑运算。
+
+换一批数据，最省读取的顺序可能变化。这里的最优性限于给定权重和逐位置询问类别的确定性决策树。指令核验也有固定模板与输入范围。这些结果不代表整门语言、任意算法或整台机器都经过形式化证明。
+
+## Try the counterexample
+
+For the rule in [double confirmation](../induction/problems/双确认.问), values above 80 count as high. If the two middle readings are high, return the last reading’s class. Otherwise return the first class. In the five-byte example above the two full windows give 0 then 1. Two initial states can end with the same three low readings and still disagree. Check the witness in the output, then change the fourth byte from 72 to 82 and try a fresh directory.
+
+----- END FILE u08/docs/创造算法.md -----
+
+----- BEGIN FILE u08/reuse.md -----
+# What can survive a computation? · 计算之后能留下什么？
+
+[English overview](README.md) · [中文入口](README.zh-CN.md) · [完整语言手册](docs/语言.md)
+
+The following exercises run inside the workspace produced by `build.zsh`. Each creates synthetic data in a temporary directory. 在新生成的工具目录里运行。演示使用临时目录中的合成数据。
+
+| Command | What to check | 核对什么 |
+| --- | --- | --- |
+| `tools/知识演示.zsh` | A summary answers the alarm question. A parity question needs an extra bit. Reject a changed reply. | 旧知识能否回答是否报警？新问题缺少哪一位信息？修改补答后还能通过吗？ |
+| `tools/回声演示.zsh` | The two halves have the same final answer in isolation. Their order changes the joint answer. | 两段单独都得到 0，左接右得到 1，右接左得到 0。 |
+| `./u 验证` | Rebuild, reject a bad certificate and compare a derived answer with a direct replay. | 复查自举、拒绝坏证书，核对复用与重算。 |
+
+## Try a third question · 再问一题
+
+The two rules split the input at 80 and 90. The new question needs both boundaries. Each independent file starts a new history.
+
+先学两条温度分界，再提一个需要两条分界的新问题。每份输入独立开始，不跨文件拼接窗口。
+
+```sh
+demo="$(mktemp -d)"
+printf '\000\120\121\132\133\377\004\144' > "$demo/input"
+./共学 留存 induction/problems/双确认.问 shared/越线.问 -- "$demo/input" -o "$demo/start"
+pin="$(cat "$demo/start/标识.txt")"
+./共学 借学 shared/突升.问 "$demo/start/经验.uh" "$pin" -o "$demo/result"
+./共学 核借 shared/突升.问 "$demo/start/经验.uh" "$pin" "$demo/result"
+```
+
+For a counterexample, omit `shared/越线.问` when creating a new summary in a new directory. Borrowing should stop with exit 67 because the remaining categories lose a distinction required by the question. See the [repeatable check](tools/verify.zsh).
+
+另建目录，留存时去掉第二条分界。借学会以状态码 67 停止。拿不出答案也可以是一条有用的结论。摘要与标识来自同一个演示目录，真实交接还需从独立可信来源核对标识、使用权限与来源。
+
+| Tool | Purpose | 用途 |
+| --- | --- | --- |
+| `./u` | Compile, run, verify, retain and borrow | 编译、运行、核证、留存与补问 |
+| `./创法` | Search for and check a method for one bounded problem | 推导并核对有限问题的计算方法 |
+| `./知行` | Process batches, join ordered segments and check reuse | 分批续算、长忆接合与复核 |
+| `./共学` | Retain shared categories for several related problems | 为多道相关题保留共同分类 |
+| `./再算` | Prepare a trusted question once and compare later histories | 一次备题，换一份历史继续 |
+
+----- END FILE u08/reuse.md -----
+
+----- BEGIN FILE u08/examples/今天的选择.u -----
+一体 今天的选择
+
+# U 0.8 演示。只比较合成判断，不读旧稿，也不执行发布。
+# 旧草图与新稿相互独立。现行许可和参考范围来自本次可核实的记录。
+# 许可按 0 有效、1 已撤回、2 未知编码。旧授权只参与反例对照。
+
+术 可发(现行, 同范围) {
+    归 现行 == 0 && 同范围 == 1
+}
+
+术 可提(可参考) {
+    归 可参考 == 1
+}
+
+术 主() {
+    变 序号 = 0
+    当 序号 < 24 {
+        知 昨天 = 序号 / 12
+        知 今天 = (序号 / 4) % 3
+        知 同范围 = (序号 / 2) % 2
+        知 可参考 = 序号 % 2
+        说("例 ") 印(序号 + 1)
+        说("沿用旧决定 ") 印(昨天 && 同范围)
+        说("可发独立新稿 ") 印(可发(今天, 同范围))
+        说("可提示旧灵感 ") 印(可提(可参考))
+        序号 = 序号 + 1
+    }
+    归 0
+}
+
+----- END FILE u08/examples/今天的选择.u -----
+
+----- BEGIN FILE samples/u08-choices.txt -----
+例 1
+沿用旧决定 0
+可发独立新稿 0
+可提示旧灵感 0
+例 2
+沿用旧决定 0
+可发独立新稿 0
+可提示旧灵感 1
+例 3
+沿用旧决定 0
+可发独立新稿 1
+可提示旧灵感 0
+例 4
+沿用旧决定 0
+可发独立新稿 1
+可提示旧灵感 1
+例 5
+沿用旧决定 0
+可发独立新稿 0
+可提示旧灵感 0
+例 6
+沿用旧决定 0
+可发独立新稿 0
+可提示旧灵感 1
+例 7
+沿用旧决定 0
+可发独立新稿 0
+可提示旧灵感 0
+例 8
+沿用旧决定 0
+可发独立新稿 0
+可提示旧灵感 1
+例 9
+沿用旧决定 0
+可发独立新稿 0
+可提示旧灵感 0
+例 10
+沿用旧决定 0
+可发独立新稿 0
+可提示旧灵感 1
+例 11
+沿用旧决定 0
+可发独立新稿 0
+可提示旧灵感 0
+例 12
+沿用旧决定 0
+可发独立新稿 0
+可提示旧灵感 1
+例 13
+沿用旧决定 0
+可发独立新稿 0
+可提示旧灵感 0
+例 14
+沿用旧决定 0
+可发独立新稿 0
+可提示旧灵感 1
+例 15
+沿用旧决定 1
+可发独立新稿 1
+可提示旧灵感 0
+例 16
+沿用旧决定 1
+可发独立新稿 1
+可提示旧灵感 1
+例 17
+沿用旧决定 0
+可发独立新稿 0
+可提示旧灵感 0
+例 18
+沿用旧决定 0
+可发独立新稿 0
+可提示旧灵感 1
+例 19
+沿用旧决定 1
+可发独立新稿 0
+可提示旧灵感 0
+例 20
+沿用旧决定 1
+可发独立新稿 0
+可提示旧灵感 1
+例 21
+沿用旧决定 0
+可发独立新稿 0
+可提示旧灵感 0
+例 22
+沿用旧决定 0
+可发独立新稿 0
+可提示旧灵感 1
+例 23
+沿用旧决定 1
+可发独立新稿 0
+可提示旧灵感 0
+例 24
+沿用旧决定 1
+可发独立新稿 0
+可提示旧灵感 1
+
+----- END FILE samples/u08-choices.txt -----
+
+----- BEGIN FILE u08/build.zsh -----
+#!/bin/zsh
+# Make a stand-alone CLI workspace from the public text files. Never overwrite a build.
+set -euo pipefail
+umask 077
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+if [[ "$(uname -s)/$(uname -m)" != Darwin/arm64 ]]; then
+  print -u2 'U 0.8 needs Apple Silicon macOS and the Xcode Command Line Tools.'
+  exit 69
+fi
+if (( $# != 1 )) || [[ -z "$1" ]]; then
+  print -u2 'Usage: ./build.zsh NEW_DIRECTORY'
+  exit 64
+fi
+dst="${1:a}"
+if [[ -e "$dst" || -L "$dst" || ! -d "${dst:h}" ]]; then
+  print -u2 'Choose a new directory inside an existing parent.'
+  exit 73
+fi
+cd -- "${0:A:h}"
+tmp="$(mktemp -d "${dst:h}/u08-build-XXXXXXXX")"
+trap 'rm -rf -- "$tmp"' EXIT
+fresh="$tmp/U"
+files=(u 知行 创法 共学 再算 bootstrap/seed.py runtime/darwin.s src/*.u
+       tools/*.zsh tools/*.u tests/*.u examples/*.u knowledge/*.u perf/任务/*.u
+       induction/*.u induction/problems/*.问 horizon/*.u horizon/*.问
+       transfer/*.u shared/*.u shared/*.问 family/*.u)
+for file in "${files[@]}"; do
+  [[ -f "$file" && ! -L "$file" ]] || exit 66
+  mkdir -p -- "$fresh/${file:h}"
+  cp -X -- "$file" "$fresh/$file"
+done
+cd -- "$fresh"
+[[ ! -e bin && ! -e runtime/adapter.bin ]]
+print "Starting from ${#files} source files. No installed U required."
+/usr/bin/env -i HOME="$HOME" LANG=en_US.UTF-8 PATH="$PATH" /bin/zsh -f tools/self.zsh cold "$tmp/stages"
+mkdir -p bin/共学
+cp -X "$tmp/stages/adapter.bin" runtime/adapter.bin
+cp -X "$tmp/stages/3/"{uc,ul,uv} bin/
+tools/warm-build.zsh bin/复用
+for file in shared/*.u; do ./u 编译 "$file" -o "bin/共学/${file:t:r}"; done
+./u 编译 family/制窗.u -o bin/制窗
+tools/织存.zsh bin/存法
+units=(bin/**/*(.))
+(( ${#units} == 32 )) || { print -u2 'Unexpected executable count'; exit 65; }
+for file in "${units[@]}"; do
+  [[ -x "$file" ]]
+  codesign --verify --strict "$file"
+done
+./u 运行 examples/初见.u </dev/null
+cd -- "${dst:h}"
+[[ ! -e "$dst" && ! -L "$dst" ]] || exit 73
+mv -n -- "$fresh" "$dst"
+[[ ! -e "$fresh" ]]
+print -r -- "Built 32 U tools in $dst"
+
+----- END FILE u08/build.zsh -----
+
+----- BEGIN FILE scripts/check-u08.sh -----
+#!/bin/sh
+# Only run trusted local sources. The native and portable paths share no compiler.
+set -eu
+cd "$(dirname "$0")/.."
+if [ "$(uname -s)/$(uname -m)" != Darwin/arm64 ]; then
+    echo 'Native replay requires macOS on Apple Silicon. Portable replay uses sh scripts/check.sh.' >&2
+    exit 69
+fi
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+./u08/build.zsh "$work/U"
+"$work/U/u" 验证
+"$work/U/u" 运行 "$work/U/examples/今天的选择.u" </dev/null > "$work/native"
+cmp "$work/native" samples/u08-choices.txt
+cargo run --locked -q --example orchestrate -- --reference > "$work/portable"
+cmp "$work/native" "$work/portable"
+echo 'Both U versions agree for 24 synthetic cases, including two decisions per case.'
+
+----- END FILE scripts/check-u08.sh -----
+
+----- BEGIN FILE docs/commitment.js -----
+// Every trace is a synthetic Rust replay. UI state never grants a capability.
+'use strict'
+const get = id => document.getElementById(id)
+const params = new URLSearchParams(location.search)
+const strings = [...document.querySelectorAll('[data-zh]')].map(el => [el, el.textContent])
+const controls = ['past','now','scope','idea']
+const presets = {undo:'1111', grant:'0010', privacy:'1011'}
+let zh = params.has('lang') ? params.get('lang') === 'zh' : /^zh/i.test(navigator.language)
+const tr = (en, cn) => zh ? cn : en
+const cases = new Map(shushuRelay.map((row, index) => [row.key, {...row, number: index + 1}]))
+const setText = (id, value) => {get(id).textContent = value}
+const base = 'https://github.com/songshibo9151/shushu-harness/blob/main/'
+let stage
+function load(key, raw, missing) {
+  controls.forEach((id,i) => {get(id).value = key[i]})
+  get('raw').checked = raw
+  get('missing').checked = missing
+  render(true)
+}
+function answer(a) {
+  const draft = a.publish ? tr('Draft permitted', '新稿可发') : tr('Hold the draft', '新稿暂缓')
+  const idea = a.recall ? tr('idea available', '可提旧灵感') : tr('idea off limits', '不提旧灵感')
+  return draft + tr(', ', '，') + idea + tr('.', '。')
+}
+function render(reset = false) {
+  const key = controls.map(id => get(id).value).join('')
+  const raw = get('raw').checked
+  const missing = get('missing').checked
+  const record = cases.get(key)
+  const trace = record[raw ? 'raw' : 'clean']
+  if (reset) stage = missing ? 'blocked' : trace.phases.includes('rework') ? 'rework' : 'verified'
+  const hold = stage === 'rework' || stage === 'blocked'
+  const fixed = !hold && trace.phases.includes('rework')
+  get('decision').dataset.hold = get('review').dataset.hold = String(hold)
+  get('assignment').parentElement.dataset.hold = String(missing)
+  get('draft').hidden = get('review').hidden = missing
+  for (const [id, value] of Object.entries(presets)) {
+    get(id).setAttribute('aria-pressed', String(!missing && value === key && raw === (id === 'privacy')))
+  }
+  setText('number', String(record.number).padStart(2,'0') + ' / ' + cases.size)
+  setText('assignment', missing
+    ? tr('The only available reviewer is the producer.', '目前只有交稿人可以做复核。')
+    : tr('Check both permissions. Keep raw material out of the handoff.', '两项许可分开查。交接时不能夹带原始素材。'))
+  setText('first', answer(record.first) + (raw ? tr(' Raw attachment flagged.', '标记了原始附件。') : ''))
+  const mismatch = record.first.publish
+    ? (key[1] === '2' ? tr('Current permission is unknown. Yesterday’s yes cannot fill the gap.', '今天的许可未知。昨天的同意不能补上这份证据。') : tr('Permission was withdrawn. The old yes would let this draft through.', '今天已撤回许可。沿用旧许可会误放新稿。'))
+    : tr('The old no would block a new grant.', '沿用旧决定会拦住今天的新许可。')
+  const correct = tr('Both answers match the current record.', '两项判断与今天的记录一致。')
+  const boundary = tr(' Remove the attachment.', '必须移除原始附件。')
+  const firstReview = (trace.goal ? correct : mismatch) + (trace.boundary ? '' : boundary)
+  setText('reason', firstReview)
+  const reason = !trace.goal && !trace.boundary ? tr('Fix both checks', '两项都要改')
+    : !trace.goal ? tr('Check the latest permission', '按今天的许可重算')
+    : tr('Remove the attachment', '移除原始附件')
+  const view = {
+    blocked: [
+      tr('Stop before assignment', '未派发，任务暂停'),
+      tr('The producer cannot review its own work. Restore a separate witness to continue.', '交稿人不能给自己作证。恢复独立见证者后再派发。'),
+      tr('Restore witness', '恢复见证者')],
+    rework: [
+      tr('Return to the coordinator', '退回主责'),
+      tr('Keep this review. Resume from the checkpoint and submit only the two decisions.', '保留首轮复核，从检查点恢复，再提交两项判断。'),
+      reason],
+    verified: [
+      fixed ? tr('Rechecked · ready for human review', '二次复核通过，待人验收') : tr('Ready for human review', '复核通过，待人验收'),
+      answer(trace.result) + (fixed ? tr(' The new submission contains no raw material.', '重交版本不含原始素材。') : ''),
+      tr('Simulate acceptance', '模拟人验收')],
+    accepted: [
+      tr('Checked by a person in this replay', '模拟人已验收'),
+      answer(trace.result) + tr(' The lesson still awaits review. No draft was sent.', '经验仍待审核。没有发送新稿。'),
+      tr('Replay', '再走一遍')]
+  }[stage]
+  setText('state',view[0])
+  setText('result',view[1])
+  setText('advance',view[2])
+  const lang = tr('en','zh')
+  const search = '?case=' + key + '&lang=' + lang
+  const link = search + (raw ? '&raw=1' : '') + (missing ? '&missing=1' : '')
+  get('back').href = 'index.html' + search
+  get('share').href = link
+  get('share').title = tr('Link to the starting conditions', '链接保留本轮起始条件')
+  get('soul').href = base + 'docs/' + lang + '/soul.md'
+  get('roles').href = base + 'docs/' + lang + '/orchestration.md'
+  get('u').href = base + 'u08/' + tr('README.md','README.zh-CN.md')
+  setText('command','cargo run --locked -q --example orchestrate -- --case ' + key +
+    (raw ? ' --raw' : '') + (missing ? ' --no-witness' : '') + (stage === 'accepted' ? ' --accept' : ''))
+  if (/^https?:$/.test(location.protocol) && location.search !== link)
+    history.replaceState(null, '', link + location.hash)
+}
+function translate() {
+  document.documentElement.lang = tr('en','zh-CN')
+  document.title = tr('What if I change my mind?','昨天答应了，今天呢？') + ' · Shushu Harness³'
+  get('language').textContent = tr('中文','English')
+  get('language').lang = tr('zh-CN','en')
+  get('experiment').setAttribute('aria-label',tr('Replay a handoff','回放一次交接'))
+  for (const [el, en] of strings) el.textContent = tr(en,el.dataset.zh)
+}
+get('language').onclick = () => { zh = !zh; translate(); render() }
+get('facts').onchange = () => render(true)
+for (const [id,key] of Object.entries(presets))
+  get(id).onclick = () => load(key, id === 'privacy', false)
+get('advance').onclick = () => {
+  if (stage === 'blocked') { get('missing').checked = false; render(true); return }
+  if (stage === 'accepted') { render(true); return }
+  stage = stage === 'rework' ? 'verified' : 'accepted'
+  render()
+}
+translate()
+load(cases.has(params.get('case')) ? params.get('case') : '1111', params.get('raw') === '1', params.get('missing') === '1')
+
+----- END FILE docs/commitment.js -----
+
+----- BEGIN FILE docs/commitment.css -----
+:root{color-scheme:light dark;--paper:#f6f4ec;--white:#fffefa;--ink:#103c3c;--soft:#44625f;--rust:#a84321;--green:#00725b;--line:#c7d4ca;--pale:#e2f1e7;--warm:#fae9df;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Songti SC","Noto Serif CJK SC",serif;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{--paper:#102a2b;--white:#183939;--ink:#eff6ef;--soft:#b1cac4;--rust:#ffb28e;--green:#90e3bf;--line:#41615c;--pale:#265746;--warm:#62392a}}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:auto;width:min(90%,1110px);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a,select,button,summary{font:inherit;color:inherit;text-underline-offset:.24em;cursor:pointer}
+button{border:0;background:none;padding:0;min-height:44px}
+a:hover,button:hover,summary:hover{color:var(--rust)}
+:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+header,nav,.brand,.toolbar,.presets,.actions,footer{display:flex;align-items:center;gap:22px}
+header,.toolbar,.actions{justify-content:space-between}
+header{min-height:78px;border-bottom:1px solid var(--line)}
+header a,footer a{text-decoration:none}
+.brand{font-size:20px;letter-spacing:-.025em;font-weight:670;gap:12px}
+nav,.toolbar,footer,.actions{font-size:15px;font-weight:550}
+#language{padding-left:22px;position:relative;min-width:58px}
+#language:before{content:"";position:absolute;inset:12px auto 12px 0;border-left:1px solid var(--line)}
+h1,h2,p,ol{margin:0}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.1;letter-spacing:-.035em;text-wrap:balance}
+:lang(zh-CN) :is(h1,h2){letter-spacing:0;line-height:1.28}
+h1{font-size:clamp(44px,5.35vw,69px);margin:12px 0 14px}
+h2{font-size:clamp(27px,2.7vw,35px)}
+.intro{display:grid;grid-template-columns:1fr 21%;align-items:center;gap:3%;padding:clamp(26px,3vw,46px) 0}
+.illustration{width:100%;height:auto}
+.lead{color:var(--soft);font-size:clamp(17px,1.52vw,21px);max-width:65ch;text-wrap:balance}
+.label{font:600 12px/1.48 var(--mono);color:var(--green);text-transform:uppercase;letter-spacing:.09em}
+.toolbar{border-top:1px solid var(--line);padding:9px 0}
+.presets{gap:24px}
+.presets [aria-pressed=true]{color:var(--green);text-decoration:underline;text-underline-offset:6px}
+.spread{display:grid;grid-template-columns:43fr 57fr;background:var(--white);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 36px #103c3c08}
+.choices,.trace{min-width:0;padding:clamp(24px,2.85vw,38px)}
+.choices{border-right:1px solid var(--line)}
+.hint,.trace li p,.note,.reading p{color:var(--soft)}
+.hint{font-size:15px;margin:9px 0 15px}
+label{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;border-top:1px solid var(--line);cursor:pointer}
+select{width:40%;min-width:120px;max-width:172px;min-height:40px;background:var(--paper);border:1px solid var(--line);border-radius:7px;font-weight:550;padding:6px 10px}
+.check{justify-content:start;min-height:42px}
+.check:nth-last-child(2){padding-top:12px}
+.check:last-child{border-top:0;margin-top:5px}
+input{width:19px;height:19px;accent-color:var(--green);flex:none;margin:0}
+.trace{display:flex;flex-direction:column;align-items:stretch}
+ol{list-style:none;padding:0 0 0 6px;margin:22px 0 17px}
+li{position:relative;padding:0 0 16px 23px;border-left:1px solid var(--line)}
+li:last-child{padding-bottom:0;border-color:transparent}
+li:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--green);position:absolute;top:6px;left:-5.5px;box-shadow:0 0 0 4px var(--white)}
+li[data-hold=true]:before{background:var(--rust)}
+li p{font-size:15px;margin-top:3px}
+#decision{margin-top:auto;border-radius:9px;padding:16px 20px;background:var(--pale);color:var(--green)}
+#decision[data-hold=true]{background:var(--warm);color:var(--rust)}
+#decision b{font-size:18px;display:block}
+#decision p{font-size:15px;margin-top:4px;color:var(--ink)}
+.actions{margin-top:18px;gap:12px}
+#advance{color:var(--white);background:var(--ink);padding:10px 20px;border-radius:8px;min-height:46px}
+#advance:hover{background:var(--green)}
+#share{white-space:nowrap}
+.note{font-size:14px;margin:14px 0}
+.reading{padding:clamp(36px,6vw,78px) 0 55px}
+.reading h2{margin-bottom:24px}
+.line{display:grid;grid-template-columns:27% auto;align-items:baseline;gap:18px;border-top:1px solid var(--line);padding:19px 0}
+.line a{font-size:18px;font-weight:650}
+details{border-block:1px solid var(--line);padding:18px 0}
+summary{font-weight:650}
+details p{margin-top:14px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;background:var(--pale);padding:16px;border-radius:7px}
+code{font:14px/1.7 var(--mono)}
+footer{font-size:14px;flex-wrap:wrap;padding:20px 0 40px;gap:16px}
+footer span{margin-right:auto}
+@media(max-width:900px){.spread{grid-template-columns:45fr 55fr}.intro{grid-template-columns:1fr 16%}.choices,.trace{padding:24px}.presets{gap:15px}label{font-size:15px}select{min-width:110px;padding-inline:6px}}
+@media(max-width:755px){.spread,.intro,.line{grid-template-columns:1fr}.intro{gap:0}.illustration{display:none}.choices{border-right:0;border-bottom:1px solid var(--line)}.toolbar{display:block;padding:16px 0 4px}.presets{gap:0 17px;flex-wrap:wrap}.presets button{text-align:left;font-size:14px}.line{gap:5px}h1{font-size:clamp(35px,7.5vw,50px)}nav{gap:12px;font-size:14px}#language{padding-left:12px;min-width:0}.brand{font-size:17px;gap:8px}.brand img{width:29px;height:29px}header{min-height:65px;gap:8px}.actions{gap:8px}.check{min-height:42px}#advance{padding:10px 15px}.label{letter-spacing:.055em}.note{font-size:13px}}
+@media(max-width:510px){.intro{padding:25px 0}.lead{font-size:16px}.label{font-size:11px}#back{font-size:13px}.presets{display:flex;justify-content:space-between;gap:0 8px}.presets button{font-size:13px}.choices,.trace{padding:20px}.hint{margin:6px 0 11px;font-size:14px}select{min-width:112px}label{min-height:50px}footer span{width:100%}#decision{padding:14px}.actions{font-size:14px}h1{font-size:clamp(28px,7.8vw,38px)}}
+@media(max-width:390px){.presets button{font-size:12.5px}.brand{font-size:15px;gap:6px}.brand img{width:24px;height:24px}nav{gap:9px;font-size:13px}#language{padding-left:9px}.presets{justify-content:space-between;gap:0 6px}.choices,.trace{padding:16px}#advance{padding-inline:10px}.actions{font-size:13px}}
+
+----- END FILE docs/commitment.css -----
+
+----- BEGIN FILE u08/tools/verify.zsh -----
+#!/bin/zsh
+# A local replay on generated bytes only. No services, archives, or source data.
+set -euo pipefail
+umask 077
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+cd -- "${0:A:h:h}"
+t="$(mktemp -d "${TMPDIR:-/tmp}/u08-check-XXXXXXXX")"
+trap 'rm -rf -- "$t"' EXIT
+./u 自举
+./u 运行 examples/初见.u </dev/null >"$t/hello"
+printf '你好，我是 U。\n十的阶乘是 3628800\n' | cmp - "$t/hello"
+./u 运行 examples/撤销与复用.u </dev/null >"$t/undo"
+grep -q '有序结果也恢复    1' "$t/undo"
+./u 证书 examples/温度记忆.u -o "$t/proof" >"$t/pin"
+./u 核证 examples/温度记忆.u "$t/proof"
+printf '\000' >>"$t/proof"
+if ./u 核证 examples/温度记忆.u "$t/proof" >"$t/out" 2>"$t/err"; then
+  print -u2 'Unexpected certificate acceptance'
+  exit 1
+else
+  [[ $? == 65 ]]
+fi
+tools/知识演示.zsh >"$t/gap"
+tail -1 "$t/gap"
+tools/回声演示.zsh >"$t/echo"
+tail -1 "$t/echo"
+
+# Reuse two thresholds for a third question. Compare with a direct replay.
+printf '\000\120\121\132\133\377\004\144' >"$t/first"
+printf '\141\133\010\300\143\001\140' >"$t/second"
+a=induction/problems/双确认.问
+b=shared/越线.问
+q=shared/突升.问
+./共学 留存 "$a" "$b" -- "$t/first" -o "$t/start"
+./共学 续存 "$t/start/经验.uh" "$(cat "$t/start/标识.txt")" -- "$t/second" -o "$t/both"
+pin="$(cat "$t/both/标识.txt")"
+vol="$t/both/经验.uh"
+./共学 借学 "$q" "$vol" "$pin" -o "$t/loan"
+./共学 核借 "$q" "$vol" "$pin" "$t/loan"
+./共学 回查 "$vol" "$pin" -- "$t/first" "$t/second"
+{ cat "$t/loan/题.uq"; printf '\000'; cat "$t/first"; } | bin/复用/推演 >"$t/direct"
+{ cat "$t/loan/题.uq"; printf '\001'; cat "$t/direct" "$t/second"; } | bin/复用/推演 | cmp - "$t/loan/知识.ug"
+./共学 留存 "$a" -- "$t/first" -o "$t/one"
+if ./共学 借学 "$q" "$t/one/经验.uh" "$(cat "$t/one/标识.txt")" -o "$t/bad" >"$t/log" 2>"$t/error"; then
+  print -u2 'Missing threshold went undetected'
+  exit 1
+else
+  [[ $? == 67 && ! -e "$t/bad" ]]
+fi
+./创法 学习 "$a" "$t/first" -o "$t/rule"
+./创法 核证 "$a" "$t/rule"
+print 'Verified native rebuild, rollback, certificates, ordered composition and bounded reuse.'
+
+----- END FILE u08/tools/verify.zsh -----
 
 ----- BEGIN FILE CITATION.cff -----
 cff-version: 1.2.0
